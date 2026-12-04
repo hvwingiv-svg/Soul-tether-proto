@@ -455,7 +455,7 @@ func _is_action_pressed_safe(action_name: StringName) -> bool:
 func _draw() -> void:
 	if _controller == null:
 		return
-	var center := Vector2(0.0, -32.0)
+	var center := Vector2(0.0, -48.0)
 
 	# 1. Empowered golden aura (from Healer buff)
 	if _combat != null and _combat.empower_timer > 0.0:

@@ -65,8 +65,8 @@ var _action_heavy: bool = false
 var _action_step: int = 0
 
 # Animated TetherAnchor chest coordinate in local space
-var _animated_tether_local: Vector2 = Vector2(0.0, -34.0)
-var _base_tether_local: Vector2 = Vector2(0.0, -34.0)
+var _animated_tether_local: Vector2 = Vector2(0.0, -56.0)
+var _base_tether_local: Vector2 = Vector2(0.0, -56.0)
 
 # Multi-segment Verlet cloth chains in world space (cloak for Muscle, scarf for Healer)
 var _cloth_points: Array[Vector2] = []
@@ -81,7 +81,7 @@ var _spirit_motes: Array[Dictionary] = []
 
 
 func _ready() -> void:
-	_base_tether_local = Vector2(0.0, -34.0) if archetype == VisualArchetype.HEAVY_KNIGHT else Vector2(0.0, -24.0)
+	_base_tether_local = Vector2(0.0, -56.0) if archetype == VisualArchetype.HEAVY_KNIGHT else Vector2(0.0, -37.0)
 	var anchor := get_node_or_null(tether_anchor_path) as Node2D
 	if anchor != null:
 		_base_tether_local = anchor.position
@@ -345,32 +345,32 @@ func _update_tether_anchor(dt: float) -> void:
 		var y_shift := breath + stomp_bob + recoil_drop
 
 		if _state == &"dodge_active" and _dodge_style == MovementProfile.DodgeStyle.HEAVY_ROLL:
-			var roll_center := Vector2(0.0, -24.0)
-			var offset := Vector2(0.0, -8.0).rotated(_roll_angle)
+			var roll_center := Vector2(0.0, -30.0)
+			var offset := Vector2(0.0, -10.0).rotated(_roll_angle)
 			target_local = roll_center + offset
 		else:
 			if _is_downed():
-				y_shift = 13.5 + sin(_time * 2.6) * 0.8
+				y_shift = 22.0 + sin(_time * 2.6) * 0.8
 				x_shift = f * 4.5
 			elif _state == &"dodge_startup" or _state == &"dodge_recovery":
-				y_shift += 7.5
-				x_shift += f * 5.0
+				y_shift += 10.5
+				x_shift += f * 4.5
 			elif _is_guarding():
-				y_shift += 4.0
-				x_shift -= f * 2.0
+				y_shift += 5.0
+				x_shift -= f * 1.5
 			elif _state == &"wall_climb":
-				y_shift = sin(_climb_phase * 2.0) * 2.2
-				x_shift = f * 4.5
+				y_shift = sin(_climb_phase * 2.0) * 2.6
+				x_shift = f * 3.5
 			target_local = _base_tether_local + Vector2(x_shift, y_shift)
 	else:
-		var hover_bob := sin(_time * 4.2) * 3.2
+		var hover_bob := sin(_time * 4.2) * 3.4
 		if _state == &"run":
-			hover_bob = sin(_stride_phase * 2.0) * 2.0 - 1.5
+			hover_bob = sin(_stride_phase * 2.0) * 2.2 - 1.5
 		var tilt_x := clampf(_velocity.x * 0.012, -5.0, 5.0)
 		var y_shift := hover_bob
 
 		if _is_channeling_resurrect():
-			y_shift = -8.5 + sin(_time * 6.0) * 2.2
+			y_shift = -9.5 + sin(_time * 6.0) * 2.2
 			tilt_x = 0.0
 		elif _state == &"dodge_active":
 			tilt_x = f * 6.0
@@ -399,11 +399,11 @@ func _update_tether_anchor(dt: float) -> void:
 func _init_cloth_chain() -> void:
 	_cloth_points.clear()
 	_cloth_prev.clear()
-	var count := 4 if archetype == VisualArchetype.HEAVY_KNIGHT else 5
-	var seg_len := 10.5 if archetype == VisualArchetype.HEAVY_KNIGHT else 8.5
+	var count := 5 if archetype == VisualArchetype.HEAVY_KNIGHT else 5
+	var seg_len := 13.0 if archetype == VisualArchetype.HEAVY_KNIGHT else 9.8
 	var anchor := _get_cloth_anchor_global()
 	for i in range(count):
-		var pt := anchor + Vector2(-float(_facing) * float(i) * seg_len * 0.45, float(i) * seg_len * 0.85)
+		var pt := anchor + Vector2(-float(_facing) * float(i) * seg_len * 0.42, float(i) * seg_len * 0.88)
 		_cloth_points.append(pt)
 		_cloth_prev.append(pt)
 	_cloth_initialized = true
@@ -412,9 +412,9 @@ func _init_cloth_chain() -> void:
 func _get_cloth_anchor_global() -> Vector2:
 	var f := float(_facing)
 	if archetype == VisualArchetype.HEAVY_KNIGHT:
-		var shoulder_local := _animated_tether_local + Vector2(-f * 9.0, -7.0)
+		var shoulder_local := _animated_tether_local + Vector2(-f * 6.0, -9.5)
 		return to_global(shoulder_local)
-	var neck_local := _animated_tether_local + Vector2(-f * 2.5, -6.5)
+	var neck_local := _animated_tether_local + Vector2(-f * 2.0, -8.5)
 	return to_global(neck_local)
 
 
@@ -429,7 +429,7 @@ func _update_cloth_chain(dt: float) -> void:
 		_init_cloth_chain()
 		return
 
-	var seg_len := 10.5 if archetype == VisualArchetype.HEAVY_KNIGHT else 8.5
+	var seg_len := 13.0 if archetype == VisualArchetype.HEAVY_KNIGHT else 9.8
 	var gravity_y := 520.0 if archetype == VisualArchetype.HEAVY_KNIGHT else 85.0
 	var wind_x := -float(_facing) * (65.0 if archetype == VisualArchetype.HEAVY_KNIGHT else 110.0)
 	if _state == &"run" or _state == &"dodge_active":
@@ -655,34 +655,34 @@ func _draw_afterimages() -> void:
 
 		# Ghost-streak motion lines
 		draw_line(
-			local_pos + Vector2(-f * 26.0, -24.0),
-			local_pos + Vector2(f * 8.0, -24.0),
+			local_pos + Vector2(-f * 26.0, -36.0),
+			local_pos + Vector2(f * 8.0, -36.0),
 			Color(accent_color.r, accent_color.g, accent_color.b, alpha * 0.65),
-			2.2,
+			2.0,
 			true
 		)
 		draw_line(
-			local_pos + Vector2(-f * 20.0, -14.0),
-			local_pos + Vector2(f * 4.0, -14.0),
+			local_pos + Vector2(-f * 20.0, -22.0),
+			local_pos + Vector2(f * 4.0, -22.0),
 			Color(iframe_glow_color.r, iframe_glow_color.g, iframe_glow_color.b, alpha * 0.45),
-			1.5,
+			1.4,
 			true
 		)
 
-		# Sleek elongated phantom cloak & cowl silhouette
+		# Tall sleek elongated phantom cloak & cowl silhouette
 		var pts := PackedVector2Array([
-			local_pos + Vector2(-14.0 * f, -6.0),
-			local_pos + Vector2(12.0 * f, -12.0),
-			local_pos + Vector2(8.0 * f, -34.0),
-			local_pos + Vector2(-16.0 * f, -26.0),
+			local_pos + Vector2(-8.0 * f, -6.0),
+			local_pos + Vector2(7.0 * f, -12.0),
+			local_pos + Vector2(4.0 * f, -50.0),
+			local_pos + Vector2(-9.0 * f, -42.0),
 		])
 		draw_colored_polygon(pts, ghost_col)
-		draw_circle(local_pos + Vector2(5.0 * f, -34.0), 8.2, ghost_col)
-		draw_arc(local_pos + Vector2(5.0 * f, -34.0), 8.5, 0.0, TAU, 16, rim_col, 1.2, true)
+		draw_circle(local_pos + Vector2(3.0 * f, -54.0), 6.2, ghost_col)
+		draw_arc(local_pos + Vector2(3.0 * f, -54.0), 6.5, 0.0, TAU, 16, rim_col, 1.1, true)
 
 
 # ---------------------------------------------------------------------------
-# HEAVY DARK SOULS KNIGHT RIG (Muscle — Gothic Ruin Aesthetic)
+# HEAVY DARK SOULS KNIGHT RIG (Muscle — Tall, Slim Gothic Sentinel)
 # ---------------------------------------------------------------------------
 
 func _draw_heavy_knight() -> void:
@@ -706,30 +706,30 @@ func _draw_heavy_knight() -> void:
 	# 1. Draw Verlet trailing tattered cloak in local space (behind armor)
 	_draw_knight_cloak(cloak_col, cloak_edge)
 
-	# 2. Compute articulated pose offsets
+	# 2. Compute articulated tall slender pose offsets (~86px towering silhouette)
 	var breath := sin(_time * 2.2) * 1.1
-	var step_bob := -absf(sin(_stride_phase)) * 3.4 if _state == &"run" else 0.0
-	var recoil_y := _land_recoil * 6.5 + _footstep_pulse * 2.2
-	var hip_pos := Vector2(0.0, -24.0 + breath * 0.4 + step_bob + recoil_y)
-	var torso_lean := 0.04 * f
+	var step_bob := -absf(sin(_stride_phase)) * 3.8 if _state == &"run" else 0.0
+	var recoil_y := _land_recoil * 7.5 + _footstep_pulse * 2.4
+	var hip_pos := Vector2(0.0, -40.0 + breath * 0.4 + step_bob + recoil_y)
+	var torso_lean := 0.03 * f
 
 	if _state == &"run":
-		torso_lean = 0.16 * f + sin(_stride_phase * 2.0) * 0.03 * f
+		torso_lean = 0.14 * f + sin(_stride_phase * 2.0) * 0.03 * f
 	elif _state == &"dodge_startup":
-		hip_pos.y += 7.5
-		torso_lean = 0.48 * f
-	elif _state == &"dodge_recovery":
-		hip_pos.y += 6.5
-		torso_lean = 0.34 * f
-	elif _state == &"wall_climb":
-		hip_pos = Vector2(f * 3.0, -25.0 + sin(_climb_phase * 2.0) * 2.5)
-		torso_lean = 0.14 * f
-	elif guarding:
-		hip_pos.y += 4.2
-		torso_lean = 0.18 * f
-	elif downed:
-		hip_pos = Vector2(f * 2.0, -12.0 + sin(_time * 2.6) * 0.7)
+		hip_pos.y += 10.5
 		torso_lean = 0.44 * f
+	elif _state == &"dodge_recovery":
+		hip_pos.y += 8.5
+		torso_lean = 0.30 * f
+	elif _state == &"wall_climb":
+		hip_pos = Vector2(f * 2.5, -40.0 + sin(_climb_phase * 2.0) * 2.8)
+		torso_lean = 0.12 * f
+	elif guarding:
+		hip_pos.y += 5.0
+		torso_lean = 0.14 * f
+	elif downed:
+		hip_pos = Vector2(f * 2.0, -18.0 + sin(_time * 2.6) * 0.7)
+		torso_lean = 0.40 * f
 
 	# Apply combat action lean & lunge
 	var action_t := 0.0
@@ -737,157 +737,157 @@ func _draw_heavy_knight() -> void:
 		action_t = 1.0 - clampf(_action_timer / _action_duration, 0.0, 1.0)
 		if _action_pose == &"attack_light":
 			if action_t < 0.25:
-				torso_lean -= 0.22 * f * (action_t / 0.25)
+				torso_lean -= 0.20 * f * (action_t / 0.25)
 			elif action_t < 0.58:
 				var sw := (action_t - 0.25) / 0.33
-				torso_lean += lerpf(-0.22, 0.32, sw) * f
+				torso_lean += lerpf(-0.20, 0.30, sw) * f
 				hip_pos.x += f * 5.0 * sw
 			else:
 				var rec := (action_t - 0.58) / 0.42
-				torso_lean += lerpf(0.32, 0.0, rec) * f
+				torso_lean += lerpf(0.30, 0.0, rec) * f
 		elif _action_pose == &"attack_heavy":
 			if action_t < 0.38:
 				var w := action_t / 0.38
-				torso_lean -= 0.36 * f * w
-				hip_pos.y += 3.5 * w
+				torso_lean -= 0.34 * f * w
+				hip_pos.y += 4.5 * w
 			elif action_t < 0.58:
 				var slam := (action_t - 0.38) / 0.20
-				torso_lean += lerpf(-0.36, 0.54, slam) * f
+				torso_lean += lerpf(-0.34, 0.50, slam) * f
 				hip_pos.x += f * 7.5 * slam
-				hip_pos.y += 6.0 * slam
+				hip_pos.y += 7.0 * slam
 			else:
 				var rec := (action_t - 0.58) / 0.42
-				torso_lean += lerpf(0.54, 0.0, rec) * f
-				hip_pos.y += 6.0 * (1.0 - rec)
+				torso_lean += lerpf(0.50, 0.0, rec) * f
+				hip_pos.y += 7.0 * (1.0 - rec)
 		elif _action_pose == &"taunt":
 			var roar := sin(action_t * PI)
-			torso_lean -= 0.24 * f * roar
-			hip_pos.y -= 2.5 * roar
+			torso_lean -= 0.22 * f * roar
+			hip_pos.y -= 3.0 * roar
 
 	# Apply roll or body transform around hip pivot
 	if rolling:
-		draw_set_transform(Vector2(0.0, -23.0), _roll_angle, _squash * Vector2(0.95, 0.90))
-		hip_pos = Vector2(0.0, 2.0)
-		torso_lean = 0.42 * f
+		draw_set_transform(Vector2(0.0, -30.0), _roll_angle, _squash * Vector2(0.88, 0.78))
+		hip_pos = Vector2(0.0, 4.0)
+		torso_lean = 0.40 * f
 	else:
 		draw_set_transform(Vector2.ZERO, 0.0, _squash)
 
 	# Luminous i-frame rim aura behind & around knight
 	if _invulnerable:
-		var aura_center := Vector2(0.0, -2.0) if rolling else hip_pos + Vector2(0.0, -8.0)
-		draw_circle(aura_center, 31.0, Color(iframe_glow_color.r, iframe_glow_color.g, iframe_glow_color.b, 0.14))
-		draw_arc(aura_center, 33.0, 0.0, TAU, 32, iframe_glow_color, 3.0, true)
-		draw_arc(aura_center, 27.5, 0.0, TAU, 24, Color(1.0, 1.0, 1.0, 0.48), 1.4, true)
+		var aura_center := Vector2(0.0, -4.0) if rolling else hip_pos + Vector2(0.0, -10.0)
+		draw_circle(aura_center, 34.0, Color(iframe_glow_color.r, iframe_glow_color.g, iframe_glow_color.b, 0.13))
+		draw_arc(aura_center, 36.0, 0.0, TAU, 32, iframe_glow_color, 2.8, true)
+		draw_arc(aura_center, 30.0, 0.0, TAU, 24, Color(1.0, 1.0, 1.0, 0.44), 1.3, true)
 
-	# 3. Articulated 2-Bone Legs (Back leg then Front leg)
+	# 3. Long Slender Articulated 2-Bone Legs (Back leg then Front leg)
 	var back_foot := _compute_knight_foot_target(false, hip_pos, f, downed, rolling)
 	var front_foot := _compute_knight_foot_target(true, hip_pos, f, downed, rolling)
-	_draw_knight_leg(hip_pos + Vector2(-f * 4.5, 2.0), back_foot, f, iron_dark, iron_dark.darkened(0.18), iron_mid)
-	_draw_knight_leg(hip_pos + Vector2(f * 4.5, 2.0), front_foot, f, iron_mid, iron_dark, iron_rim)
+	_draw_knight_leg(hip_pos + Vector2(-f * 3.0, 2.0), back_foot, f, iron_dark, iron_dark.darkened(0.18), iron_mid)
+	_draw_knight_leg(hip_pos + Vector2(f * 3.0, 2.0), front_foot, f, iron_mid, iron_dark, iron_rim)
 
-	# 4. Compute torso spine, shoulder & head anchors
+	# 4. Tall, Slim Torso Spine, Sculpted Shoulders & Elongated Helm Anchors
 	var torso_up := Vector2(sin(torso_lean), -cos(torso_lean))
 	var torso_right := Vector2(cos(torso_lean), sin(torso_lean)) * f
-	var chest_pos := hip_pos + torso_up * 13.0
-	var shoulder_center := hip_pos + torso_up * 21.0 + Vector2(0.0, _pauldron_recoil * 2.2)
-	var back_shoulder := shoulder_center - torso_right * 11.5
-	var front_shoulder := shoulder_center + torso_right * 11.5
-	var head_pos := shoulder_center + torso_up * 10.5 + torso_right * (2.5 if downed else 1.0)
+	var chest_pos := hip_pos + torso_up * 18.0
+	var shoulder_center := hip_pos + torso_up * 29.0 + Vector2(0.0, _pauldron_recoil * 2.2)
+	var back_shoulder := shoulder_center - torso_right * 8.2
+	var front_shoulder := shoulder_center + torso_right * 8.2
+	var head_pos := shoulder_center + torso_up * 11.5 + torso_right * (2.0 if downed else 0.8)
 
-	# 5. Back Arm + Tower Shield
-	var back_hand := back_shoulder + torso_right * 7.0 - torso_up * 12.0
+	# 5. Back Arm + Tall Sleek Tower Shield
+	var back_hand := back_shoulder + torso_right * 5.5 - torso_up * 16.0
 	if guarding:
-		back_hand = chest_pos + torso_right * 16.0 + torso_up * 3.0
+		back_hand = chest_pos + torso_right * 13.5 + torso_up * 4.0
 	elif _state == &"wall_climb":
 		var climb_l := sin(_climb_phase + PI)
-		back_hand = shoulder_center + torso_right * 11.0 + torso_up * (6.0 + climb_l * 13.0)
+		back_hand = shoulder_center + torso_right * 9.0 + torso_up * (8.0 + climb_l * 15.0)
 	elif _state == &"run":
-		back_hand = back_shoulder + torso_right * (sin(_stride_phase + PI) * 8.0) - torso_up * 11.0
+		back_hand = back_shoulder + torso_right * (sin(_stride_phase + PI) * 8.5) - torso_up * 15.0
 	elif _action_pose == &"attack_heavy" and _action_timer > 0.0:
-		back_hand = shoulder_center + torso_up * 12.0 + torso_right * 4.0
+		back_hand = shoulder_center + torso_up * 14.0 + torso_right * 4.0
 	elif _action_pose == &"taunt" and _action_timer > 0.0:
-		back_hand = back_shoulder - torso_right * 10.0 + torso_up * 10.0
+		back_hand = back_shoulder - torso_right * 8.0 + torso_up * 12.0
 	elif rolling:
-		back_hand = chest_pos + torso_right * 6.0 - torso_up * 4.0
+		back_hand = chest_pos + torso_right * 5.0 - torso_up * 5.0
 
 	_draw_knight_arm(back_shoulder, back_hand, f, iron_dark, iron_mid)
 	_draw_knight_shield(back_hand, torso_lean, f, guarding, parrying, iron_dark, iron_light, iron_rim, visor_col)
 
-	# Back Pauldron
-	_draw_pauldron(back_shoulder, 9.2, iron_dark, iron_mid, body_alpha)
+	# Back Pauldron (slim sculpted shoulder guard)
+	_draw_pauldron(back_shoulder, 5.8, iron_dark, iron_mid, body_alpha)
 
-	# 6. Heavy Gothic Cuirass, Belt & Waist Tassets
+	# 6. Slim Aristocratic Gothic Cuirass, Narrow Waist Belt & Tassets
 	_draw_knight_torso(hip_pos, torso_up, torso_right, iron_light, iron_mid, iron_dark, iron_rim, body_alpha)
 
 	# Subtle Soul Tether Ember Core on Chest
-	var core_pos := chest_pos + torso_right * 2.5
-	draw_circle(core_pos, 4.4, Color(iframe_glow_color.r, iframe_glow_color.g, iframe_glow_color.b, 0.24))
-	draw_circle(core_pos, 2.3, Color(0.84, 0.98, 1.0, 0.85))
+	var core_pos := chest_pos + torso_right * 2.0
+	draw_circle(core_pos, 4.0, Color(iframe_glow_color.r, iframe_glow_color.g, iframe_glow_color.b, 0.24))
+	draw_circle(core_pos, 2.0, Color(0.84, 0.98, 1.0, 0.85))
 
-	# 7. Greathelm + Visor Slit + Crest
+	# 7. Elongated Gothic Greathelm + Glowing Visor Slit
 	_draw_knight_helm(head_pos, torso_lean + (0.34 * f if downed else 0.0), f, iron_light, iron_dark, iron_rim, visor_col, downed)
 
-	# 8. Front Arm + Greatsword + Front Pauldron
-	var front_hand := front_shoulder + torso_right * 4.0 - torso_up * 13.0
-	var sword_angle := -0.45 * f + _sword_sway
+	# 8. Front Arm + Long Slender Greatsword + Front Pauldron
+	var front_hand := front_shoulder + torso_right * 3.5 - torso_up * 17.5
+	var sword_angle := -0.42 * f + _sword_sway
 	var sword_grounded := false
 
 	if downed:
-		front_hand = chest_pos + torso_right * 11.0 - torso_up * 5.0
+		front_hand = chest_pos + torso_right * 9.5 - torso_up * 7.0
 		sword_angle = PI * 0.5
 		sword_grounded = true
 	elif rolling:
-		front_hand = chest_pos + torso_right * 4.0 - torso_up * 5.0
+		front_hand = chest_pos + torso_right * 3.5 - torso_up * 6.0
 		sword_angle = torso_lean + 0.65 * f
 	elif _state == &"wall_climb":
 		var climb_r := sin(_climb_phase)
-		front_hand = shoulder_center + torso_right * 12.0 + torso_up * (6.0 + climb_r * 13.0)
+		front_hand = shoulder_center + torso_right * 10.0 + torso_up * (8.0 + climb_r * 15.0)
 		sword_angle = -2.25 * f
 	elif guarding:
-		front_hand = front_shoulder - torso_right * 3.0 - torso_up * 9.0
+		front_hand = front_shoulder - torso_right * 2.5 - torso_up * 12.0
 		sword_angle = -1.10 * f
 	elif _action_pose == &"attack_light" and _action_timer > 0.0:
 		var swing_sign := -1.0 if (_action_step % 2 == 1) else 1.0
 		if action_t < 0.25:
 			var w := action_t / 0.25
-			front_hand = front_shoulder - torso_right * (10.0 * w) + torso_up * (10.0 * w * swing_sign)
+			front_hand = front_shoulder - torso_right * (9.0 * w) + torso_up * (12.0 * w * swing_sign)
 			sword_angle = (-1.95 * swing_sign) * f
 		elif action_t < 0.58:
 			var sw := (action_t - 0.25) / 0.33
-			front_hand = chest_pos + torso_right * (18.0) + torso_up * (lerpf(12.0, -10.0, sw) * swing_sign)
+			front_hand = chest_pos + torso_right * 17.0 + torso_up * (lerpf(14.0, -12.0, sw) * swing_sign)
 			sword_angle = lerpf(-1.7, 0.85, sw) * swing_sign * f
 		else:
 			var rec := (action_t - 0.58) / 0.42
-			front_hand = chest_pos + torso_right * lerpf(16.0, 5.0, rec) - torso_up * lerpf(10.0, 11.0, rec)
-			sword_angle = lerpf(0.85 * swing_sign, -0.45, rec) * f
+			front_hand = chest_pos + torso_right * lerpf(15.0, 4.5, rec) - torso_up * lerpf(12.0, 14.0, rec)
+			sword_angle = lerpf(0.85 * swing_sign, -0.42, rec) * f
 	elif _action_pose == &"attack_heavy" and _action_timer > 0.0:
 		if action_t < 0.38:
 			var w := action_t / 0.38
-			front_hand = shoulder_center - torso_right * (6.0 * w) + torso_up * (16.0 * w)
+			front_hand = shoulder_center - torso_right * (5.5 * w) + torso_up * (18.0 * w)
 			sword_angle = (-2.35 * f) * w
 		elif action_t < 0.58:
 			var slam := (action_t - 0.38) / 0.20
-			front_hand = chest_pos + torso_right * 19.0 + torso_up * lerpf(18.0, -14.0, slam)
+			front_hand = chest_pos + torso_right * 18.0 + torso_up * lerpf(20.0, -16.0, slam)
 			sword_angle = lerpf(-2.2, 1.15, slam) * f
 		else:
 			var rec := (action_t - 0.58) / 0.42
-			front_hand = chest_pos + torso_right * lerpf(18.0, 5.0, rec) - torso_up * lerpf(14.0, 11.0, rec)
-			sword_angle = lerpf(1.15, -0.45, rec) * f
+			front_hand = chest_pos + torso_right * lerpf(17.0, 4.5, rec) - torso_up * lerpf(16.0, 14.0, rec)
+			sword_angle = lerpf(1.15, -0.42, rec) * f
 	elif _action_pose == &"taunt" and _action_timer > 0.0:
 		var roar := sin(action_t * PI)
-		front_hand = front_shoulder + torso_right * 9.0 + torso_up * (14.0 * roar)
+		front_hand = front_shoulder + torso_right * 8.0 + torso_up * (16.0 * roar)
 		sword_angle = -1.65 * f
 	elif _state == &"run":
-		front_hand = front_shoulder + torso_right * (sin(_stride_phase) * 9.0) - torso_up * 11.0
-		sword_angle = (-0.58 + sin(_stride_phase) * 0.14) * f + _sword_sway
+		front_hand = front_shoulder + torso_right * (sin(_stride_phase) * 9.0) - torso_up * 15.0
+		sword_angle = (-0.55 + sin(_stride_phase) * 0.14) * f + _sword_sway
 
 	_draw_knight_arm(front_shoulder, front_hand, f, iron_light, iron_dark)
 	_draw_greatsword(front_hand, sword_angle, f, sword_grounded, iron_light, iron_dark, iron_rim, visor_col)
-	_draw_pauldron(front_shoulder, 10.6, iron_light, iron_rim, body_alpha)
+	_draw_pauldron(front_shoulder, 6.6, iron_light, iron_rim, body_alpha)
 
 	# Heavy dodge recovery stance spark cue
 	if _state == &"dodge_recovery":
-		draw_rect(Rect2(Vector2(-16.0, -3.0), Vector2(32.0, 2.5)), Color(accent_color.r, accent_color.g, accent_color.b, 0.55))
+		draw_rect(Rect2(Vector2(-12.0, -3.0), Vector2(24.0, 2.5)), Color(accent_color.r, accent_color.g, accent_color.b, 0.55))
 
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
@@ -895,59 +895,59 @@ func _draw_heavy_knight() -> void:
 func _compute_knight_foot_target(is_front: bool, hip_pos: Vector2, f: float, downed: bool, rolling: bool) -> Vector2:
 	var side := 1.0 if is_front else -1.0
 	if rolling:
-		return hip_pos + Vector2(f * (6.0 * side), 10.0)
+		return hip_pos + Vector2(f * (5.0 * side), 14.0)
 	if downed:
 		if is_front:
-			return Vector2(f * 12.0, -1.0)
-		return Vector2(-f * 13.0, -1.5)
+			return Vector2(f * 13.0, -1.0)
+		return Vector2(-f * 15.0, -1.5)
 	if _state == &"wall_climb":
 		var ph := _climb_phase + (0.0 if is_front else PI)
-		return hip_pos + Vector2(f * 8.0, 15.0 - sin(ph) * 7.5)
+		return hip_pos + Vector2(f * 7.0, 28.0 - sin(ph) * 10.0)
 	if _state == &"jump":
-		return hip_pos + Vector2(f * (7.0 if is_front else -8.0), 17.0 if is_front else 21.0)
+		return hip_pos + Vector2(f * (6.0 if is_front else -7.5), 30.0 if is_front else 36.0)
 	if _state == &"fall":
-		return hip_pos + Vector2(f * (8.0 if is_front else -9.0), 21.0)
+		return hip_pos + Vector2(f * (7.0 if is_front else -8.5), 35.0)
 	if _state == &"run":
 		var ph := _stride_phase + (0.0 if is_front else PI)
-		var stride_x := sin(ph) * 14.5
-		var lift_y := maxf(0.0, -cos(ph)) * 9.5
+		var stride_x := sin(ph) * 17.5
+		var lift_y := maxf(0.0, -cos(ph)) * 11.5
 		return Vector2(stride_x, -lift_y)
-	# Grounded heavy stance (idle / guard / dodge recovery / combat)
-	var stance_w := 10.5 if _is_guarding() else 8.0
+	# Sleek tall stance (narrower than before)
+	var stance_w := 8.5 if _is_guarding() else 6.0
 	return Vector2(f * side * stance_w, 0.0)
 
 
 func _draw_knight_leg(hip_joint: Vector2, foot_pos: Vector2, f: float, armor_col: Color, dark_col: Color, rim_col: Color) -> void:
-	var knee := _solve_two_bone_ik(hip_joint, foot_pos, 12.5, 13.0, f)
-	# Thigh cuisse
-	draw_line(hip_joint, knee, dark_col, 9.2, true)
-	draw_line(hip_joint, knee, armor_col, 6.8, true)
-	# Knee poleyn cap
-	draw_circle(knee, 4.6, armor_col)
-	draw_arc(knee, 4.6, 0.0, TAU, 12, rim_col, 1.1, true)
-	# Greave / shin
-	draw_line(knee, foot_pos + Vector2(0.0, -2.5), dark_col, 8.6, true)
-	draw_line(knee, foot_pos + Vector2(0.0, -2.5), armor_col, 6.2, true)
-	# Heavy armored sabaton boot
+	var knee := _solve_two_bone_ik(hip_joint, foot_pos, 20.5, 21.0, f)
+	# Long slim armored thigh cuisse
+	draw_line(hip_joint, knee, dark_col, 6.2, true)
+	draw_line(hip_joint, knee, armor_col, 4.4, true)
+	# Sculpted slim knee poleyn cap
+	draw_circle(knee, 3.4, armor_col)
+	draw_arc(knee, 3.4, 0.0, TAU, 12, rim_col, 1.0, true)
+	# Long slim greave / shin
+	draw_line(knee, foot_pos + Vector2(0.0, -2.5), dark_col, 5.6, true)
+	draw_line(knee, foot_pos + Vector2(0.0, -2.5), armor_col, 3.8, true)
+	# Pointed gothic sabaton boot
 	var boot := PackedVector2Array([
-		foot_pos + Vector2(-4.5 * f, -4.5),
-		foot_pos + Vector2(7.5 * f, -3.0),
-		foot_pos + Vector2(8.5 * f, 0.0),
-		foot_pos + Vector2(-5.5 * f, 0.0),
+		foot_pos + Vector2(-3.2 * f, -4.0),
+		foot_pos + Vector2(7.0 * f, -2.5),
+		foot_pos + Vector2(8.0 * f, 0.0),
+		foot_pos + Vector2(-4.0 * f, 0.0),
 	])
 	draw_colored_polygon(boot, dark_col)
-	draw_line(foot_pos + Vector2(-4.0 * f, -3.5), foot_pos + Vector2(7.0 * f, -2.5), rim_col, 1.2, true)
+	draw_line(foot_pos + Vector2(-2.8 * f, -3.2), foot_pos + Vector2(6.5 * f, -2.0), rim_col, 1.1, true)
 
 
 func _draw_knight_arm(shoulder: Vector2, hand: Vector2, f: float, armor_col: Color, dark_col: Color) -> void:
-	var elbow := _solve_two_bone_ik(shoulder, hand, 10.5, 10.5, -f)
-	draw_line(shoulder, elbow, dark_col, 7.2, true)
-	draw_line(shoulder, elbow, armor_col, 5.2, true)
-	draw_circle(elbow, 3.6, dark_col)
-	draw_line(elbow, hand, dark_col, 6.8, true)
-	draw_line(elbow, hand, armor_col, 4.8, true)
-	# Iron gauntlet
-	draw_circle(hand, 4.0, armor_col)
+	var elbow := _solve_two_bone_ik(shoulder, hand, 13.5, 13.5, -f)
+	draw_line(shoulder, elbow, dark_col, 5.2, true)
+	draw_line(shoulder, elbow, armor_col, 3.6, true)
+	draw_circle(elbow, 2.6, dark_col)
+	draw_line(elbow, hand, dark_col, 4.8, true)
+	draw_line(elbow, hand, armor_col, 3.4, true)
+	# Slim iron gauntlet
+	draw_circle(hand, 3.0, armor_col)
 
 
 func _draw_knight_torso(
@@ -960,42 +960,49 @@ func _draw_knight_torso(
 	iron_rim: Color,
 	alpha: float
 ) -> void:
-	# Broad V-tapered Gothic breastplate
+	# Tall, slim V-tapered Gothic breastplate (narrow waist, sculpted chest)
 	var cuirass := PackedVector2Array([
-		hip_pos - right * 11.5 - up * 2.0,
-		hip_pos + right * 11.5 - up * 2.0,
-		hip_pos + right * 15.5 + up * 22.0,
-		hip_pos - right * 15.5 + up * 22.0,
+		hip_pos - right * 6.5 - up * 2.0,
+		hip_pos + right * 6.5 - up * 2.0,
+		hip_pos + right * 9.6 + up * 29.5,
+		hip_pos - right * 9.6 + up * 29.5,
 	])
 	draw_colored_polygon(cuirass, iron_light)
 
 	# Shaded back-half bevel
 	var shade_half := PackedVector2Array([
-		hip_pos - right * 11.5 - up * 2.0,
-		hip_pos + right * 1.5 - up * 2.0,
-		hip_pos + right * 2.5 + up * 22.0,
-		hip_pos - right * 15.5 + up * 22.0,
+		hip_pos - right * 6.5 - up * 2.0,
+		hip_pos + right * 1.0 - up * 2.0,
+		hip_pos + right * 1.8 + up * 29.5,
+		hip_pos - right * 9.6 + up * 29.5,
 	])
 	draw_colored_polygon(shade_half, iron_mid)
 
 	# Center gothic ridge highlight
-	draw_line(hip_pos + right * 2.0 + up * 1.0, hip_pos + right * 3.0 + up * 21.0, iron_rim, 1.6, true)
+	draw_line(hip_pos + right * 1.4 + up * 1.0, hip_pos + right * 2.0 + up * 28.5, iron_rim, 1.4, true)
 
-	# Heavy leather/iron belt + segmented tassets
+	# Sleek iron belt & tapered waist tassets
 	var belt := PackedVector2Array([
-		hip_pos - right * 12.5 - up * 3.0,
-		hip_pos + right * 12.5 - up * 3.0,
-		hip_pos + right * 12.0 + up * 3.5,
-		hip_pos - right * 12.0 + up * 3.5,
+		hip_pos - right * 7.4 - up * 3.0,
+		hip_pos + right * 7.4 - up * 3.0,
+		hip_pos + right * 7.0 + up * 3.2,
+		hip_pos - right * 7.0 + up * 3.2,
 	])
 	draw_colored_polygon(belt, iron_dark)
-	draw_rect(Rect2(hip_pos + right * 2.0 - Vector2(2.5, 2.5), Vector2(5.0, 5.0)), Color(accent_color.r, accent_color.g, accent_color.b, alpha * 0.85))
+	var tasset := PackedVector2Array([
+		hip_pos - right * 6.2 - up * 3.0,
+		hip_pos + right * 6.2 - up * 3.0,
+		hip_pos + right * 4.2 - up * 11.5,
+		hip_pos - right * 4.2 - up * 11.5,
+	])
+	draw_colored_polygon(tasset, Color(0.28, 0.12, 0.16, alpha * 0.92))
+	draw_rect(Rect2(hip_pos + right * 1.5 - Vector2(2.0, 2.0), Vector2(4.0, 4.0)), Color(accent_color.r, accent_color.g, accent_color.b, alpha * 0.85))
 
 
 func _draw_pauldron(center: Vector2, radius: float, fill_col: Color, rim_col: Color, alpha: float) -> void:
 	draw_circle(center, radius, fill_col)
-	draw_circle(center + Vector2(0.0, 2.2), radius * 0.72, fill_col.darkened(0.24))
-	draw_arc(center, radius, PI * 0.95, TAU + 0.15, 16, Color(rim_col.r, rim_col.g, rim_col.b, alpha * 0.85), 1.8, true)
+	draw_circle(center + Vector2(0.0, 1.6), radius * 0.70, fill_col.darkened(0.24))
+	draw_arc(center, radius, PI * 0.95, TAU + 0.15, 16, Color(rim_col.r, rim_col.g, rim_col.b, alpha * 0.85), 1.5, true)
 
 
 func _draw_knight_helm(
@@ -1011,33 +1018,33 @@ func _draw_knight_helm(
 	var up := Vector2(sin(angle), -cos(angle))
 	var right := Vector2(cos(angle), sin(angle)) * f
 
-	# Bucket greathelm silhouette
+	# Sleek tall gothic knight sallet/greathelm silhouette
 	var helm := PackedVector2Array([
-		head_pos - right * 9.5 - up * 7.5,
-		head_pos + right * 10.0 - up * 7.5,
-		head_pos + right * 9.5 + up * 8.5,
-		head_pos + right * 3.0 + up * 11.5,
-		head_pos - right * 9.5 + up * 8.5,
+		head_pos - right * 5.8 - up * 6.8,
+		head_pos + right * 6.4 - up * 6.5,
+		head_pos + right * 6.0 + up * 6.2,
+		head_pos + right * 1.6 + up * 10.5,
+		head_pos - right * 5.8 + up * 6.5,
 	])
 	draw_colored_polygon(helm, iron_light)
 
-	# Crown dark iron brow band
+	# Crown dark iron crest band
 	var crown := PackedVector2Array([
-		head_pos - right * 9.5 + up * 4.5,
-		head_pos + right * 9.8 + up * 4.5,
-		head_pos + right * 9.5 + up * 8.5,
-		head_pos + right * 3.0 + up * 11.5,
-		head_pos - right * 9.5 + up * 8.5,
+		head_pos - right * 5.8 + up * 3.5,
+		head_pos + right * 6.2 + up * 3.5,
+		head_pos + right * 6.0 + up * 6.2,
+		head_pos + right * 1.6 + up * 10.5,
+		head_pos - right * 5.8 + up * 6.5,
 	])
 	draw_colored_polygon(crown, iron_dark)
-	draw_line(head_pos - right * 9.0 + up * 8.5, head_pos + right * 9.2 + up * 8.5, iron_rim, 1.4, true)
+	draw_line(head_pos - right * 5.4 + up * 6.2, head_pos + right * 5.8 + up * 6.2, iron_rim, 1.2, true)
 
 	# Glowing ember visor slit (flickers slowly when downed)
 	var flicker := 0.45 + 0.35 * sin(_time * 7.5) if downed else 1.0
-	var v_start := head_pos + right * 1.5 + up * 1.2
-	var v_end := head_pos + right * 9.4 + up * 1.2
-	draw_line(v_start, v_end, Color(visor_col.r, visor_col.g, visor_col.b, flicker * 0.45), 5.2, true)
-	draw_line(v_start, v_end, Color(visor_col.r, visor_col.g, visor_col.b, flicker), 2.4, true)
+	var v_start := head_pos + right * 1.0 + up * 0.8
+	var v_end := head_pos + right * 6.2 + up * 0.8
+	draw_line(v_start, v_end, Color(visor_col.r, visor_col.g, visor_col.b, flicker * 0.45), 4.2, true)
+	draw_line(v_start, v_end, Color(visor_col.r, visor_col.g, visor_col.b, flicker), 2.0, true)
 
 
 func _draw_knight_shield(
@@ -1054,8 +1061,8 @@ func _draw_knight_shield(
 	var shield_ang := lean + (0.04 * f if guarding else -0.22 * f)
 	var up := Vector2(sin(shield_ang), -cos(shield_ang))
 	var right := Vector2(cos(shield_ang), sin(shield_ang)) * f
-	var s_width := 8.0 if guarding else 5.5
-	var s_height := 16.5
+	var s_width := 6.0 if guarding else 4.2
+	var s_height := 20.5
 
 	var pts := PackedVector2Array([
 		hand_pos - right * s_width + up * s_height,
@@ -1068,9 +1075,8 @@ func _draw_knight_shield(
 	var rim := Color(1.0, 0.90, 0.36, 0.96) if parrying else (visor_col if guarding else iron_rim)
 	var outline := PackedVector2Array(pts)
 	outline.append(pts[0])
-	draw_polyline(outline, rim, 2.2 if parrying else 1.5, true)
-	# Central boss rivet
-	draw_circle(hand_pos + up * 2.0, 3.0, iron_light)
+	draw_polyline(outline, rim, 2.0 if parrying else 1.4, true)
+	draw_circle(hand_pos + up * 2.5, 2.4, iron_light)
 
 
 func _draw_greatsword(
@@ -1086,33 +1092,32 @@ func _draw_greatsword(
 	var dir := Vector2(0.0, 1.0) if grounded else Vector2(cos(angle) * f, sin(angle))
 	var perp := Vector2(-dir.y, dir.x)
 
-	# Pommel & grip
-	var pommel := hand_pos - dir * 10.0
-	var guard_pt := hand_pos + dir * 4.5
-	var tip := hand_pos + dir * 42.0
+	# Longer, leaner Gothic greatsword
+	var pommel := hand_pos - dir * 12.0
+	var guard_pt := hand_pos + dir * 5.0
+	var tip := hand_pos + dir * 52.0
 
-	draw_line(pommel, guard_pt, iron_dark, 3.4, true)
-	draw_circle(pommel, 2.8, visor_col)
+	draw_line(pommel, guard_pt, iron_dark, 2.8, true)
+	draw_circle(pommel, 2.4, visor_col)
 
-	# Broad Gothic crossguard
-	draw_line(guard_pt - perp * 7.5, guard_pt + perp * 7.5, iron_dark, 4.2, true)
-	draw_line(guard_pt - perp * 6.5, guard_pt + perp * 6.5, iron_rim, 1.4, true)
+	# Sleek Gothic crossguard
+	draw_line(guard_pt - perp * 7.2, guard_pt + perp * 7.2, iron_dark, 3.6, true)
+	draw_line(guard_pt - perp * 6.2, guard_pt + perp * 6.2, iron_rim, 1.2, true)
 
-	# Heavy beveled greatsword blade
+	# Long slender beveled greatsword blade
 	var blade := PackedVector2Array([
-		guard_pt - perp * 4.2,
-		guard_pt + perp * 4.2,
-		hand_pos + dir * 35.0 + perp * 3.0,
+		guard_pt - perp * 3.1,
+		guard_pt + perp * 3.1,
+		hand_pos + dir * 43.0 + perp * 2.1,
 		tip,
-		hand_pos + dir * 35.0 - perp * 3.0,
+		hand_pos + dir * 43.0 - perp * 2.1,
 	])
 	draw_colored_polygon(blade, iron_light)
-	# Fuller / dark iron center line + bright honed edge
-	draw_line(guard_pt + dir * 2.0, hand_pos + dir * 31.0, iron_dark, 1.8, true)
-	draw_line(guard_pt + perp * 3.8, tip, iron_rim, 1.2, true)
+	draw_line(guard_pt + dir * 2.0, hand_pos + dir * 39.0, iron_dark, 1.5, true)
+	draw_line(guard_pt + perp * 2.8, tip, iron_rim, 1.1, true)
 	if _action_heavy and _action_timer > 0.0:
 		var ember_alpha := clampf(_action_timer / _action_duration, 0.25, 1.0)
-		draw_line(guard_pt + perp * 4.0, tip, Color(visor_col.r, visor_col.g, visor_col.b, ember_alpha * 0.9), 2.6, true)
+		draw_line(guard_pt + perp * 3.0, tip, Color(visor_col.r, visor_col.g, visor_col.b, ember_alpha * 0.9), 2.4, true)
 
 
 func _draw_knight_cloak(cloak_col: Color, edge_col: Color) -> void:
@@ -1131,7 +1136,7 @@ func _draw_knight_cloak(cloak_col: Color, edge_col: Color) -> void:
 			raw_dir = pt - to_local(_cloth_points[i - 1])
 		var dir := raw_dir.normalized() if raw_dir.length() > 0.001 else Vector2.DOWN
 		var perp := Vector2(-dir.y, dir.x)
-		var half_w := lerpf(7.5, 13.5, t)
+		var half_w := lerpf(4.8, 9.2, t)
 		left_edge.append(pt + perp * half_w)
 		right_edge.append(pt - perp * half_w)
 
@@ -1142,11 +1147,11 @@ func _draw_knight_cloak(cloak_col: Color, edge_col: Color) -> void:
 		poly.append(right_edge[i])
 
 	draw_colored_polygon(poly, cloak_col)
-	draw_polyline(left_edge, edge_col, 1.4, true)
+	draw_polyline(left_edge, edge_col, 1.3, true)
 
 
 # ---------------------------------------------------------------------------
-# LIGHT AIRY HEALER RIG (Healer — Luminous Illustrated Fantasy Aesthetic)
+# LIGHT AIRY HEALER RIG (Healer — Tall, Willowy, Slender Spirit-Mender)
 # ---------------------------------------------------------------------------
 
 func _draw_airy_healer() -> void:
@@ -1167,139 +1172,142 @@ func _draw_airy_healer() -> void:
 	# 1. Draw multi-segment Verlet luminous scarf ribbon behind figure
 	_draw_healer_scarf(spirit_cyan, spirit_violet, body_alpha)
 
-	# 2. Compute buoyant hover, tilt, and dash elongation
+	# 2. Compute buoyant hover, tilt, and dash elongation (~62px willowy slender silhouette)
 	var hover_y := sin(_time * 4.2) * 3.2
 	if _state == &"run":
 		hover_y = sin(_stride_phase * 2.0) * 2.0 - 1.5
 	elif is_channel:
-		hover_y = -8.5 + sin(_time * 6.0) * 2.2
+		hover_y = -9.5 + sin(_time * 6.0) * 2.2
 
-	var lean := clampf(_velocity.x / 1450.0, -0.28, 0.28)
+	var lean := clampf(_velocity.x / 1450.0, -0.26, 0.26)
 	var scale_vec := _squash
 	if is_dash:
-		lean = 0.42 * f
-		scale_vec = Vector2(1.36, 0.72)
+		lean = 0.40 * f
+		scale_vec = Vector2(1.30, 0.76)
 	elif _state == &"wall_slide":
-		lean = -0.20 * f
+		lean = -0.18 * f
 	elif _state == &"web_swing":
-		lean = clampf(_velocity.x / 900.0, -0.45, 0.45) + 0.16 * f
+		lean = clampf(_velocity.x / 900.0, -0.42, 0.42) + 0.14 * f
 	elif is_channel:
 		lean = 0.0
 
-	var pivot := Vector2(0.0, -21.0 + hover_y)
+	var pivot := Vector2(0.0, -31.0 + hover_y)
 	draw_set_transform(pivot, lean, scale_vec)
 
 	# 3. I-frame luminous halo & dash streak
 	if _invulnerable:
-		draw_circle(Vector2.ZERO, 22.0, Color(spirit_violet.r, spirit_violet.g, spirit_violet.b, 0.18))
-		draw_arc(Vector2.ZERO, 25.0, 0.0, TAU, 28, spirit_violet, 2.5, true)
-		draw_arc(Vector2.ZERO, 19.0, 0.0, TAU, 24, Color(1.0, 1.0, 1.0, 0.55), 1.2, true)
+		draw_circle(Vector2.ZERO, 24.0, Color(spirit_violet.r, spirit_violet.g, spirit_violet.b, 0.16))
+		draw_arc(Vector2.ZERO, 27.0, 0.0, TAU, 28, spirit_violet, 2.3, true)
+		draw_arc(Vector2.ZERO, 21.0, 0.0, TAU, 24, Color(1.0, 1.0, 1.0, 0.50), 1.1, true)
 
 	if is_dash:
-		draw_line(Vector2(-f * 32.0, -4.0), Vector2(f * 14.0, -4.0), Color(spirit_cyan.r, spirit_cyan.g, spirit_cyan.b, 0.78), 3.0, true)
-		draw_line(Vector2(-f * 26.0, 4.0), Vector2(f * 10.0, 4.0), Color(spirit_violet.r, spirit_violet.g, spirit_violet.b, 0.60), 2.0, true)
+		draw_line(Vector2(-f * 32.0, -6.0), Vector2(f * 14.0, -6.0), Color(spirit_cyan.r, spirit_cyan.g, spirit_cyan.b, 0.78), 2.6, true)
+		draw_line(Vector2(-f * 26.0, 5.0), Vector2(f * 10.0, 5.0), Color(spirit_violet.r, spirit_violet.g, spirit_violet.b, 0.60), 1.8, true)
 
-	# 4. Back Sleeve / Arm
-	var back_shoulder := Vector2(-f * 4.5, -8.5)
-	var front_shoulder := Vector2(f * 4.5, -8.5)
-	var back_hand := back_shoulder + Vector2(-f * 6.5, 11.0 + sin(_time * 4.2 + 1.0) * 1.5)
-	var front_hand := front_shoulder + Vector2(f * 7.5, 9.5 + sin(_time * 4.2) * 1.5)
+	# 4. Slender Back Sleeve / Arm
+	var back_shoulder := Vector2(-f * 3.4, -13.0)
+	var front_shoulder := Vector2(f * 3.4, -13.0)
+	var back_hand := back_shoulder + Vector2(-f * 5.2, 15.0 + sin(_time * 4.2 + 1.0) * 1.6)
+	var front_hand := front_shoulder + Vector2(f * 6.0, 13.5 + sin(_time * 4.2) * 1.6)
 
 	if is_channel:
-		var lift := 15.0 + sin(_time * 6.0) * 2.0
-		back_hand = back_shoulder + Vector2(-f * 11.0, -lift)
-		front_hand = front_shoulder + Vector2(f * 11.0, -lift)
+		var lift := 18.0 + sin(_time * 6.0) * 2.0
+		back_hand = back_shoulder + Vector2(-f * 9.5, -lift)
+		front_hand = front_shoulder + Vector2(f * 9.5, -lift)
 	elif is_casting:
 		var ct := 1.0 - clampf(_action_timer / _action_duration, 0.0, 1.0)
 		var flourish := sin(ct * PI)
 		if _action_pose == &"cast_buff":
-			back_hand = back_shoulder + Vector2(-f * 9.0, -14.0 * flourish)
-			front_hand = front_shoulder + Vector2(f * 9.0, -15.0 * flourish)
+			back_hand = back_shoulder + Vector2(-f * 8.0, -16.0 * flourish)
+			front_hand = front_shoulder + Vector2(f * 8.0, -17.0 * flourish)
 		elif _action_pose == &"cast_stasis":
-			back_hand = back_shoulder + Vector2(-f * (14.0 * flourish), -3.0)
-			front_hand = front_shoulder + Vector2(f * (14.0 * flourish), -3.0)
+			back_hand = back_shoulder + Vector2(-f * (13.0 * flourish), -3.0)
+			front_hand = front_shoulder + Vector2(f * (13.0 * flourish), -3.0)
 		elif _action_pose == &"cast_shield":
-			back_hand = back_shoulder + Vector2(f * (6.0 * flourish), -9.0 * flourish)
-			front_hand = front_shoulder + Vector2(f * (13.0 * flourish), -10.0 * flourish)
+			back_hand = back_shoulder + Vector2(f * (5.5 * flourish), -10.0 * flourish)
+			front_hand = front_shoulder + Vector2(f * (12.5 * flourish), -11.0 * flourish)
 		else:
-			back_hand = back_shoulder + Vector2(-f * 5.0, -6.0 * flourish)
-			front_hand = front_shoulder + Vector2(f * (14.5 * flourish), -8.0 * flourish)
+			back_hand = back_shoulder + Vector2(-f * 4.5, -7.0 * flourish)
+			front_hand = front_shoulder + Vector2(f * (14.0 * flourish), -9.0 * flourish)
 	elif _state == &"web_swing":
-		front_hand = front_shoulder + Vector2(f * 4.0, -17.0)
-		back_hand = back_shoulder + Vector2(-f * 10.0, 7.0)
+		front_hand = front_shoulder + Vector2(f * 3.5, -20.0)
+		back_hand = back_shoulder + Vector2(-f * 8.5, 9.0)
 	elif _state == &"wall_slide":
-		front_hand = front_shoulder + Vector2(f * 9.5, -6.5)
-		back_hand = back_shoulder + Vector2(-f * 5.0, 9.0)
+		front_hand = front_shoulder + Vector2(f * 8.0, -8.0)
+		back_hand = back_shoulder + Vector2(-f * 4.5, 11.0)
 	elif is_dash:
-		back_hand = back_shoulder + Vector2(-f * 12.0, 5.0)
-		front_hand = front_shoulder + Vector2(-f * 10.0, 7.0)
+		back_hand = back_shoulder + Vector2(-f * 11.0, 6.0)
+		front_hand = front_shoulder + Vector2(-f * 9.0, 8.0)
 	elif _state == &"fall":
-		back_hand = back_shoulder + Vector2(-f * 10.5, 2.0)
-		front_hand = front_shoulder + Vector2(f * 10.5, 2.0)
+		back_hand = back_shoulder + Vector2(-f * 9.0, 3.0)
+		front_hand = front_shoulder + Vector2(f * 9.0, 3.0)
 
 	_draw_healer_sleeve(back_shoulder, back_hand, robe_shade, active_glow, is_channel or is_casting)
 
-	# 5. Bell-Shaped Flowing Spirit Robe + Animated Hem
-	var hem_flutter := sin(_time * 7.0) * 2.2
-	var hem_spread := 13.5 if _state == &"fall" else (12.0 if is_channel else 10.5)
-	var hem_shift := -f * (5.0 if (_state == &"run" or is_dash) else 0.0)
+	# 5. Tall Slender Flowing Spirit Robe + Subtle Floating Legs Silhouette
+	var hem_flutter := sin(_time * 7.0) * 2.0
+	var hem_spread := 9.2 if _state == &"fall" else (8.4 if is_channel else 7.4)
+	var hem_shift := -f * (4.2 if (_state == &"run" or is_dash) else 0.0)
+	# Subtle slender floating feet peeking below robe hem
+	draw_line(Vector2(-2.2 + hem_shift * 0.4, 18.0), Vector2(-3.0 + hem_shift * 0.7, 27.5), robe_shade, 2.2, true)
+	draw_line(Vector2(2.2 + hem_shift * 0.4, 18.0), Vector2(1.4 + hem_shift * 0.6, 26.5), robe_shade, 2.2, true)
+
 	var robe := PackedVector2Array([
-		Vector2(-5.0, -11.5),
-		Vector2(5.0, -11.5),
-		Vector2(hem_spread + hem_shift, 17.5 + hem_flutter * 0.4),
-		Vector2(4.0 + hem_shift * 0.5, 13.5 - hem_flutter * 0.3),
-		Vector2(-3.0 + hem_shift * 0.5, 16.5 + hem_flutter * 0.4),
-		Vector2(-hem_spread + hem_shift, 17.5 - hem_flutter * 0.4),
+		Vector2(-3.6, -15.5),
+		Vector2(3.6, -15.5),
+		Vector2(4.4, -2.0),
+		Vector2(hem_spread + hem_shift, 23.5 + hem_flutter * 0.4),
+		Vector2(2.8 + hem_shift * 0.5, 19.0 - hem_flutter * 0.3),
+		Vector2(-2.2 + hem_shift * 0.5, 22.0 + hem_flutter * 0.4),
+		Vector2(-hem_spread + hem_shift, 23.5 - hem_flutter * 0.4),
+		Vector2(-4.4, -2.0),
 	])
 	draw_colored_polygon(robe, robe_main)
 
 	# Luminous celestial trim along robe hem
 	var hem_line := PackedVector2Array([
-		Vector2(-hem_spread + hem_shift, 17.5 - hem_flutter * 0.4),
-		Vector2(-3.0 + hem_shift * 0.5, 16.5 + hem_flutter * 0.4),
-		Vector2(4.0 + hem_shift * 0.5, 13.5 - hem_flutter * 0.3),
-		Vector2(hem_spread + hem_shift, 17.5 + hem_flutter * 0.4),
+		Vector2(-hem_spread + hem_shift, 23.5 - hem_flutter * 0.4),
+		Vector2(-2.2 + hem_shift * 0.5, 22.0 + hem_flutter * 0.4),
+		Vector2(2.8 + hem_shift * 0.5, 19.0 - hem_flutter * 0.3),
+		Vector2(hem_spread + hem_shift, 23.5 + hem_flutter * 0.4),
 	])
-	draw_polyline(hem_line, Color(robe_shade.r, robe_shade.g, robe_shade.b, body_alpha * 0.92), 2.0, true)
+	draw_polyline(hem_line, Color(robe_shade.r, robe_shade.g, robe_shade.b, body_alpha * 0.92), 1.8, true)
 	draw_polyline(hem_line, Color(active_glow.r, active_glow.g, active_glow.b, body_alpha * 0.45), 1.0, true)
 
 	# 6. Luminous Chest Soul Core (Tether Anchor heart)
-	var core_pos := Vector2(f * 1.8, -2.5)
+	var core_pos := Vector2(f * 1.4, -6.5)
 	var core_pulse := 1.0 + sin(_time * 6.2) * 0.14
-	draw_circle(core_pos, 6.2 * core_pulse, Color(active_glow.r, active_glow.g, active_glow.b, 0.25))
-	draw_circle(core_pos, 3.6 * core_pulse, active_glow)
-	draw_circle(core_pos, 1.8, Color(1.0, 1.0, 1.0, 0.95))
+	draw_circle(core_pos, 5.2 * core_pulse, Color(active_glow.r, active_glow.g, active_glow.b, 0.25))
+	draw_circle(core_pos, 3.0 * core_pulse, active_glow)
+	draw_circle(core_pos, 1.5, Color(1.0, 1.0, 1.0, 0.95))
 
-	# 7. Gentle Breathing Cowl & Sculpted Pointed Spirit Hood
-	var cowl_breath := sin(_time * 4.2) * 0.7
-	var head_center := Vector2(0.0, -17.5 + cowl_breath * 0.4)
-	# Trailing hood tail
+	# 7. Graceful Slender Pointed Spirit Hood & Cowl
+	var cowl_breath := sin(_time * 4.2) * 0.6
+	var head_center := Vector2(0.0, -22.5 + cowl_breath * 0.4)
 	var hood_tail := PackedVector2Array([
-		head_center + Vector2(-f * 4.0, -7.0),
-		head_center + Vector2(-f * 13.5, -2.5 + sin(_time * 6.5) * 1.4),
-		head_center + Vector2(-f * 7.5, 5.5),
-		head_center + Vector2(-f * 1.0, 4.0),
+		head_center + Vector2(-f * 3.0, -5.8),
+		head_center + Vector2(-f * 11.5, -2.0 + sin(_time * 6.5) * 1.3),
+		head_center + Vector2(-f * 6.0, 4.8),
+		head_center + Vector2(-f * 1.0, 3.5),
 	])
 	draw_colored_polygon(hood_tail, robe_shade)
-	# Hood crown
-	draw_circle(head_center, 9.2, robe_main)
-	draw_arc(head_center, 9.2, -PI * 0.85, PI * 0.15, 16, Color(1.0, 1.0, 1.0, body_alpha * 0.55), 1.4, true)
-	# Inner hood shadow & luminous spirit eyes
-	draw_circle(head_center + Vector2(f * 3.2, 0.5), 5.6, Color(0.14, 0.20, 0.34, body_alpha * 0.88))
-	draw_circle(head_center + Vector2(f * 5.2, -0.5), 2.2, active_glow)
-	draw_circle(head_center + Vector2(f * 5.2, -0.5), 1.1, Color(1.0, 1.0, 1.0, 0.96))
+	draw_circle(head_center, 6.8, robe_main)
+	draw_arc(head_center, 6.8, -PI * 0.85, PI * 0.15, 16, Color(1.0, 1.0, 1.0, body_alpha * 0.55), 1.2, true)
+	draw_circle(head_center + Vector2(f * 2.4, 0.4), 4.2, Color(0.14, 0.20, 0.34, body_alpha * 0.88))
+	draw_circle(head_center + Vector2(f * 4.0, -0.4), 1.7, active_glow)
+	draw_circle(head_center + Vector2(f * 4.0, -0.4), 0.85, Color(1.0, 1.0, 1.0, 0.96))
 
-	# 8. Front Sleeve / Arm (with glowing lifted palms during casting / resurrection)
+	# 8. Slender Front Sleeve / Arm
 	_draw_healer_sleeve(front_shoulder, front_hand, robe_main, active_glow, is_channel or is_casting)
 
 	# Ritual radiant halo behind Healer's head during Resurrection Channel
 	if is_channel:
 		var h_pulse := 1.0 + sin(_time * 9.0) * 0.08
-		draw_arc(head_center + Vector2(0.0, -3.0), 15.0 * h_pulse, 0.0, TAU, 24, Color(ritual_gold.r, ritual_gold.g, ritual_gold.b, 0.78), 2.0, true)
+		draw_arc(head_center + Vector2(0.0, -2.5), 13.5 * h_pulse, 0.0, TAU, 24, Color(ritual_gold.r, ritual_gold.g, ritual_gold.b, 0.78), 1.8, true)
 
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
-	# 9. Orbiting Spirit Censer Lantern (drawn in local space from inertial world position)
+	# 9. Orbiting Spirit Censer Lantern
 	_draw_spirit_censer(active_glow, is_channel or is_casting)
 
 
@@ -1308,18 +1316,18 @@ func _draw_healer_sleeve(shoulder: Vector2, hand: Vector2, sleeve_col: Color, gl
 	var dir := delta_v.normalized() if delta_v.length() > 0.001 else Vector2.DOWN
 	var perp := Vector2(-dir.y, dir.x)
 	var sleeve := PackedVector2Array([
-		shoulder - perp * 2.8,
-		shoulder + perp * 2.8,
-		hand + perp * 4.4,
-		hand - perp * 2.4,
+		shoulder - perp * 2.0,
+		shoulder + perp * 2.0,
+		hand + perp * 3.2,
+		hand - perp * 1.8,
 	])
 	draw_colored_polygon(sleeve, sleeve_col)
 	if glowing_cast:
-		draw_circle(hand, 6.2, Color(glow_col.r, glow_col.g, glow_col.b, 0.30))
-		draw_circle(hand, 3.2, glow_col)
-		draw_circle(hand, 1.5, Color(1.0, 1.0, 1.0, 0.95))
+		draw_circle(hand, 5.4, Color(glow_col.r, glow_col.g, glow_col.b, 0.30))
+		draw_circle(hand, 2.8, glow_col)
+		draw_circle(hand, 1.3, Color(1.0, 1.0, 1.0, 0.95))
 	else:
-		draw_circle(hand, 2.2, Color(glow_col.r, glow_col.g, glow_col.b, 0.72))
+		draw_circle(hand, 1.9, Color(glow_col.r, glow_col.g, glow_col.b, 0.72))
 
 
 func _draw_healer_scarf(cyan_col: Color, violet_col: Color, alpha: float) -> void:
@@ -1335,7 +1343,7 @@ func _draw_healer_scarf(cyan_col: Color, violet_col: Color, alpha: float) -> voi
 		var t1 := float(i + 1) / float(count - 1)
 		var seg_col := cyan_col.lerp(violet_col, (t0 + t1) * 0.5)
 		seg_col.a = alpha * lerpf(0.84, 0.38, t1)
-		var width := lerpf(7.5, 2.6, t1)
+		var width := lerpf(4.8, 1.8, t1)
 		draw_line(local_pts[i], local_pts[i + 1], seg_col, width, true)
 		draw_line(local_pts[i], local_pts[i + 1], Color(1.0, 1.0, 1.0, seg_col.a * 0.55), width * 0.32, true)
 

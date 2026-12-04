@@ -220,7 +220,7 @@ func _cast_direct_heal_projectile() -> void:
 		_spawn_status_text("LOW MANA", Color(0.48, 0.76, 1.0, 1.0), 13)
 		return
 
-	var cast_origin := _controller.global_position + Vector2(0.0, -26.0)
+	var cast_origin := _controller.global_position + Vector2(0.0, -37.0)
 	var aim_dir := _resolve_heal_aim_direction(cast_origin)
 	var heal_amt := 34.0 * _combat.stats.get_heal_multiplier()
 

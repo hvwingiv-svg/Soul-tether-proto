@@ -296,7 +296,8 @@ func _get_owner_body() -> Node2D:
 func _get_popup_world_position(owner_body: Node2D) -> Vector2:
 	if owner_body == null:
 		return Vector2.ZERO
-	return owner_body.global_position + Vector2(0.0, -64.0)
+	var head_offset := -92.0 if (stats != null and stats.role_id == &"muscle") else -70.0
+	return owner_body.global_position + Vector2(0.0, head_offset)
 
 
 func _spawn_text(world_pos: Vector2, text: String, color: Color, font_size: int) -> void:

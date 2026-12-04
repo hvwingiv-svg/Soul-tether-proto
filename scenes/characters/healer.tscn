@@ -26,12 +26,12 @@ max_mana = 120.0
 mana_regen = 16.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
-radius = 11.0
-height = 42.0
+radius = 7.5
+height = 54.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hurtbox"]
-radius = 10.0
-height = 38.0
+radius = 7.0
+height = 50.0
 
 [node name="Healer" type="CharacterBody2D"]
 collision_layer = 4
@@ -43,7 +43,7 @@ abilities = SubResource("Resource_abilities")
 control_mode = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -21)
+position = Vector2(0, -27)
 shape = SubResource("CapsuleShape2D_body")
 
 [node name="VisualDriver" type="Node2D" parent="."]
@@ -55,7 +55,7 @@ accent_color = Color(0.44, 0.92, 0.98, 1)
 iframe_glow_color = Color(0.76, 0.68, 1, 0.95)
 
 [node name="TetherAnchor" type="Marker2D" parent="VisualDriver"]
-position = Vector2(0, -24)
+position = Vector2(0, -37)
 
 [node name="Hurtbox" type="Area2D" parent="."]
 collision_layer = 32
@@ -63,7 +63,7 @@ collision_mask = 16
 monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
-position = Vector2(0, -21)
+position = Vector2(0, -27)
 shape = SubResource("CapsuleShape2D_hurtbox")
 
 [node name="CombatComponent" type="Node" parent="."]

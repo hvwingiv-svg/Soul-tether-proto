@@ -523,7 +523,7 @@ func _draw() -> void:
 	# Render active spider-silk tether during Healer Web Swinging
 	if _web_anchor != null and is_instance_valid(_web_anchor):
 		var anchor_local := to_local(_web_anchor.global_position)
-		draw_line(Vector2(0.0, -24.0), anchor_local, Color(0.86, 0.96, 1.0, 0.92), 2.5, true)
+		draw_line(Vector2(0.0, -36.0), anchor_local, Color(0.86, 0.96, 1.0, 0.92), 2.5, true)
 		draw_circle(anchor_local, 5.0, Color(0.54, 0.92, 1.0, 0.95))
 
 

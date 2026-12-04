@@ -52,10 +52,10 @@ size = Vector2(1000, 80)
 size = Vector2(900, 48)
 
 [sub_resource type="RectangleShape2D" id="Rect_low_tunnel_ceiling"]
-size = Vector2(340, 24)
+size = Vector2(340, 20)
 
 [sub_resource type="RectangleShape2D" id="Rect_amber_gate"]
-size = Vector2(22, 54)
+size = Vector2(22, 66)
 
 [sub_resource type="RectangleShape2D" id="Rect_cyan_gate"]
 size = Vector2(24, 160)
@@ -248,7 +248,7 @@ script = ExtResource("3_platform")
 shape = SubResource("Rect_corridor")
 
 [node name="LowTunnelCeiling" type="StaticBody2D" parent="Geometry"]
-position = Vector2(2350, 258)
+position = Vector2(2350, 246)
 collision_layer = 1
 collision_mask = 0
 script = ExtResource("3_platform")
@@ -438,10 +438,10 @@ shrine_name = "Prelate Sanctum Shrine"
 [node name="Puzzles" type="Node2D" parent="."]
 
 [node name="AmberVaultGate" type="StaticBody2D" parent="Puzzles"]
-position = Vector2(2168, 293)
+position = Vector2(2168, 287)
 script = ExtResource("10_gate")
-gate_size = Vector2(22, 54)
-open_offset = Vector2(0, -58)
+gate_size = Vector2(22, 66)
+open_offset = Vector2(0, -70)
 accent_color = Color(0.98, 0.66, 0.24, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Puzzles/AmberVaultGate"]
@@ -614,12 +614,12 @@ text = "BIG-GUY HEAVY PLATE
 
 [node name="LabelSmallTunnel" type="Label" parent="ZoneLabels"]
 offset_left = 2212.0
-offset_top = 212.0
+offset_top = 200.0
 offset_right = 2520.0
-offset_bottom = 242.0
+offset_bottom = 230.0
 theme_override_colors/font_color = Color(0.48, 0.9, 1, 0.85)
 theme_override_font_sizes/font_size = 12
-text = "50px SMALL-GUY TUNNEL (HEALER ONLY -> UNLOCKS GATE)"
+text = "64px SMALL-GUY TUNNEL (HEALER ONLY -> UNLOCKS GATE)"
 
 [node name="LabelBreakable" type="Label" parent="ZoneLabels"]
 offset_left = 2640.0
