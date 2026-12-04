@@ -1,0 +1,54 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/character_controller.gd" id="1_controller"]
+[ext_resource type="Resource" path="res://resources/movement/muscle_movement.tres" id="2_profile"]
+[ext_resource type="Script" path="res://resources/movement/traversal_abilities.gd" id="3_abilities_script"]
+[ext_resource type="Script" path="res://scripts/characters/placeholder_visual_driver.gd" id="4_visuals"]
+
+[sub_resource type="Resource" id="Resource_abilities"]
+script = ExtResource("3_abilities_script")
+has_double_jump = false
+has_wall_slide_jump = false
+has_wall_climb = false
+has_web_swing = false
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 16.0
+height = 58.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hurtbox"]
+radius = 15.0
+height = 54.0
+
+[node name="Muscle" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_controller")
+role_id = &"muscle"
+profile = ExtResource("2_profile")
+abilities = SubResource("Resource_abilities")
+control_mode = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -29)
+shape = SubResource("CapsuleShape2D_body")
+
+[node name="VisualDriver" type="Node2D" parent="."]
+script = ExtResource("4_visuals")
+archetype = 0
+primary_color = Color(0.55, 0.59, 0.68, 1)
+secondary_color = Color(0.24, 0.27, 0.35, 1)
+accent_color = Color(0.96, 0.61, 0.26, 1)
+iframe_glow_color = Color(0.55, 0.94, 1, 0.92)
+
+[node name="TetherAnchor" type="Marker2D" parent="VisualDriver"]
+position = Vector2(0, -34)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 16
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -29)
+shape = SubResource("CapsuleShape2D_hurtbox")

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="MovementProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/movement/movement_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+display_name = "Healer"
+weight_class = "Light Airy"
+max_run_speed = 370.0
+ground_acceleration = 2900.0
+ground_deceleration = 2700.0
+air_acceleration = 2050.0
+air_deceleration = 1150.0
+turn_around_multiplier = 1.5
+jump_velocity = -565.0
+jump_cut_multiplier = 0.42
+gravity_rise = 960.0
+gravity_fall = 1340.0
+max_fall_speed = 540.0
+coyote_time = 0.13
+jump_buffer_time = 0.14
+apex_velocity_threshold = 65.0
+apex_gravity_multiplier = 0.62
+dodge_style = 1
+dodge_speed = 650.0
+dodge_duration = 0.19
+dodge_startup = 0.0
+iframe_duration = 0.18
+dodge_recovery = 0.04
+dodge_cooldown = 0.42
+recovery_speed_retention = 0.35
+can_air_dodge = true
+dodge_gravity_scale = 0.0
+drop_through_disable_time = 0.16
+footstep_cadence = 0.2
+heavy_landing_threshold = 9999.0
+landing_camera_trauma = 0.0

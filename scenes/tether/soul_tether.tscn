@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/tether/soul_tether.gd" id="1_tether"]
+
+[node name="SoulTether" type="Node2D"]
+z_index = -1
+script = ExtResource("1_tether")
+
+[node name="OuterGlowLine" type="Line2D" parent="."]
+width = 11.0
+default_color = Color(0.42, 0.85, 1, 0.34)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="InnerCoreLine" type="Line2D" parent="."]
+width = 3.2
+default_color = Color(0.86, 0.78, 1, 0.92)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
