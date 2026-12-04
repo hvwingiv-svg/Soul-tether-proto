@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="160" viewBox="0 0 256 160">
+  <defs>
+    <radialGradient id="canopyMist" cx="50%" cy="22%" r="58%">
+      <stop offset="0%" stop-color="#c6ffff" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#5cdbe6" stop-opacity="0.14"/>
+      <stop offset="85%" stop-color="#8b76e8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#192847" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="silkArchGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8ec7e6" stop-opacity="0.35"/>
+      <stop offset="25%" stop-color="#d2f8ff" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="75%" stop-color="#d6d0ff" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#8ec7e6" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="silkVeilGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#aef8fc" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#84b8e8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#84b8e8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="dewGlow" cx="42%" cy="38%" r="56%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="45%" stop-color="#9cfcf8" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#3ac8de" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dewDropBody" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#b4fffc"/>
+      <stop offset="100%" stop-color="#48b8d6"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Ethereal moonlight-cyan mist beneath silk arch -->
+  <ellipse cx="128" cy="48" rx="122" ry="56" fill="url(#canopyMist)"/>
+
+  <!-- Translucent gossamer veil fill inside upper arch corners -->
+  <path d="M0,0 L256,0 L256,118 C222,74 182,42 128,40 C74,42 34,74 0,118 Z" fill="url(#silkVeilGrad)"/>
+
+  <!-- Radial anchor silk threads fanning from top & sides -->
+  <g id="radial-spokes" fill="none" stroke-linecap="round">
+    <!-- Left wing radial anchor strands -->
+    <path d="M6,6 Q68,26 128,16" stroke="#b8f2ff" stroke-width="1.1" opacity="0.55"/>
+    <path d="M4,18 Q54,48 92,46" stroke="#c8f7ff" stroke-width="1" opacity="0.5"/>
+    <path d="M2,46 Q40,64 62,64" stroke="#b5e8ff" stroke-width="0.9" opacity="0.45"/>
+    <path d="M26,4 Q54,44 64,66" stroke="#c2f4ff" stroke-width="0.95" opacity="0.52"/>
+    <path d="M66,2 Q76,34 88,50" stroke="#d8f9ff" stroke-width="0.95" opacity="0.55"/>
+    <path d="M104,2 Q108,24 112,42" stroke="#e3d8ff" stroke-width="0.9" opacity="0.55"/>
+
+    <!-- Center keystone silk fan -->
+    <path d="M128,0 L128,44" stroke="#ffffff" stroke-width="1.2" opacity="0.72"/>
+    <path d="M128,4 L104,44" stroke="#d0fbff" stroke-width="0.9" opacity="0.55"/>
+    <path d="M128,4 L152,44" stroke="#dcd4ff" stroke-width="0.9" opacity="0.55"/>
+
+    <!-- Right wing radial anchor strands -->
+    <path d="M250,6 Q188,26 128,16" stroke="#c8d8ff" stroke-width="1.1" opacity="0.55"/>
+    <path d="M252,18 Q202,48 164,46" stroke="#c8f7ff" stroke-width="1" opacity="0.5"/>
+    <path d="M254,46 Q216,64 194,64" stroke="#b5e8ff" stroke-width="0.9" opacity="0.45"/>
+    <path d="M230,4 Q202,44 192,66" stroke="#d5d0ff" stroke-width="0.95" opacity="0.52"/>
+    <path d="M190,2 Q180,34 168,50" stroke="#d8f9ff" stroke-width="0.95" opacity="0.55"/>
+    <path d="M152,2 Q148,24 144,42" stroke="#c2f8ff" stroke-width="0.9" opacity="0.55"/>
+  </g>
+
+  <!-- Scalloped concentric orb-weaver lace tiers -->
+  <g id="scalloped-lace" fill="none" stroke-linecap="round">
+    <!-- Upper lace tier -->
+    <path d="M10,22 Q34,36 52,26 Q74,38 96,24 Q114,34 128,22 Q142,34 160,24 Q182,38 204,26 Q222,36 246,22" stroke="#dffbff" stroke-width="1.05" opacity="0.68"/>
+    <!-- Middle lace tier -->
+    <path d="M6,56 Q28,68 48,54 Q70,66 94,48 Q112,56 128,42 Q144,56 162,48 Q186,66 208,54 Q228,68 250,56" stroke="#c6f7ff" stroke-width="1.15" opacity="0.72"/>
+    <!-- Lower scalloped gothic-free botanical web lace -->
+    <path d="M4,92 Q24,96 42,78 Q66,86 88,64 Q108,72 128,54 Q148,72 168,64 Q190,86 214,78 Q232,96 252,92" stroke="#e4dcff" stroke-width="1.0" opacity="0.62"/>
+  </g>
+
+  <!-- Primary sweeping luminous spider-silk arch strands -->
+  <g id="primary-arch" fill="none" stroke-linecap="round">
+    <!-- Outer soft cyan glow stroke -->
+    <path d="M2,126 C34,76 74,40 128,38 C182,40 222,76 254,126" stroke="#5ae6e8" stroke-width="4.5" opacity="0.24"/>
+    <!-- Crisp silver-cyan main arch cord -->
+    <path d="M2,126 C34,76 74,40 128,38 C182,40 222,76 254,126" stroke="url(#silkArchGrad)" stroke-width="2.0"/>
+    <!-- Delicate inner draping swag -->
+    <path d="M22,102 C60,72 94,54 128,58 C162,54 196,72 234,102" stroke="url(#silkArchGrad)" stroke-width="1.25" opacity="0.82"/>
+    <!-- Fine cascading lower silk festoons -->
+    <path d="M8,118 Q30,136 52,88" stroke="#c8f8ff" stroke-width="0.9" opacity="0.6"/>
+    <path d="M52,88 Q88,108 128,58" stroke="#e4ffff" stroke-width="0.95" opacity="0.68"/>
+    <path d="M128,58 Q168,108 204,88" stroke="#e4d8ff" stroke-width="0.95" opacity="0.68"/>
+    <path d="M204,88 Q226,136 248,118" stroke="#c8f8ff" stroke-width="0.9" opacity="0.6"/>
+  </g>
+
+  <!-- Dangling vertical dewdrop silk tails -->
+  <g id="silk-tails" fill="none" stroke-linecap="round">
+    <line x1="34" y1="92" x2="34" y2="128" stroke="#c4f8ff" stroke-width="0.9" opacity="0.65"/>
+    <line x1="88" y1="62" x2="88" y2="98" stroke="#dffeff" stroke-width="0.95" opacity="0.72"/>
+    <line x1="128" y1="58" x2="128" y2="108" stroke="#ffffff" stroke-width="1.05" opacity="0.82"/>
+    <line x1="168" y1="62" x2="168" y2="96" stroke="#e4dcff" stroke-width="0.95" opacity="0.72"/>
+    <line x1="222" y1="92" x2="222" y2="128" stroke="#c4f8ff" stroke-width="0.9" opacity="0.65"/>
+  </g>
+
+  <!-- Glowing crystalline dewdrops along the canopy -->
+  <g id="dewdrops">
+    <!-- Center hero dewdrop -->
+    <circle cx="128" cy="112" r="13" fill="url(#dewGlow)"/>
+    <path d="M128,102 C125,107 123,110 123,113 C123,116.5 125.2,119 128,119 C130.8,119 133,116.5 133,113 C133,110 131,107 128,102 Z" fill="url(#dewDropBody)"/>
+    <ellipse cx="126.4" cy="111.5" rx="1.4" ry="2.2" fill="#ffffff" opacity="0.95"/>
+
+    <!-- Left-mid dewdrop -->
+    <circle cx="88" cy="100" r="10" fill="url(#dewGlow)"/>
+    <path d="M88,92 C85.8,96 84.2,98.5 84.2,100.8 C84.2,103.5 85.9,105.5 88,105.5 C90.1,105.5 91.8,103.5 91.8,100.8 C91.8,98.5 90.2,96 88,92 Z" fill="url(#dewDropBody)"/>
+    <circle cx="86.8" cy="99.5" r="1.2" fill="#ffffff"/>
+
+    <!-- Right-mid dewdrop -->
+    <circle cx="168" cy="98" r="10" fill="url(#dewGlow)"/>
+    <path d="M168,90 C165.8,94 164.2,96.5 164.2,98.8 C164.2,101.5 165.9,103.5 168,103.5 C170.1,103.5 171.8,101.5 171.8,98.8 C171.8,96.5 170.2,94 168,90 Z" fill="url(#dewDropBody)"/>
+    <circle cx="166.8" cy="97.5" r="1.2" fill="#ffffff"/>
+
+    <!-- Outer left dewdrop -->
+    <circle cx="34" cy="130" r="9.5" fill="url(#dewGlow)"/>
+    <path d="M34,123 C32,126.5 30.8,128.5 30.8,130.6 C30.8,133 32.2,134.8 34,134.8 C35.8,134.8 37.2,133 37.2,130.6 C37.2,128.5 36,126.5 34,123 Z" fill="url(#dewDropBody)"/>
+    <circle cx="33" cy="129.5" r="1.1" fill="#ffffff"/>
+
+    <!-- Outer right dewdrop -->
+    <circle cx="222" cy="130" r="9.5" fill="url(#dewGlow)"/>
+    <path d="M222,123 C220,126.5 218.8,128.5 218.8,130.6 C218.8,133 220.2,134.8 222,134.8 C223.8,134.8 225.2,133 225.2,130.6 C225.2,128.5 224,126.5 222,123 Z" fill="url(#dewDropBody)"/>
+    <circle cx="221" cy="129.5" r="1.1" fill="#ffffff"/>
+
+    <!-- Tiny bead dewdrops along web intersections -->
+    <circle cx="64" cy="64" r="2.2" fill="#e6ffff" opacity="0.9"/>
+    <circle cx="192" cy="64" r="2.2" fill="#efe6ff" opacity="0.9"/>
+    <circle cx="110" cy="41" r="1.9" fill="#ffffff" opacity="0.9"/>
+    <circle cx="146" cy="41" r="1.9" fill="#ffffff" opacity="0.9"/>
+    <circle cx="48" cy="54" r="1.8" fill="#aefcf9" opacity="0.85"/>
+    <circle cx="208" cy="54" r="1.8" fill="#d9ccff" opacity="0.85"/>
+    <circle cx="128" cy="38" r="2.6" fill="#ffffff" opacity="0.95"/>
+  </g>
+</svg>

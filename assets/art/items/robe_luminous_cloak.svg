@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="cloakGlow" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#60f0ff" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#7c4dff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0b1024" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="robeOuter" x1="20%" y1="5%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#c9f6ff"/>
+      <stop offset="28%" stop-color="#5cc9f5"/>
+      <stop offset="68%" stop-color="#3c4ca8"/>
+      <stop offset="100%" stop-color="#221e5e"/>
+    </linearGradient>
+    <linearGradient id="robeInner" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#172047"/>
+      <stop offset="55%" stop-color="#293575"/>
+      <stop offset="100%" stop-color="#4e46a8"/>
+    </linearGradient>
+    <linearGradient id="mantleTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#a6f2ff"/>
+      <stop offset="100%" stop-color="#b89cff"/>
+    </linearGradient>
+    <radialGradient id="broochGem" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#6cf6ff"/>
+      <stop offset="100%" stop-color="#5d42d4"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Celestial mantle glow -->
+  <circle cx="32" cy="32" r="29" fill="url(#cloakGlow)"/>
+
+  <!-- Deep ethereal inner lining behind open robe skirt -->
+  <path d="M22 25 L42 25 L47 55 C38 59, 26 59, 17 55 Z"
+        fill="url(#robeInner)" stroke="#0c1229" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- Flowing outer luminous cloak & flared angelic sleeves -->
+  <path d="M22 15 C24 8, 40 8, 42 15 L52 24 C56 32, 56 44, 51 54 C46 55, 42 52, 40 47 L42 56 C36 53, 34 45, 32 38 C30 45, 28 53, 22 56 L24 47 C22 52, 18 55, 13 54 C8 44, 8 32, 12 24 Z"
+        fill="url(#robeOuter)" stroke="#0b1126" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Soft hood cowl shadow opening -->
+  <path d="M24 16 C26 10, 38 10, 40 16 C37 21, 27 21, 24 16 Z" fill="#121a3b" stroke="#0c1229" stroke-width="1.4"/>
+  <!-- Luminous hood rim -->
+  <path d="M23 16 C25 9, 39 9, 41 16" fill="none" stroke="#e4ffff" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Draped celestial shoulder mantle / capelet -->
+  <path d="M21 19 L11 26 C15 33, 22 36, 32 34 C42 36, 49 33, 53 26 L43 19 C38 23, 26 23, 21 19 Z"
+        fill="url(#robeOuter)" stroke="#0d1530" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M13 26 C18 32, 24 34, 32 32 C40 34, 46 32, 51 26" fill="none" stroke="url(#mantleTrim)" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Drapery fold shading lines -->
+  <path d="M22 34 L17 51 M42 34 L47 51" stroke="#182352" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M26 35 L24 52 M38 35 L40 52" stroke="#b8f8ff" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- Starlight luminous hem embroidery -->
+  <path d="M13 52 C17 53, 21 51, 23 47 M51 52 C47 53, 43 51, 41 47" fill="none" stroke="#a6f6ff" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M22 54 C26 57, 38 57, 42 54" fill="none" stroke="#d0b8ff" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Silver Crescent & Gem Mantle Clasp at Throat -->
+  <circle cx="32" cy="23" r="4.2" fill="url(#broochGem)" stroke="#e6f7ff" stroke-width="1.4"/>
+  <circle cx="31" cy="22" r="1.2" fill="#ffffff"/>
+
+  <!-- Starlight hem sparkles -->
+  <circle cx="19" cy="44" r="1.3" fill="#ffffff"/>
+  <circle cx="45" cy="44" r="1.3" fill="#ffffff"/>
+  <circle cx="32" cy="48" r="1.5" fill="#92f6ff"/>
+  <circle cx="12" cy="18" r="1.4" fill="#b79cff"/>
+  <circle cx="52" cy="18" r="1.4" fill="#82f6ff"/>
+</svg>

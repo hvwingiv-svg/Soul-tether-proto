@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="256" viewBox="0 0 512 256">
+  <defs>
+    <!-- Weathered Steel & Dark Iron Gradients -->
+    <linearGradient id="steelLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A6B0C4"/>
+      <stop offset="45%" stop-color="#758096"/>
+      <stop offset="100%" stop-color="#3E4659"/>
+    </linearGradient>
+    <linearGradient id="steelMid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8B95AB"/>
+      <stop offset="55%" stop-color="#586175"/>
+      <stop offset="100%" stop-color="#2F3545"/>
+    </linearGradient>
+    <linearGradient id="steelDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A5266"/>
+      <stop offset="60%" stop-color="#2A303E"/>
+      <stop offset="100%" stop-color="#171B24"/>
+    </linearGradient>
+    <linearGradient id="steelBlade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C8D2E3"/>
+      <stop offset="48%" stop-color="#8893A8"/>
+      <stop offset="52%" stop-color="#474F61"/>
+      <stop offset="100%" stop-color="#6B758A"/>
+    </linearGradient>
+    <!-- Tattered Crimson Cloak -->
+    <linearGradient id="crimsonCloak" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7D303E"/>
+      <stop offset="50%" stop-color="#52202A"/>
+      <stop offset="100%" stop-color="#2C1017"/>
+    </linearGradient>
+    <linearGradient id="crimsonShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#471B24"/>
+      <stop offset="100%" stop-color="#200B10"/>
+    </linearGradient>
+    <!-- Ember Trim & Visor Glow -->
+    <linearGradient id="emberTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB963"/>
+      <stop offset="55%" stop-color="#D97A2B"/>
+      <stop offset="100%" stop-color="#8A4216"/>
+    </linearGradient>
+    <radialGradient id="visorGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF2B8" stop-opacity="1"/>
+      <stop offset="45%" stop-color="#F59C42" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#D95D1E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="soulAnchorGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE6A3" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#F59C42" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#F59C42" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Oiled Leather -->
+    <linearGradient id="leatherDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4F372C"/>
+      <stop offset="100%" stop-color="#261914"/>
+    </linearGradient>
+    <!-- Ground Contact Shadow -->
+    <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0C0E14" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#0C0E14" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ===================================================================== -->
+  <!-- LEFT PANEL: FULL ASSEMBLED MUSCLE SILHOUETTE (Heavy Armored Sentinel) -->
+  <!-- ===================================================================== -->
+  <g id="muscle_full_silhouette">
+    <!-- Ground contact shadow -->
+    <ellipse cx="106" cy="236" rx="64" ry="10" fill="url(#groundShadow)"/>
+
+    <!-- Back Greatsword slung angled across back / grounded behind -->
+    <g id="full_greatsword" transform="translate(52, 134) rotate(-24)">
+      <!-- Blade -->
+      <path d="M-8,-108 L0,-124 L8,-108 L10,16 L-10,16 Z" fill="url(#steelBlade)" stroke="#141821" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Fuller groove & chips -->
+      <line x1="0" y1="-106" x2="0" y2="10" stroke="#282E3D" stroke-width="2.5"/>
+      <path d="M8,-68 L5,-65 L9,-62" fill="none" stroke="#141821" stroke-width="1.5"/>
+      <path d="M-9,-36 L-5,-33 L-9,-30" fill="none" stroke="#141821" stroke-width="1.5"/>
+      <!-- Crossguard -->
+      <path d="M-24,14 L24,14 L20,23 L-20,23 Z" fill="url(#steelDark)" stroke="#141821" stroke-width="2"/>
+      <rect x="-18" y="16" width="36" height="3" fill="url(#emberTrim)"/>
+      <!-- Grip & Pommel -->
+      <rect x="-4.5" y="23" width="9" height="30" rx="2" fill="url(#leatherDark)" stroke="#141821" stroke-width="1.8"/>
+      <line x1="-4" y1="29" x2="4" y2="33" stroke="#6E4D3E" stroke-width="1.5"/>
+      <line x1="-4" y1="37" x2="4" y2="41" stroke="#6E4D3E" stroke-width="1.5"/>
+      <line x1="-4" y1="45" x2="4" y2="49" stroke="#6E4D3E" stroke-width="1.5"/>
+      <polygon points="0,52 8,60 0,68 -8,60" fill="url(#emberTrim)" stroke="#141821" stroke-width="1.8"/>
+    </g>
+
+    <!-- Tattered Crimson Cloak (behind torso) -->
+    <g id="full_cloak">
+      <path d="M74,78 C54,96 36,154 24,218 L44,206 L52,226 L70,210 L82,224 L98,208 L114,218 L116,120 Z" fill="url(#crimsonCloak)" stroke="#141821" stroke-width="2.2" stroke-linejoin="round"/>
+      <!-- Inner cloak fold shadows -->
+      <path d="M68,96 C54,132 45,172 39,207 L56,198 C64,166 72,130 82,98 Z" fill="url(#crimsonShadow)" opacity="0.72"/>
+      <path d="M88,104 C82,144 76,178 72,210 L88,204 C94,172 98,140 100,104 Z" fill="url(#crimsonShadow)" opacity="0.58"/>
+      <!-- Ember-stitched worn hem accents -->
+      <path d="M27,212 L44,202 L52,220" fill="none" stroke="#B85A1E" stroke-width="1.4" opacity="0.8"/>
+    </g>
+
+    <!-- Back Armored Leg -->
+    <g id="full_leg_back">
+      <!-- Thigh -->
+      <path d="M76,156 L98,156 L95,192 L72,192 Z" fill="url(#steelDark)" stroke="#141821" stroke-width="2"/>
+      <!-- Knee Poleyn -->
+      <path d="M70,186 L97,186 L95,202 L72,202 Z" fill="url(#steelMid)" stroke="#141821" stroke-width="2"/>
+      <!-- Greave & Sabaton -->
+      <path d="M72,200 L94,200 L92,228 L68,228 Z" fill="url(#steelDark)" stroke="#141821" stroke-width="2"/>
+      <path d="M66,226 L102,226 L106,235 L64,235 Z" fill="url(#steelMid)" stroke="#141821" stroke-width="2" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Front Armored Leg -->
+    <g id="full_leg_front">
+      <!-- Thigh -->
+      <path d="M104,156 L128,156 L132,192 L106,192 Z" fill="url(#steelMid)" stroke="#141821" stroke-width="2"/>
+      <!-- Knee Poleyn -->
+      <path d="M104,185 L134,185 L136,202 L106,202 Z" fill="url(#steelLight)" stroke="#141821" stroke-width="2"/>
+      <line x1="108" y1="192" x2="132" y2="192" stroke="url(#emberTrim)" stroke-width="2"/>
+      <!-- Greave & Sabaton -->
+      <path d="M107,201 L133,201 L131,228 L108,228 Z" fill="url(#steelMid)" stroke="#141821" stroke-width="2"/>
+      <line x1="120" y1="203" x2="120" y2="226" stroke="#B6C0D4" stroke-width="1.5" opacity="0.65"/>
+      <path d="M106,226 L144,226 L149,236 L104,236 Z" fill="url(#steelLight)" stroke="#141821" stroke-width="2" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Back Pauldron -->
+    <g id="full_pauldron_back">
+      <path d="M60,82 C54,98 60,118 76,120 L86,104 L82,78 Z" fill="url(#steelDark)" stroke="#141821" stroke-width="2"/>
+      <path d="M60,96 C66,102 74,104 82,102" fill="none" stroke="url(#emberTrim)" stroke-width="1.8"/>
+    </g>
+
+    <!-- Broad Layered Plate Cuirass -->
+    <g id="full_cuirass">
+      <!-- Chainmail under-skirt -->
+      <path d="M74,150 L132,150 L136,172 L70,172 Z" fill="#232836" stroke="#141821" stroke-width="2"/>
+      <!-- Tassets -->
+      <path d="M72,146 L94,146 L90,168 L69,165 Z" fill="url(#steelDark)" stroke="#141821" stroke-width="1.8"/>
+      <path d="M110,146 L134,146 L137,165 L114,168 Z" fill="url(#steelMid)" stroke="#141821" stroke-width="1.8"/>
+      <path d="M93,146 L112,146 L110,166 L95,166 Z" fill="url(#crimsonCloak)" stroke="#141821" stroke-width="1.6"/>
+      <!-- Main Breastplate -->
+      <path d="M72,82 L134,82 L138,128 L126,144 L80,144 L68,128 Z" fill="url(#steelMid)" stroke="#141821" stroke-width="2.2" stroke-linejoin="round"/>
+      <!-- Layered chest plastron -->
+      <path d="M80,86 L128,86 L124,116 L104,126 L84,116 Z" fill="url(#steelLight)" stroke="#141821" stroke-width="1.8"/>
+      <!-- Gorget collar -->
+      <path d="M82,78 L124,78 L128,88 L78,88 Z" fill="url(#steelDark)" stroke="#141821" stroke-width="1.8"/>
+      <line x1="82" y1="85" x2="124" y2="85" stroke="url(#emberTrim)" stroke-width="2"/>
+      <!-- Heavy Belt & Iron Buckle -->
+      <rect x="74" y="134" width="58" height="12" rx="2" fill="url(#leatherDark)" stroke="#141821" stroke-width="2"/>
+      <rect x="98" y="132" width="14" height="16" rx="2" fill="url(#emberTrim)" stroke="#141821" stroke-width="1.8"/>
+      <rect x="102" y="136" width="6" height="8" fill="#261914"/>
+      <!-- Soul Anchor Emblem at Chest -->
+      <circle cx="106" cy="105" r="11" fill="url(#soulAnchorGlow)"/>
+      <polygon points="106,98 111,105 106,112 101,105" fill="#FFD480" stroke="#7A3A12" stroke-width="1.2"/>
+    </g>
+
+    <!-- Front Heavy Arm & Gauntlet -->
+    <g id="full_arm_front">
+      <path d="M126,104 L144,110 L146,144 L128,144 Z" fill="url(#steelDark)" stroke="#141821" stroke-width="2"/>
+      <path d="M128,136 L149,138 L151,158 L131,158 Z" fill="url(#steelLight)" stroke="#141821" stroke-width="2"/>
+    </g>
+
+    <!-- Heavy Layered Front Pauldron -->
+    <g id="full_pauldron_front">
+      <path d="M114,80 C138,76 156,92 154,116 C140,122 122,120 112,110 Z" fill="url(#steelLight)" stroke="#141821" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M116,96 C132,96 144,100 153,108" fill="none" stroke="#1E222E" stroke-width="2"/>
+      <path d="M114,108 C130,110 142,112 152,116" fill="none" stroke="url(#emberTrim)" stroke-width="2.2"/>
+      <!-- Rivet studs -->
+      <circle cx="126" cy="88" r="2" fill="#E3EAF7"/>
+      <circle cx="138" cy="91" r="2" fill="#E3EAF7"/>
+      <circle cx="146" cy="99" r="2" fill="#E3EAF7"/>
+    </g>
+
+    <!-- Greathelm with Glowing Amber Visor -->
+    <g id="full_greathelm">
+      <!-- Helm main shell -->
+      <path d="M84,42 C84,30 124,30 124,42 L127,76 C120,83 90,83 83,76 Z" fill="url(#steelLight)" stroke="#141821" stroke-width="2.2" stroke-linejoin="round"/>
+      <!-- Fluted crown ridge -->
+      <path d="M86,44 L124,44 L122,36 L88,36 Z" fill="url(#steelDark)" stroke="#141821" stroke-width="1.6"/>
+      <path d="M104,31 L108,31 L110,45 L102,45 Z" fill="url(#emberTrim)" stroke="#141821" stroke-width="1.2"/>
+      <!-- Faceplate bevel & breathing slits -->
+      <path d="M108,45 L125,45 L127,76 L108,80 Z" fill="url(#steelMid)" opacity="0.85"/>
+      <line x1="108" y1="45" x2="108" y2="80" stroke="#222733" stroke-width="1.8"/>
+      <!-- Recessed dark visor cavity -->
+      <path d="M98,54 L125,54 L125,62 L117,62 L117,74 L111,74 L111,62 L98,62 Z" fill="#12141C"/>
+      <!-- Glowing Amber Visor Glow -->
+      <ellipse cx="114" cy="58" rx="14" ry="7" fill="url(#visorGlow)"/>
+      <rect x="103" y="56" width="20" height="4" rx="1.5" fill="#FFDF8E"/>
+      <rect x="112.5" y="58" width="3" height="12" rx="1" fill="#F59C42" opacity="0.85"/>
+      <!-- Breather rivets -->
+      <circle cx="94" cy="68" r="1.4" fill="#181C26"/>
+      <circle cx="100" cy="68" r="1.4" fill="#181C26"/>
+      <circle cx="94" cy="73" r="1.4" fill="#181C26"/>
+      <circle cx="100" cy="73" r="1.4" fill="#181C26"/>
+    </g>
+
+    <!-- Heavy Tower Shield braced at front-right -->
+    <g id="full_tower_shield" transform="translate(148, 120)">
+      <path d="M0,0 L34,4 L36,78 L18,96 L-2,84 Z" fill="url(#steelDark)" stroke="#141821" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M5,6 L29,9 L31,74 L18,88 L3,79 Z" fill="url(#steelMid)" stroke="url(#emberTrim)" stroke-width="2"/>
+      <!-- Vertical center boss ridge -->
+      <path d="M17,9 L21,9 L22,84 L18,88 L15,84 Z" fill="url(#steelLight)"/>
+      <!-- Cross emblem -->
+      <rect x="7" y="34" width="22" height="5" fill="url(#emberTrim)"/>
+      <circle cx="18" cy="36.5" r="5" fill="#2A303E" stroke="#FFB963" stroke-width="1.6"/>
+      <!-- Battle notches -->
+      <path d="M35,28 L31,31 L35,33" fill="none" stroke="#141821" stroke-width="1.8"/>
+      <path d="M36,56 L32,59 L35,61" fill="none" stroke="#141821" stroke-width="1.8"/>
+    </g>
+  </g>
+
+  <!-- Subtle Sheet Separation Hairline -->
+  <line x1="214" y1="16" x2="214" y2="240" stroke="#5A647A" stroke-width="1" stroke-dasharray="4 4" opacity="0.45"/>
+
+  <!-- ===================================================================== -->
+  <!-- RIGHT PANEL: MODULAR SPINE-READY BODY PARTS                           -->
+  <!-- ===================================================================== -->
+  <g id="muscle_modular_parts">
+
+    <!-- 1. Modular Greathelm (x: 230..286, y: 16..76) -->
+    <g id="part_greathelm" transform="translate(232, 18)">
+      <path d="M6,14 C6,2 48,2 48,14 L51,50 C43,58 12,58 5,50 Z" fill="url(#steelLight)" stroke="#141821" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M8,16 L48,16 L46,8 L10,8 Z" fill="url(#steelDark)" stroke="#141821" stroke-width="1.6"/>
+      <path d="M26,3 L31,3 L33,17 L24,17 Z" fill="url(#emberTrim)" stroke="#141821" stroke-width="1.2"/>
+      <path d="M30,17 L49,17 L51,50 L30,54 Z" fill="url(#steelMid)" opacity="0.82"/>
+      <path d="M20,27 L49,27 L49,35 L40,35 L40,48 L34,48 L34,35 L20,35 Z" fill="#12141C"/>
+      <ellipse cx="37" cy="31" rx="14" ry="7" fill="url(#visorGlow)"/>
+      <rect x="24" y="29" width="22" height="4.2" rx="1.5" fill="#FFDF8E"/>
+      <rect x="35.5" y="31" width="3" height="13" rx="1" fill="#F59C42" opacity="0.85"/>
+      <circle cx="15" cy="41" r="1.5" fill="#181C26"/>
+      <circle cx="21" cy="41" r="1.5" fill="#181C26"/>
+      <circle cx="15" cy="46" r="1.5" fill="#181C26"/>
+      <circle cx="21" cy="46" r="1.5" fill="#181C26"/>
+    </g>
+
+    <!-- 2. Modular Broad Layered Cuirass (x: 296..374, y: 14..94) -->
+    <g id="part_cuirass" transform="translate(300, 16)">
+      <path d="M8,8 L66,8 L71,52 L58,68 L16,68 L3,52 Z" fill="url(#steelMid)" stroke="#141821" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M16,12 L58,12 L54,42 L37,51 L20,42 Z" fill="url(#steelLight)" stroke="#141821" stroke-width="1.8"/>
+      <path d="M16,3 L58,3 L62,13 L12,13 Z" fill="url(#steelDark)" stroke="#141821" stroke-width="1.8"/>
+      <line x1="16" y1="10" x2="58" y2="10" stroke="url(#emberTrim)" stroke-width="2"/>
+      <rect x="9" y="58" width="56" height="12" rx="2" fill="url(#leatherDark)" stroke="#141821" stroke-width="2"/>
+      <rect x="30" y="56" width="14" height="16" rx="2" fill="url(#emberTrim)" stroke="#141821" stroke-width="1.8"/>
+      <rect x="34" y="60" width="6" height="8" fill="#261914"/>
+      <!-- Soul anchor chest core -->
+      <circle cx="37" cy="31" r="11" fill="url(#soulAnchorGlow)"/>
+      <polygon points="37,24 42,31 37,38 32,31" fill="#FFD480" stroke="#7A3A12" stroke-width="1.2"/>
+    </g>
+
+    <!-- 3. Modular Pauldrons (Front & Back) (x: 230..288, y: 92..156) -->
+    <g id="part_pauldrons" transform="translate(230, 96)">
+      <!-- Front Pauldron -->
+      <path d="M4,6 C28,2 48,18 46,42 C32,48 14,46 2,36 Z" fill="url(#steelLight)" stroke="#141821" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M6,22 C22,22 34,26 45,34" fill="none" stroke="#1E222E" stroke-width="2"/>
+      <path d="M4,34 C20,36 32,38 44,42" fill="none" stroke="url(#emberTrim)" stroke-width="2.2"/>
+      <circle cx="16" cy="14" r="2" fill="#E3EAF7"/>
+      <circle cx="28" cy="17" r="2" fill="#E3EAF7"/>
+      <circle cx="37" cy="25" r="2" fill="#E3EAF7"/>
+      <!-- Back Pauldron nested slightly below-right -->
+      <path d="M36,48 C50,46 60,56 58,72 C48,76 38,74 32,66 Z" fill="url(#steelDark)" stroke="#141821" stroke-width="2"/>
+      <path d="M34,62 C44,64 51,66 57,69" fill="none" stroke="url(#emberTrim)" stroke-width="1.8"/>
+    </g>
+
+    <!-- 4. Modular Armored Greaves (Front & Back) (x: 298..374, y: 102..182) -->
+    <g id="part_greaves" transform="translate(302, 102)">
+      <!-- Front Greave -->
+      <g id="part_greave_front">
+        <path d="M4,4 L28,4 L31,34 L6,34 Z" fill="url(#steelMid)" stroke="#141821" stroke-width="2"/>
+        <path d="M3,28 L33,28 L34,43 L4,43 Z" fill="url(#steelLight)" stroke="#141821" stroke-width="2"/>
+        <line x1="7" y1="35" x2="30" y2="35" stroke="url(#emberTrim)" stroke-width="2"/>
+        <path d="M6,42 L31,42 L29,68 L7,68 Z" fill="url(#steelMid)" stroke="#141821" stroke-width="2"/>
+        <path d="M5,66 L40,66 L44,75 L3,75 Z" fill="url(#steelLight)" stroke="#141821" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+      <!-- Back Greave -->
+      <g id="part_greave_back" transform="translate(46, 6)">
+        <path d="M4,2 L24,2 L26,28 L6,28 Z" fill="url(#steelDark)" stroke="#141821" stroke-width="2"/>
+        <path d="M3,24 L27,24 L26,38 L4,38 Z" fill="url(#steelMid)" stroke="#141821" stroke-width="2"/>
+        <path d="M5,37 L25,37 L23,61 L6,61 Z" fill="url(#steelDark)" stroke="#141821" stroke-width="2"/>
+        <path d="M4,59 L34,59 L37,67 L2,67 Z" fill="url(#steelMid)" stroke="#141821" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <!-- 5. Modular Tattered Crimson Cloak (x: 228..318, y: 182..248) -->
+    <g id="part_cloak" transform="translate(228, 178)">
+      <path d="M18,6 L56,6 L78,56 L62,48 L52,64 L36,52 L24,66 L10,50 L2,60 Z" fill="url(#crimsonCloak)" stroke="#141821" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M24,10 L36,50 L48,46 L42,10 Z" fill="url(#crimsonShadow)" opacity="0.68"/>
+      <!-- Iron cloak clasp -->
+      <rect x="20" y="3" width="34" height="7" rx="2" fill="url(#steelDark)" stroke="#141821" stroke-width="1.6"/>
+      <circle cx="27" cy="6.5" r="2" fill="#FFB963"/>
+      <circle cx="47" cy="6.5" r="2" fill="#FFB963"/>
+    </g>
+
+    <!-- 6. Modular Greatsword (vertical, x: 392..438, y: 14..242) -->
+    <g id="part_greatsword" transform="translate(414, 136)">
+      <!-- Blade -->
+      <path d="M-10,-104 L0,-122 L10,-104 L12,32 L-12,32 Z" fill="url(#steelBlade)" stroke="#141821" stroke-width="2.2" stroke-linejoin="round"/>
+      <line x1="0" y1="-102" x2="0" y2="24" stroke="#282E3D" stroke-width="2.8"/>
+      <!-- Ember runic etchings near ricasso -->
+      <line x1="-5" y1="8" x2="5" y2="8" stroke="url(#emberTrim)" stroke-width="1.8"/>
+      <line x1="-5" y1="16" x2="5" y2="16" stroke="url(#emberTrim)" stroke-width="1.8"/>
+      <!-- Battle nicks -->
+      <path d="M10,-62 L6,-58 L11,-55" fill="none" stroke="#141821" stroke-width="1.6"/>
+      <path d="M-11,-24 L-7,-21 L-11,-18" fill="none" stroke="#141821" stroke-width="1.6"/>
+      <!-- Gothic Crossguard -->
+      <path d="M-26,30 L26,30 L22,40 L-22,40 Z" fill="url(#steelDark)" stroke="#141821" stroke-width="2"/>
+      <rect x="-20" y="33" width="40" height="3.5" fill="url(#emberTrim)"/>
+      <!-- Grip -->
+      <rect x="-5" y="40" width="10" height="42" rx="2" fill="url(#leatherDark)" stroke="#141821" stroke-width="1.8"/>
+      <line x1="-4.5" y1="48" x2="4.5" y2="53" stroke="#6E4D3E" stroke-width="1.6"/>
+      <line x1="-4.5" y1="58" x2="4.5" y2="63" stroke="#6E4D3E" stroke-width="1.6"/>
+      <line x1="-4.5" y1="68" x2="4.5" y2="73" stroke="#6E4D3E" stroke-width="1.6"/>
+      <!-- Pommel -->
+      <polygon points="0,81 10,92 0,103 -10,92" fill="url(#emberTrim)" stroke="#141821" stroke-width="2"/>
+      <circle cx="0" cy="92" r="3" fill="#2A303E"/>
+    </g>
+
+    <!-- 7. Modular Tower Shield (x: 448..504, y: 48..208) -->
+    <g id="part_tower_shield" transform="translate(450, 50)">
+      <path d="M4,4 L48,8 L50,118 L26,148 L2,126 Z" fill="url(#steelDark)" stroke="#141821" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M10,12 L42,15 L44,112 L26,136 L8,118 Z" fill="url(#steelMid)" stroke="url(#emberTrim)" stroke-width="2.2"/>
+      <!-- Vertical center reinforcement ridge -->
+      <path d="M24,14 L29,14 L30,130 L26,136 L22,130 Z" fill="url(#steelLight)"/>
+      <!-- Horizontal reinforcement bar + central boss -->
+      <rect x="11" y="56" width="31" height="7" fill="url(#emberTrim)"/>
+      <circle cx="26.5" cy="59.5" r="7.5" fill="#2A303E" stroke="#FFB963" stroke-width="2"/>
+      <circle cx="26.5" cy="59.5" r="3" fill="#FFD480"/>
+      <!-- Corner iron rivets -->
+      <circle cx="15" cy="20" r="1.8" fill="#D5DFEE"/>
+      <circle cx="38" cy="22" r="1.8" fill="#D5DFEE"/>
+      <circle cx="14" cy="112" r="1.8" fill="#D5DFEE"/>
+      <circle cx="38" cy="108" r="1.8" fill="#D5DFEE"/>
+      <!-- Battle wear notches -->
+      <path d="M49,42 L44,46 L49,49" fill="none" stroke="#141821" stroke-width="1.8"/>
+      <path d="M49,88 L45,92 L49,95" fill="none" stroke="#141821" stroke-width="1.8"/>
+    </g>
+
+  </g>
+</svg>

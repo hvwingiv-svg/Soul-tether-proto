@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=3]
+[gd_scene load_steps=45 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/prototype_session.gd" id="1_session"]
 [ext_resource type="Script" path="res://scripts/levels/gym_backdrop.gd" id="2_backdrop"]
@@ -18,6 +18,8 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/shield_bruiser.tscn" id="16_bruiser"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/shadow_stalker.tscn" id="17_stalker"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/boss_undying_prelate.tscn" id="18_boss3"]
+[ext_resource type="Script" path="res://scripts/levels/gothic_art_layer.gd" id="19_gothic_art"]
+[ext_resource type="Script" path="res://scripts/levels/fantasy_art_layer.gd" id="20_fantasy_art"]
 
 [sub_resource type="RectangleShape2D" id="Rect_wall"]
 size = Vector2(48, 1080)
@@ -97,6 +99,16 @@ script = ExtResource("1_session")
 [node name="GymBackdrop" type="Node2D" parent="."]
 z_index = -10
 script = ExtResource("2_backdrop")
+
+[node name="FantasyArtLayer" type="Node2D" parent="."]
+z_index = -7
+script = ExtResource("20_fantasy_art")
+fantasy_zones = Array[Rect2]([Rect2(-440, -320, 360, 640), Rect2(1120, -320, 705, 844), Rect2(2825, -320, 750, 844)])
+
+[node name="GothicArtLayer" type="Node2D" parent="."]
+z_index = -6
+script = ExtResource("19_gothic_art")
+gothic_zones = Array[Rect2]([Rect2(-80, -320, 1200, 640), Rect2(1825, -320, 1000, 640), Rect2(3575, -320, 1150, 640), Rect2(4725, -360, 1000, 680)])
 
 [node name="Geometry" type="Node2D" parent="."]
 

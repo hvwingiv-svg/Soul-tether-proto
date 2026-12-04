@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="320" viewBox="0 0 256 320">
+  <defs>
+    <linearGradient id="stoneMain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3c4454"/>
+      <stop offset="45%" stop-color="#282e3b"/>
+      <stop offset="100%" stop-color="#171b24"/>
+    </linearGradient>
+    <linearGradient id="stoneLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#535e72"/>
+      <stop offset="35%" stop-color="#353d4d"/>
+      <stop offset="100%" stop-color="#1e232e"/>
+    </linearGradient>
+    <linearGradient id="stoneDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222733"/>
+      <stop offset="100%" stop-color="#0f1218"/>
+    </linearGradient>
+    <linearGradient id="jambLeft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#181c25"/>
+      <stop offset="30%" stop-color="#333b4a"/>
+      <stop offset="72%" stop-color="#272d39"/>
+      <stop offset="100%" stop-color="#12151d"/>
+    </linearGradient>
+    <linearGradient id="jambRight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#12151d"/>
+      <stop offset="28%" stop-color="#2c3342"/>
+      <stop offset="70%" stop-color="#3a4253"/>
+      <stop offset="100%" stop-color="#171b23"/>
+    </linearGradient>
+    <linearGradient id="keystoneGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5a6578"/>
+      <stop offset="45%" stop-color="#363e4e"/>
+      <stop offset="100%" stop-color="#1d222c"/>
+    </linearGradient>
+    <linearGradient id="ironPlate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#45332b"/>
+      <stop offset="55%" stop-color="#26201f"/>
+      <stop offset="100%" stop-color="#141112"/>
+    </linearGradient>
+    <linearGradient id="plinthGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#454f61"/>
+      <stop offset="25%" stop-color="#2b313f"/>
+      <stop offset="100%" stop-color="#14171f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer gothic masonry frame with hollow pointed lancet opening -->
+  <path d="M 10,318 L 10,16 L 246,16 L 246,318 L 194,318 L 194,164 C 194,108 168,66 128,44 C 88,66 62,108 62,164 L 62,318 Z"
+        fill="url(#stoneMain)" stroke="#0c0e13" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Top cornice stone ledge -->
+  <rect x="4" y="8" width="248" height="12" rx="1" fill="url(#stoneLight)" stroke="#0b0d12" stroke-width="2"/>
+  <line x1="6" y1="10" x2="250" y2="10" stroke="#6a768c" stroke-width="1.2" opacity="0.65"/>
+  <rect x="8" y="20" width="240" height="6" fill="#171b24" stroke="#0c0e13" stroke-width="1.2"/>
+
+  <!-- Upper spandrel ashlar masonry lines -->
+  <g stroke="#0e1118" stroke-width="1.5" opacity="0.85">
+    <line x1="10" y1="54" x2="96" y2="54"/>
+    <line x1="160" y1="54" x2="246" y2="54"/>
+    <line x1="10" y1="86" x2="76" y2="86"/>
+    <line x1="180" y1="86" x2="246" y2="86"/>
+    <line x1="10" y1="118" x2="62" y2="118"/>
+    <line x1="194" y1="118" x2="246" y2="118"/>
+    <line x1="48" y1="26" x2="48" y2="54"/>
+    <line x1="208" y1="26" x2="208" y2="54"/>
+    <line x1="30" y1="54" x2="30" y2="86"/>
+    <line x1="226" y1="54" x2="226" y2="86"/>
+    <line x1="44" y1="86" x2="44" y2="118"/>
+    <line x1="212" y1="86" x2="212" y2="118"/>
+  </g>
+
+  <!-- Subtle spandrel trefoil blind-tracery reliefs -->
+  <g fill="#161a23" stroke="#3c4557" stroke-width="1.3">
+    <circle cx="38" cy="54" r="13"/>
+    <circle cx="38" cy="49" r="5" fill="#11141c" stroke="#475266" stroke-width="1"/>
+    <circle cx="33" cy="57" r="5" fill="#11141c" stroke="#475266" stroke-width="1"/>
+    <circle cx="43" cy="57" r="5" fill="#11141c" stroke="#475266" stroke-width="1"/>
+
+    <circle cx="218" cy="54" r="13"/>
+    <circle cx="218" cy="49" r="5" fill="#11141c" stroke="#475266" stroke-width="1"/>
+    <circle cx="213" cy="57" r="5" fill="#11141c" stroke="#475266" stroke-width="1"/>
+    <circle cx="223" cy="57" r="5" fill="#11141c" stroke="#475266" stroke-width="1"/>
+  </g>
+
+  <!-- Left & Right vertical pilasters / stone jambs -->
+  <rect x="12" y="168" width="48" height="118" fill="url(#jambLeft)" stroke="#0c0e13" stroke-width="2"/>
+  <rect x="196" y="168" width="48" height="118" fill="url(#jambRight)" stroke="#0c0e13" stroke-width="2"/>
+
+  <!-- Jamb masonry courses & recessed vertical flutes -->
+  <g stroke="#0d1016" stroke-width="1.4">
+    <line x1="12" y1="200" x2="60" y2="200"/>
+    <line x1="12" y1="230" x2="60" y2="230"/>
+    <line x1="12" y1="260" x2="60" y2="260"/>
+    <line x1="196" y1="200" x2="244" y2="200"/>
+    <line x1="196" y1="230" x2="244" y2="230"/>
+    <line x1="196" y1="260" x2="244" y2="260"/>
+  </g>
+  <g stroke="#4f5a6e" stroke-width="1" opacity="0.55">
+    <line x1="22" y1="170" x2="22" y2="284"/>
+    <line x1="36" y1="170" x2="36" y2="284"/>
+    <line x1="220" y1="170" x2="220" y2="284"/>
+    <line x1="234" y1="170" x2="234" y2="284"/>
+  </g>
+
+  <!-- Inner stepped gothic recessed archivolt ribs -->
+  <path d="M 46,164 C 46,98 78,50 128,26 C 178,50 210,98 210,164"
+        fill="none" stroke="#4a5568" stroke-width="18" stroke-linecap="butt"/>
+  <path d="M 46,164 C 46,98 78,50 128,26 C 178,50 210,98 210,164"
+        fill="none" stroke="url(#stoneLight)" stroke-width="14" stroke-linecap="butt"/>
+  <path d="M 55,164 C 55,103 84,58 128,36 C 172,58 201,103 201,164"
+        fill="none" stroke="#181c25" stroke-width="6"/>
+  <path d="M 60,164 C 60,107 87,64 128,42 C 169,64 196,107 196,164"
+        fill="none" stroke="#3c4658" stroke-width="2.5"/>
+  <!-- Deep inner soffit rim shadow -->
+  <path d="M 62,318 L 62,164 C 62,108 88,66 128,44 C 168,66 194,108 194,164 L 194,318"
+        fill="none" stroke="#090b0f" stroke-width="3"/>
+
+  <!-- Individual voussoir radial stone joints along the pointed arch -->
+  <g stroke="#0c0f15" stroke-width="1.8" stroke-linecap="round">
+    <!-- Left voussoirs -->
+    <line x1="38" y1="146" x2="60" y2="148"/>
+    <line x1="42" y1="120" x2="64" y2="126"/>
+    <line x1="51" y1="94" x2="72" y2="105"/>
+    <line x1="66" y1="70" x2="84" y2="86"/>
+    <line x1="85" y1="50" x2="100" y2="69"/>
+    <line x1="106" y1="35" x2="115" y2="55"/>
+    <!-- Right voussoirs -->
+    <line x1="218" y1="146" x2="196" y2="148"/>
+    <line x1="214" y1="120" x2="192" y2="126"/>
+    <line x1="205" y1="94" x2="184" y2="105"/>
+    <line x1="190" y1="70" x2="172" y2="86"/>
+    <line x1="171" y1="50" x2="156" y2="69"/>
+    <line x1="150" y1="35" x2="141" y2="55"/>
+  </g>
+  <!-- Highlight bevel ticks next to voussoir joints -->
+  <g stroke="#647085" stroke-width="1" opacity="0.55">
+    <line x1="40" y1="143" x2="58" y2="145"/>
+    <line x1="53" y1="92" x2="71" y2="102"/>
+    <line x1="87" y1="48" x2="99" y2="65"/>
+    <line x1="216" y1="143" x2="198" y2="145"/>
+    <line x1="203" y1="92" x2="185" y2="102"/>
+    <line x1="169" y1="48" x2="157" y2="65"/>
+  </g>
+
+  <!-- Carved Impost Capitals at springline (y=156..172) -->
+  <g>
+    <polygon points="8,158 64,158 60,168 12,168" fill="url(#stoneLight)" stroke="#0c0e13" stroke-width="1.8"/>
+    <rect x="6" y="153" width="60" height="6" fill="#465063" stroke="#0c0e13" stroke-width="1.5"/>
+    <line x1="8" y1="155" x2="64" y2="155" stroke="#768399" stroke-width="1" opacity="0.65"/>
+
+    <polygon points="192,158 248,158 244,168 196,168" fill="url(#stoneLight)" stroke="#0c0e13" stroke-width="1.8"/>
+    <rect x="190" y="153" width="60" height="6" fill="#465063" stroke="#0c0e13" stroke-width="1.5"/>
+    <line x1="192" y1="155" x2="248" y2="155" stroke="#768399" stroke-width="1" opacity="0.65"/>
+  </g>
+
+  <!-- Prominent Carved Gothic Keystone at Apex -->
+  <g>
+    <polygon points="113,18 143,18 139,58 128,66 117,58" fill="url(#keystoneGrad)" stroke="#0a0c10" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon points="117,22 139,22 136,54 128,60 120,54" fill="none" stroke="#6b778d" stroke-width="1.1" opacity="0.65"/>
+    <!-- Carved gothic cross/crest relief on keystone -->
+    <path d="M 128,27 L 128,53 M 121,37 L 135,37" stroke="#131720" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 128,27 L 128,53 M 121,37 L 135,37" stroke="#758299" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+    <polygon points="128,32 131,37 128,42 125,37" fill="#181d27" stroke="#5b667a" stroke-width="0.9"/>
+  </g>
+
+  <!-- Stepped Gothic Plinth Bases -->
+  <g>
+    <!-- Left plinth -->
+    <polygon points="8,284 64,284 66,294 6,294" fill="url(#plinthGrad)" stroke="#0b0d12" stroke-width="1.8"/>
+    <rect x="4" y="294" width="64" height="24" fill="url(#stoneDark)" stroke="#0b0d12" stroke-width="2"/>
+    <line x1="6" y1="296" x2="66" y2="296" stroke="#5c677a" stroke-width="1.2" opacity="0.6"/>
+    <!-- Right plinth -->
+    <polygon points="192,284 248,284 250,294 190,294" fill="url(#plinthGrad)" stroke="#0b0d12" stroke-width="1.8"/>
+    <rect x="188" y="294" width="64" height="24" fill="url(#stoneDark)" stroke="#0b0d12" stroke-width="2"/>
+    <line x1="190" y1="296" x2="250" y2="296" stroke="#5c677a" stroke-width="1.2" opacity="0.6"/>
+  </g>
+
+  <!-- Rusted Iron Tie-Rod Wall Clamps -->
+  <g fill="url(#ironPlate)" stroke="#0e0c0c" stroke-width="1.2">
+    <rect x="18" y="132" width="16" height="6" rx="1"/>
+    <circle cx="22" cy="135" r="1.2" fill="#6b442c"/>
+    <circle cx="30" cy="135" r="1.2" fill="#6b442c"/>
+    <rect x="222" y="132" width="16" height="6" rx="1"/>
+    <circle cx="226" cy="135" r="1.2" fill="#6b442c"/>
+    <circle cx="234" cy="135" r="1.2" fill="#6b442c"/>
+  </g>
+
+  <!-- Weathering cracks, chipped corners & ash stains -->
+  <g fill="none" stroke="#0b0d12" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 16,66 L 26,74 L 22,84 L 31,93"/>
+    <path d="M 238,94 L 226,104 L 231,115 L 220,124"/>
+    <path d="M 48,208 L 38,218 L 43,234 L 34,244"/>
+    <path d="M 204,248 L 216,256 L 212,268 L 222,276"/>
+    <path d="M 90,34 L 96,43 L 92,50"/>
+  </g>
+  <!-- Subtle chipped notches along edges -->
+  <polygon points="10,190 16,195 10,201" fill="#0b0d12"/>
+  <polygon points="246,222 240,228 246,233" fill="#0b0d12"/>
+  <polygon points="62,250 57,254 62,258" fill="#0b0d12"/>
+</svg>

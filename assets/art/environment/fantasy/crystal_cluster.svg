@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <radialGradient id="clusterAura" cx="50%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#9cfcf8" stop-opacity="0.58"/>
+      <stop offset="42%" stop-color="#48c4eb" stop-opacity="0.28"/>
+      <stop offset="72%" stop-color="#7c5ee0" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#221f5e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coreRefract" cx="50%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#92fff9" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#43b5e8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="azureLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e3ffff"/>
+      <stop offset="35%" stop-color="#75f2f5"/>
+      <stop offset="80%" stop-color="#2692c9"/>
+      <stop offset="100%" stop-color="#174a7d"/>
+    </linearGradient>
+    <linearGradient id="azureMid" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#94f8fa"/>
+      <stop offset="45%" stop-color="#2eb4db"/>
+      <stop offset="100%" stop-color="#133d6e"/>
+    </linearGradient>
+    <linearGradient id="azureDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a8ec4"/>
+      <stop offset="55%" stop-color="#1b4d82"/>
+      <stop offset="100%" stop-color="#0f254f"/>
+    </linearGradient>
+    <linearGradient id="amethystLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6efff"/>
+      <stop offset="38%" stop-color="#c4a6ff"/>
+      <stop offset="82%" stop-color="#7353cf"/>
+      <stop offset="100%" stop-color="#352473"/>
+    </linearGradient>
+    <linearGradient id="amethystMid" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#d2baff"/>
+      <stop offset="48%" stop-color="#7d5ed6"/>
+      <stop offset="100%" stop-color="#2c2166"/>
+    </linearGradient>
+    <linearGradient id="amethystDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6b4eb8"/>
+      <stop offset="60%" stop-color="#362575"/>
+      <stop offset="100%" stop-color="#1b1547"/>
+    </linearGradient>
+    <linearGradient id="baseMoss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#246e7d"/>
+      <stop offset="100%" stop-color="#0f2840"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft radial refraction halo -->
+  <ellipse cx="80" cy="94" rx="72" ry="62" fill="url(#clusterAura)"/>
+
+  <!-- Back flanking amethyst spire (left) -->
+  <g id="spire-back-left">
+    <polygon points="34,54 46,44 64,132 46,138" fill="url(#amethystLight)"/>
+    <polygon points="46,44 60,58 72,134 64,132" fill="url(#amethystDark)"/>
+    <polygon points="46,44 52,66 64,132 46,138 38,70" fill="url(#amethystMid)" opacity="0.65"/>
+    <polyline points="46,44 52,66 64,132" fill="none" stroke="#f0e6ff" stroke-width="1.3" opacity="0.85"/>
+  </g>
+
+  <!-- Back flanking azure spire (right) -->
+  <g id="spire-back-right">
+    <polygon points="116,48 128,60 112,138 96,134" fill="url(#azureDark)"/>
+    <polygon points="104,60 116,48 104,136 90,132" fill="url(#azureLight)"/>
+    <polyline points="116,48 110,72 98,134" fill="none" stroke="#d8ffff" stroke-width="1.3" opacity="0.85"/>
+  </g>
+
+  <!-- Hero central tall azure-cyan crystal prism -->
+  <g id="spire-hero">
+    <!-- Left light-catching facet -->
+    <polygon points="82,12 64,42 62,140 80,144 84,48" fill="url(#azureLight)"/>
+    <!-- Front luminous body facet -->
+    <polygon points="82,12 84,48 80,144 96,142 98,44" fill="url(#azureMid)"/>
+    <!-- Right deep sapphire shadow facet -->
+    <polygon points="82,12 98,44 96,142 108,136 106,38" fill="url(#azureDark)"/>
+    <!-- Internal crystal refraction chevrons -->
+    <polygon points="82,22 72,46 84,54 94,44" fill="#d8ffff" opacity="0.55"/>
+    <polygon points="73,74 84,64 95,78 82,118" fill="#88fff9" opacity="0.34"/>
+    <polygon points="76,94 84,86 92,98 82,132" fill="#ffffff" opacity="0.28"/>
+    <!-- Specular crystal edges -->
+    <polyline points="82,12 84,48 80,144" fill="none" stroke="#ffffff" stroke-width="1.8" opacity="0.92"/>
+    <polyline points="82,12 64,42 62,140" fill="none" stroke="#b8fffc" stroke-width="1.1" opacity="0.75"/>
+    <polyline points="82,12 98,44 96,142" fill="none" stroke="#85e9ff" stroke-width="1.0" opacity="0.65"/>
+  </g>
+
+  <!-- Foreground left amethyst crystal -->
+  <g id="spire-front-amethyst">
+    <polygon points="52,66 40,86 48,142 64,144 60,84" fill="url(#amethystLight)"/>
+    <polygon points="52,66 60,84 64,144 76,140 70,80" fill="url(#amethystDark)"/>
+    <polygon points="54,74 47,94 58,128 65,92" fill="#e5d4ff" opacity="0.36"/>
+    <polyline points="52,66 60,84 64,144" fill="none" stroke="#f7f0ff" stroke-width="1.5" opacity="0.9"/>
+    <polyline points="52,66 40,86 48,142" fill="none" stroke="#d9c4ff" stroke-width="1" opacity="0.7"/>
+  </g>
+
+  <!-- Foreground right azure-amethyst crystal -->
+  <g id="spire-front-right">
+    <polygon points="118,82 104,96 96,142 110,144 116,100" fill="url(#azureLight)"/>
+    <polygon points="118,82 116,100 110,144 124,138 130,96" fill="url(#amethystMid)"/>
+    <polyline points="118,82 116,100 110,144" fill="none" stroke="#e8ffff" stroke-width="1.4" opacity="0.88"/>
+  </g>
+
+  <!-- Small basal crystal shards -->
+  <g id="basal-shards">
+    <polygon points="28,108 20,124 34,146 46,142 40,120" fill="url(#azureMid)"/>
+    <polyline points="28,108 35,124 40,144" fill="none" stroke="#c8fffc" stroke-width="1" opacity="0.8"/>
+
+    <polygon points="138,112 126,124 120,144 134,146 144,126" fill="url(#amethystLight)"/>
+    <polyline points="138,112 134,126 128,145" fill="none" stroke="#f4ebff" stroke-width="1" opacity="0.8"/>
+
+    <polygon points="74,104 66,120 72,146 86,146 84,118" fill="url(#azureLight)" opacity="0.92"/>
+    <polyline points="74,104 78,120 78,146" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.9"/>
+  </g>
+
+  <!-- Internal luminescent refraction heart -->
+  <ellipse cx="82" cy="118" rx="28" ry="20" fill="url(#coreRefract)" opacity="0.72"/>
+
+  <!-- Soft luminous moss & crystalline base bed -->
+  <g id="crystal-base">
+    <path d="M22,146 C34,136 52,138 66,142 C82,136 102,138 118,142 C130,138 140,142 144,148 C132,154 106,156 80,156 C52,156 32,153 22,146 Z" fill="url(#baseMoss)"/>
+    <path d="M36,145 C52,140 72,142 84,140 C98,142 116,141 128,146" fill="none" stroke="#75f7f0" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  </g>
+
+  <!-- Floating crystal dust & star glints -->
+  <g id="crystal-sparkles">
+    <path d="M82,8 L83.5,12 L87,13.5 L83.5,15 L82,19 L80.5,15 L77,13.5 L80.5,12 Z" fill="#ffffff" opacity="0.95"/>
+    <path d="M52,61 L53,64.5 L56,65.5 L53,66.5 L52,70 L51,66.5 L48,65.5 L51,64.5 Z" fill="#f2e8ff" opacity="0.9"/>
+    <circle cx="34" cy="76" r="2.2" fill="#9cfcf8" opacity="0.8"/>
+    <circle cx="132" cy="72" r="2" fill="#d9c4ff" opacity="0.85"/>
+    <circle cx="106" cy="34" r="1.8" fill="#ffffff" opacity="0.85"/>
+    <circle cx="62" cy="30" r="1.6" fill="#a8fffb" opacity="0.78"/>
+  </g>
+</svg>

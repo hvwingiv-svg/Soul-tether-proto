@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <!-- Rusted Dark Iron Gradients -->
+    <linearGradient id="ironPlate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5A6073"/>
+      <stop offset="50%" stop-color="#353A4A"/>
+      <stop offset="100%" stop-color="#1B1E29"/>
+    </linearGradient>
+    <linearGradient id="ironDeep" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#333847"/>
+      <stop offset="100%" stop-color="#12141C"/>
+    </linearGradient>
+    <linearGradient id="rustPatch" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8A452C" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#5E2B1C" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#3A1A12" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Tarnished Bronze Trim & Horns -->
+    <linearGradient id="tarnishedBronze" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BDAA88"/>
+      <stop offset="55%" stop-color="#8C795A"/>
+      <stop offset="100%" stop-color="#4F4231"/>
+    </linearGradient>
+    <!-- Tattered Blood-Ash Mantle -->
+    <linearGradient id="ashMantle" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#45212A"/>
+      <stop offset="100%" stop-color="#1C0C11"/>
+    </linearGradient>
+    <!-- Crimson Visor Glow -->
+    <radialGradient id="crimsonVisorGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD0B8" stop-opacity="1"/>
+      <stop offset="40%" stop-color="#FF3B2E" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#B01018" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Shield Iron Face -->
+    <linearGradient id="shieldFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4E5569"/>
+      <stop offset="45%" stop-color="#2B3040"/>
+      <stop offset="100%" stop-color="#151824"/>
+    </linearGradient>
+    <radialGradient id="bruiserShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0A0B10" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#0A0B10" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="enemy_shield_bruiser">
+    <!-- Ground Contact Shadow -->
+    <ellipse cx="128" cy="238" rx="86" ry="12" fill="url(#bruiserShadow)"/>
+
+    <!-- Flanged Iron War-Mace Looming Behind Shoulder -->
+    <g id="bruiser_mace">
+      <line x1="76" y1="126" x2="36" y2="54" stroke="#594C42" stroke-width="8" stroke-linecap="round"/>
+      <line x1="76" y1="126" x2="36" y2="54" stroke="#241E1A" stroke-width="2" stroke-linecap="round"/>
+      <!-- Flanged Mace Head -->
+      <g transform="translate(34, 50) rotate(-28)">
+        <polygon points="0,-24 6,-12 20,-14 12,-2 22,8 8,10 6,22 0,14 -6,22 -8,10 -22,8 -12,-2 -20,-14 -6,-12" fill="url(#ironPlate)" stroke="#10121A" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="0" cy="0" r="9" fill="url(#ironDeep)" stroke="url(#tarnishedBronze)" stroke-width="2"/>
+        <circle cx="-2" cy="-2" r="3" fill="url(#rustPatch)"/>
+      </g>
+    </g>
+
+    <!-- Heavy Tattered Mantle -->
+    <g id="bruiser_mantle">
+      <path d="M74,80 C52,110 34,162 24,224 L46,210 L58,230 L76,214 L92,226 L112,216 L118,128 Z" fill="url(#ashMantle)" stroke="#10121A" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M68,106 C56,144 46,180 40,214 L58,204 C66,174 74,142 82,108 Z" fill="#14080C" opacity="0.55"/>
+    </g>
+
+    <!-- Chunky Armored Legs -->
+    <g id="bruiser_legs">
+      <!-- Back Leg -->
+      <path d="M74,166 L102,166 L98,226 L68,226 Z" fill="url(#ironDeep)" stroke="#10121A" stroke-width="2.4"/>
+      <path d="M64,224 L106,224 L110,237 L60,237 Z" fill="url(#ironPlate)" stroke="#10121A" stroke-width="2.4" stroke-linejoin="round"/>
+      <!-- Front Leg -->
+      <path d="M108,164 L138,164 L142,226 L110,226 Z" fill="url(#ironPlate)" stroke="#10121A" stroke-width="2.4"/>
+      <!-- Knee Guard with Spike -->
+      <path d="M106,186 L142,186 L146,204 L108,204 Z" fill="url(#ironPlate)" stroke="#10121A" stroke-width="2.2"/>
+      <polygon points="142,191 154,195 142,200" fill="url(#tarnishedBronze)" stroke="#10121A" stroke-width="1.6"/>
+      <path d="M108,224 L152,224 L158,238 L104,238 Z" fill="url(#ironPlate)" stroke="#10121A" stroke-width="2.4" stroke-linejoin="round"/>
+      <!-- Rust patches on greave -->
+      <ellipse cx="122" cy="214" rx="10" ry="7" fill="url(#rustPatch)"/>
+    </g>
+
+    <!-- Hulking Broad Rusted Cuirass -->
+    <g id="bruiser_torso">
+      <path d="M66,80 L146,80 L152,146 L136,168 L76,168 L60,146 Z" fill="url(#ironPlate)" stroke="#10121A" stroke-width="2.6" stroke-linejoin="round"/>
+      <!-- Heavy chest flange & riveted straps -->
+      <path d="M74,84 L138,84 L134,124 L106,136 L78,124 Z" fill="url(#ironDeep)" stroke="url(#tarnishedBronze)" stroke-width="2"/>
+      <!-- Oxidized rust weathering -->
+      <ellipse cx="88" cy="112" rx="16" ry="12" fill="url(#rustPatch)"/>
+      <ellipse cx="128" cy="144" rx="14" ry="10" fill="url(#rustPatch)"/>
+      <!-- Heavy iron chain belt -->
+      <rect x="66" y="146" width="80" height="14" rx="2" fill="#1C1921" stroke="#10121A" stroke-width="2.2"/>
+      <rect x="96" y="143" width="20" height="20" rx="2" fill="url(#tarnishedBronze)" stroke="#10121A" stroke-width="2"/>
+      <!-- Spiked Back Pauldron -->
+      <path d="M52,80 C44,100 50,126 74,128 L86,104 L82,76 Z" fill="url(#ironDeep)" stroke="#10121A" stroke-width="2.4"/>
+      <polygon points="56,82 40,68 64,74" fill="url(#tarnishedBronze)" stroke="#10121A" stroke-width="1.8"/>
+      <!-- Oversized Spiked Front Pauldron -->
+      <path d="M114,76 C142,72 162,92 160,120 C142,128 122,124 110,112 Z" fill="url(#ironPlate)" stroke="#10121A" stroke-width="2.6"/>
+      <path d="M114,108 C132,110 146,112 158,118" fill="none" stroke="url(#tarnishedBronze)" stroke-width="2.4"/>
+      <polygon points="134,76 146,58 148,80" fill="url(#tarnishedBronze)" stroke="#10121A" stroke-width="1.8"/>
+      <polygon points="152,88 168,78 158,100" fill="url(#tarnishedBronze)" stroke="#10121A" stroke-width="1.8"/>
+    </g>
+
+    <!-- Horned Dark Greathelm + Crimson Visor -->
+    <g id="bruiser_helm">
+      <!-- Iron Horns curving upward -->
+      <path d="M84,48 C68,40 62,24 68,14 C72,26 80,32 94,38 Z" fill="url(#tarnishedBronze)" stroke="#10121A" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M126,48 C142,40 148,24 142,14 C138,26 130,32 116,38 Z" fill="url(#tarnishedBronze)" stroke="#10121A" stroke-width="2.2" stroke-linejoin="round"/>
+      <!-- Heavy Cylindrical Greathelm -->
+      <path d="M80,44 C80,28 130,28 130,44 L134,84 C122,92 88,92 78,84 Z" fill="url(#ironPlate)" stroke="#10121A" stroke-width="2.6" stroke-linejoin="round"/>
+      <!-- Crown brow band -->
+      <path d="M80,46 L130,46 L128,36 L82,36 Z" fill="url(#ironDeep)" stroke="url(#tarnishedBronze)" stroke-width="1.8"/>
+      <!-- Rust streak on helm -->
+      <ellipse cx="92" cy="70" rx="10" ry="8" fill="url(#rustPatch)"/>
+      <!-- Dark Visor Slit Cavity -->
+      <path d="M98,56 L132,56 L132,66 L121,66 L121,80 L114,80 L114,66 L98,66 Z" fill="#0B0B10"/>
+      <!-- Menacing Crimson Glowing Visor -->
+      <ellipse cx="118" cy="61" rx="18" ry="8" fill="url(#crimsonVisorGlow)"/>
+      <rect x="102" y="59" width="26" height="4.5" rx="1.5" fill="#FF5A45"/>
+      <rect x="108" y="60" width="16" height="2.4" rx="1" fill="#FFD6C2"/>
+      <!-- Vertical Iron Grill Bars -->
+      <line x1="108" y1="56" x2="108" y2="66" stroke="#222633" stroke-width="2"/>
+      <line x1="124" y1="56" x2="124" y2="66" stroke="#222633" stroke-width="2"/>
+    </g>
+
+    <!-- Massive Spiked Iron Tower Shield (Front Profile Focus) -->
+    <g id="bruiser_tower_shield" transform="translate(152, 74)">
+      <!-- Forward Iron Ramming Spikes -->
+      <polygon points="62,24 84,32 62,40" fill="url(#tarnishedBronze)" stroke="#10121A" stroke-width="2.2" stroke-linejoin="round"/>
+      <polygon points="64,68 88,78 64,88" fill="url(#tarnishedBronze)" stroke="#10121A" stroke-width="2.2" stroke-linejoin="round"/>
+      <polygon points="60,114 82,122 58,130" fill="url(#tarnishedBronze)" stroke="#10121A" stroke-width="2.2" stroke-linejoin="round"/>
+
+      <!-- Outer Heavy Iron Rim -->
+      <path d="M2,8 L58,0 L66,18 L64,132 L36,160 L0,144 Z" fill="url(#ironDeep)" stroke="#10121A" stroke-width="2.8" stroke-linejoin="round"/>
+      <!-- Main Riveted Shield Face -->
+      <path d="M10,16 L52,10 L58,24 L56,126 L36,148 L8,136 Z" fill="url(#shieldFace)" stroke="url(#tarnishedBronze)" stroke-width="2.6" stroke-linejoin="round"/>
+      <!-- Rust & Battle Scars -->
+      <ellipse cx="26" cy="48" rx="16" ry="20" fill="url(#rustPatch)"/>
+      <ellipse cx="42" cy="112" rx="14" ry="18" fill="url(#rustPatch)"/>
+      <path d="M18,38 L44,54" stroke="#10121A" stroke-width="2.4"/>
+      <path d="M20,40 L45,56" stroke="#7E869E" stroke-width="1" opacity="0.6"/>
+      <path d="M48,88 L22,102" stroke="#10121A" stroke-width="2.2"/>
+
+      <!-- Heavy Vertical Center Boss Bar & Iron Studs -->
+      <path d="M31,12 L39,12 L40,142 L35,148 L30,142 Z" fill="url(#ironPlate)" stroke="#10121A" stroke-width="1.8"/>
+      <rect x="11" y="72" width="46" height="10" fill="url(#tarnishedBronze)" stroke="#10121A" stroke-width="1.8"/>
+      <!-- Center Spiked Boss -->
+      <circle cx="35" cy="77" r="11" fill="url(#ironDeep)" stroke="url(#tarnishedBronze)" stroke-width="2.2"/>
+      <polygon points="35,69 44,77 35,85 26,77" fill="url(#tarnishedBronze)" stroke="#10121A" stroke-width="1.4"/>
+
+      <!-- Shield Rim Rivets -->
+      <circle cx="16" cy="24" r="2.2" fill="#B5A486"/>
+      <circle cx="48" cy="20" r="2.2" fill="#B5A486"/>
+      <circle cx="16" cy="128" r="2.2" fill="#B5A486"/>
+      <circle cx="48" cy="122" r="2.2" fill="#B5A486"/>
+    </g>
+  </g>
+</svg>

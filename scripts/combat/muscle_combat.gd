@@ -70,6 +70,8 @@ func _ready() -> void:
 	_combat = _find_sibling_combat()
 	if _controller != null and not _controller.dodged.is_connected(_on_controller_dodged):
 		_controller.dodged.connect(_on_controller_dodged)
+	if _combat != null and not _combat.parry_succeeded.is_connected(_on_parry_succeeded):
+		_combat.parry_succeeded.connect(_on_parry_succeeded)
 	z_index = 25
 
 
@@ -80,6 +82,8 @@ func _physics_process(delta: float) -> void:
 			_controller.dodged.connect(_on_controller_dodged)
 	if _combat == null:
 		_combat = _find_sibling_combat()
+		if _combat != null and not _combat.parry_succeeded.is_connected(_on_parry_succeeded):
+			_combat.parry_succeeded.connect(_on_parry_succeeded)
 	if _controller == null or _combat == null:
 		return
 
@@ -218,6 +222,9 @@ func _process_attack_phase(delta: float) -> void:
 				_slash_vfx_dir = _swing_dir
 				if _active_is_heavy:
 					_controller.velocity.x = _swing_dir.x * 190.0
+					var vfx := _get_vfx_manager()
+					if vfx != null:
+						vfx.call("spawn_heavy_explosion", _controller.global_position + Vector2(0.0, -28.0) + _swing_dir * 66.0, 0.85)
 				_perform_melee_hit_query()
 		AttackPhase.ACTIVE:
 			_perform_melee_hit_query()
@@ -308,6 +315,9 @@ func _execute_taunt() -> void:
 			if enemy.has_method("apply_taunt"):
 				enemy.call("apply_taunt", _controller, TAUNT_DURATION)
 
+	var vfx := _get_vfx_manager()
+	if vfx != null:
+		vfx.call("spawn_taunt_wave", origin, 1.0)
 	var host := get_tree().current_scene if get_tree() != null else get_parent()
 	if host != null:
 		FloatingText.spawn(host, _controller.global_position + Vector2(0.0, -72.0), "TAUNT!", Color(1.0, 0.36, 0.28, 1.0), 18)
@@ -344,6 +354,16 @@ func _apply_damage_to_target(target: Node, damage: float, knockback: Vector2, is
 	else:
 		target.call("take_damage", damage)
 
+	var vfx := _get_vfx_manager()
+	if vfx != null:
+		var hit_pos := _controller.global_position + Vector2(0.0, -32.0) + _swing_dir * 52.0
+		if target is Node2D:
+			hit_pos = (target as Node2D).global_position + Vector2(0.0, -32.0)
+		if is_heavy:
+			vfx.call("spawn_heavy_explosion", hit_pos, 1.05)
+		else:
+			vfx.call("spawn_hit_sparks", hit_pos, _swing_dir, 0.95 + float(_active_combo_index) * 0.12)
+
 
 func _resolve_wall_target(collider: Node) -> Node:
 	if collider.has_method("try_heavy_smash") or collider.has_method("notify_light_hit"):
@@ -374,6 +394,19 @@ func _on_controller_dodged(_style: MovementProfile.DodgeStyle) -> void:
 		return
 	if not _combat.consume_stamina(DODGE_STAMINA):
 		_combat.consume_stamina(_combat.current_stamina)
+
+
+func _on_parry_succeeded(_attacker: Node2D) -> void:
+	var vfx := _get_vfx_manager()
+	if vfx != null and _controller != null:
+		var parry_pos := _controller.global_position + Vector2(float(_controller.facing) * 24.0, -34.0)
+		vfx.call("spawn_parry_flash", parry_pos, 1.1)
+
+
+func _get_vfx_manager() -> Node:
+	if not is_inside_tree():
+		return null
+	return get_node_or_null("/root/VfxManager")
 
 
 func _get_method_arg_count(obj: Object, method_name: StringName) -> int:

@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="256" viewBox="0 0 512 256">
+  <defs>
+    <!-- Pearl-White & Moon-Silver Luminous Robes -->
+    <linearGradient id="pearlLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#E4F2FF"/>
+      <stop offset="100%" stop-color="#B0D0F0"/>
+    </linearGradient>
+    <linearGradient id="pearlShade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D4E8FA"/>
+      <stop offset="65%" stop-color="#96BCE3"/>
+      <stop offset="100%" stop-color="#6B8CC4"/>
+    </linearGradient>
+    <!-- Ethereal Violet Inner Lining & Hood Shadow -->
+    <linearGradient id="violetInner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A3685"/>
+      <stop offset="60%" stop-color="#765DC4"/>
+      <stop offset="100%" stop-color="#B6A0FF"/>
+    </linearGradient>
+    <linearGradient id="violetAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D9CCFF"/>
+      <stop offset="55%" stop-color="#9A82E8"/>
+      <stop offset="100%" stop-color="#5C44A8"/>
+    </linearGradient>
+    <!-- Ethereal Cyan Scarf & Spirit Glow -->
+    <linearGradient id="cyanScarf" x1="0%" y1="0%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#D6FFFF" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#70EBFA" stop-opacity="0.88"/>
+      <stop offset="85%" stop-color="#9E87FF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#9E87FF" stop-opacity="0.1"/>
+    </linearGradient>
+    <radialGradient id="soulCoreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="28%" stop-color="#99F6FF" stop-opacity="0.92"/>
+      <stop offset="62%" stop-color="#A88CFF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#70EBFA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hoverAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#70EBFA" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#A88CFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#A88CFF" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Delicate Moon-Gold Censer Filigree -->
+    <linearGradient id="moonGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7DC"/>
+      <stop offset="50%" stop-color="#E6CFA0"/>
+      <stop offset="100%" stop-color="#9E8860"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ===================================================================== -->
+  <!-- LEFT PANEL: FULL ASSEMBLED HEALER SILHOUETTE (Compact Airy 42px scale)-->
+  <!-- Scaled proportionally to Muscle (42/58 = 0.724 height ratio)          -->
+  <!-- ===================================================================== -->
+  <g id="healer_full_silhouette">
+    <!-- Buoyant Ethereal Hover Aura (floats softly above ground plane y=236) -->
+    <ellipse cx="110" cy="232" rx="44" ry="8" fill="url(#hoverAura)"/>
+    <ellipse cx="110" cy="232" rx="22" ry="3.5" fill="#C4FAFF" opacity="0.5"/>
+
+    <!-- Ethereal Cyan-Violet Trailing Scarf (behind body) -->
+    <g id="full_scarf">
+      <!-- Upper Ribbon -->
+      <path d="M104,116 C82,112 58,124 32,114 C18,108 12,116 24,124 C48,138 78,128 102,126 Z" fill="url(#cyanScarf)"/>
+      <path d="M104,117 C80,115 56,125 28,116" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.8"/>
+      <!-- Lower Wispy Ribbon -->
+      <path d="M102,124 C78,132 58,154 28,156 C18,157 22,166 36,164 C62,160 84,142 104,132 Z" fill="url(#cyanScarf)" opacity="0.85"/>
+    </g>
+
+    <!-- Floating Spirit Motes -->
+    <circle cx="48" cy="142" r="2.2" fill="#C4FAFF" opacity="0.85"/>
+    <circle cx="64" cy="108" r="1.6" fill="#D5C4FF" opacity="0.8"/>
+    <circle cx="152" cy="126" r="1.8" fill="#8AF2FF" opacity="0.85"/>
+
+    <!-- Inner Violet Robe Under-layer -->
+    <path d="M96,124 L124,124 L132,208 C122,200 116,204 110,212 C104,204 98,200 88,208 Z" fill="url(#violetInner)" stroke="#3D2E73" stroke-width="1.6"/>
+
+    <!-- Flowing Layered Pearl-White Cloak -->
+    <g id="full_cloak">
+      <!-- Main bell cloak -->
+      <path d="M95,118 C82,146 74,178 72,206 C84,196 96,198 110,206 C124,198 136,196 148,206 C146,178 138,146 125,118 Z" fill="url(#pearlLight)" stroke="#4C6496" stroke-width="1.8" stroke-linejoin="round"/>
+      <!-- Soft vertical cloak folds -->
+      <path d="M96,126 C88,152 84,176 82,199" fill="none" stroke="#8FB4DB" stroke-width="1.5" opacity="0.7"/>
+      <path d="M124,126 C132,152 136,176 138,199" fill="none" stroke="#8FB4DB" stroke-width="1.5" opacity="0.7"/>
+      <!-- Cyan-silver luminescent trim along scalloped hem -->
+      <path d="M74,202 C85,193 96,195 110,203 C124,195 135,193 146,202" fill="none" stroke="#70EBFA" stroke-width="2.2" opacity="0.9"/>
+      <!-- Upper shoulder mantle / capelet -->
+      <path d="M90,116 C98,110 122,110 130,116 L138,142 C126,136 118,140 110,148 C102,140 94,136 82,142 Z" fill="url(#pearlShade)" stroke="#4C6496" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M84,138 C95,133 103,137 110,144 C117,137 125,133 136,138" fill="none" stroke="#E0D4FF" stroke-width="1.6"/>
+    </g>
+
+    <!-- Radiant Soul Core at Chest (soul_anchor) -->
+    <g id="full_soul_core">
+      <circle cx="112" cy="134" r="15" fill="url(#soulCoreGlow)"/>
+      <polygon points="112,126 118,134 112,142 106,134" fill="#FFFFFF" stroke="#5AD9F0" stroke-width="1.2"/>
+      <circle cx="112" cy="134" r="3" fill="#C4FAFF"/>
+    </g>
+
+    <!-- Hooded Luminous Cowl -->
+    <g id="full_hood">
+      <!-- Outer pointed spirit hood -->
+      <path d="M82,114 C80,92 94,76 110,74 C124,74 136,88 134,112 C126,118 94,118 82,114 Z" fill="url(#pearlLight)" stroke="#4C6496" stroke-width="1.8" stroke-linejoin="round"/>
+      <!-- Soft trailing hood tip -->
+      <path d="M96,79 C84,74 74,78 68,88 C78,86 84,92 84,102" fill="url(#pearlShade)" stroke="#4C6496" stroke-width="1.6" stroke-linejoin="round"/>
+      <!-- Luminous violet hood shadow face cavity -->
+      <path d="M104,88 C118,86 130,94 130,108 C122,114 106,114 102,106 C100,98 100,90 104,88 Z" fill="url(#violetInner)"/>
+      <!-- Delicate filigree brow arch -->
+      <path d="M104,88 C116,85 128,92 131,103" fill="none" stroke="#99F6FF" stroke-width="1.6"/>
+      <!-- Glowing Cyan Spirit Eyes -->
+      <ellipse cx="117" cy="100" rx="6" ry="4.5" fill="url(#soulCoreGlow)"/>
+      <ellipse cx="116" cy="100" rx="2.3" ry="3.1" fill="#E8FFFF"/>
+      <ellipse cx="124.5" cy="99.5" rx="1.7" ry="2.5" fill="#B8F8FF"/>
+    </g>
+
+    <!-- Airy Casting Sleeve + Ornate Spirit Censer -->
+    <g id="full_censer_hand">
+      <!-- Flowing sleeve -->
+      <path d="M126,128 C138,130 148,134 156,138 L148,150 C138,146 130,144 122,140 Z" fill="url(#pearlLight)" stroke="#4C6496" stroke-width="1.6"/>
+      <!-- Hanging golden chain -->
+      <line x1="156" y1="138" x2="162" y2="156" stroke="url(#moonGold)" stroke-width="1.6"/>
+      <!-- Ornate Spirit Censer -->
+      <g transform="translate(162, 168)">
+        <circle cx="0" cy="0" r="18" fill="url(#soulCoreGlow)" opacity="0.85"/>
+        <!-- Crescent moon ring -->
+        <path d="M-9,-10 C-14,0 -10,12 0,14 C10,12 14,0 9,-10 C10,2 6,8 0,9 C-6,8 -10,2 -9,-10 Z" fill="url(#moonGold)" stroke="#5E4D36" stroke-width="1.3"/>
+        <!-- Floating cyan spirit flame inside censer -->
+        <path d="M0,-10 C5,-3 5,4 0,7 C-5,4 -5,-3 0,-10 Z" fill="#8AF2FF"/>
+        <path d="M0,-6 C2.5,-2 2.5,2 0,4 C-2.5,2 -2.5,-2 0,-6 Z" fill="#FFFFFF"/>
+        <!-- Bottom tassel -->
+        <polygon points="-2,14 2,14 0,24" fill="#9E87FF"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Subtle Sheet Separation Hairline -->
+  <line x1="208" y1="16" x2="208" y2="240" stroke="#7A94BD" stroke-width="1" stroke-dasharray="4 4" opacity="0.45"/>
+
+  <!-- ===================================================================== -->
+  <!-- RIGHT PANEL: MODULAR SPINE-READY HEALER PARTS                         -->
+  <!-- ===================================================================== -->
+  <g id="healer_modular_parts">
+
+    <!-- 1. Modular Hooded Luminous Cowl (x: 222..300, y: 18..84) -->
+    <g id="part_hood_cowl" transform="translate(226, 20)">
+      <path d="M26,12 C12,6 4,12 0,24 C10,21 16,28 16,38" fill="url(#pearlShade)" stroke="#4C6496" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M14,50 C12,24 28,6 46,4 C62,4 74,20 72,48 C62,56 28,56 14,50 Z" fill="url(#pearlLight)" stroke="#4C6496" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M38,20 C54,18 68,26 68,42 C60,50 40,50 36,40 C34,30 34,22 38,20 Z" fill="url(#violetInner)"/>
+      <path d="M38,20 C52,16 66,24 69,36" fill="none" stroke="#99F6FF" stroke-width="1.8"/>
+      <ellipse cx="52" cy="34" rx="8" ry="6" fill="url(#soulCoreGlow)"/>
+      <ellipse cx="51" cy="34" rx="2.8" ry="3.8" fill="#E8FFFF"/>
+      <ellipse cx="61" cy="33.5" rx="2.1" ry="3" fill="#B8F8FF"/>
+    </g>
+
+    <!-- 2. Modular Flowing Layered Cloak (x: 314..404, y: 14..128) -->
+    <g id="part_layered_cloak" transform="translate(316, 16)">
+      <!-- Inner violet hem -->
+      <path d="M28,14 L58,14 L68,104 C58,95 50,99 43,108 C36,99 28,95 18,104 Z" fill="url(#violetInner)" stroke="#3D2E73" stroke-width="1.6"/>
+      <!-- Outer pearl bell robe -->
+      <path d="M26,10 C12,38 4,70 2,100 C16,89 28,92 43,101 C58,92 70,89 84,100 C82,70 74,38 60,10 Z" fill="url(#pearlLight)" stroke="#4C6496" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M28,20 C19,46 15,70 13,93" fill="none" stroke="#8FB4DB" stroke-width="1.5" opacity="0.7"/>
+      <path d="M58,20 C67,46 71,70 73,93" fill="none" stroke="#8FB4DB" stroke-width="1.5" opacity="0.7"/>
+      <path d="M4,96 C17,86 29,89 43,98 C57,89 69,86 82,96" fill="none" stroke="#70EBFA" stroke-width="2.4"/>
+      <!-- Mantle shoulder capelet -->
+      <path d="M20,8 C30,2 56,2 66,8 L74,36 C60,30 52,34 43,43 C34,34 26,30 12,36 Z" fill="url(#pearlShade)" stroke="#4C6496" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M14,32 C26,26 35,30 43,38 C51,30 60,26 72,32" fill="none" stroke="#E0D4FF" stroke-width="1.6"/>
+    </g>
+
+    <!-- 3. Modular Glowing Soul Core (x: 422..498, y: 18..94) -->
+    <g id="part_soul_core" transform="translate(460, 56)">
+      <circle cx="0" cy="0" r="34" fill="url(#soulCoreGlow)"/>
+      <!-- Outer delicate violet filigree ring -->
+      <circle cx="0" cy="0" r="20" fill="none" stroke="#B6A0FF" stroke-width="1.8" stroke-dasharray="6 4"/>
+      <!-- Four-point luminous star crystal -->
+      <polygon points="0,-19 6,-6 19,0 6,6 0,19 -6,6 -19,0 -6,-6" fill="#C4FAFF" stroke="#5AD9F0" stroke-width="1.4" stroke-linejoin="round"/>
+      <polygon points="0,-12 4,-4 12,0 4,4 0,12 -4,4 -12,0 -4,-4" fill="#FFFFFF"/>
+      <circle cx="0" cy="0" r="3.5" fill="#70EBFA"/>
+    </g>
+
+    <!-- 4. Modular Ethereal Cyan Scarf (x: 222..386, y: 138..236) -->
+    <g id="part_ethereal_scarf" transform="translate(226, 146)">
+      <!-- Collar knot -->
+      <ellipse cx="136" cy="20" rx="16" ry="8" fill="url(#pearlLight)" stroke="#5AD9F0" stroke-width="1.6"/>
+      <!-- Main trailing ribbon -->
+      <path d="M132,14 C102,4 66,24 24,10 C6,4 0,16 16,24 C56,42 96,24 132,26 Z" fill="url(#cyanScarf)"/>
+      <path d="M130,17 C98,10 64,26 20,14" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity="0.85"/>
+      <!-- Secondary lower trailing wisp -->
+      <path d="M130,24 C100,36 74,64 30,68 C16,69 20,82 38,79 C76,73 106,46 136,30 Z" fill="url(#cyanScarf)" opacity="0.9"/>
+      <path d="M128,27 C98,42 74,64 34,71" fill="none" stroke="#D9CCFF" stroke-width="1.2" opacity="0.8"/>
+      <!-- Sparkling edge motes -->
+      <circle cx="14" cy="40" r="2.2" fill="#99F6FF"/>
+      <circle cx="54" cy="50" r="1.8" fill="#D9CCFF"/>
+      <circle cx="88" cy="12" r="1.6" fill="#FFFFFF"/>
+    </g>
+
+    <!-- 5. Modular Airy Sleeve / Hand (x: 230..294, y: 94..136) -->
+    <g id="part_sleeve_hand" transform="translate(230, 96)">
+      <path d="M4,8 C22,4 38,8 52,14 L42,32 C26,28 14,26 2,22 Z" fill="url(#pearlLight)" stroke="#4C6496" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M38,10 L32,28" fill="none" stroke="#70EBFA" stroke-width="1.6"/>
+      <!-- Soft luminous palm orb -->
+      <circle cx="52" cy="20" r="6" fill="url(#soulCoreGlow)"/>
+      <circle cx="52" cy="20" r="2.5" fill="#E8FFFF"/>
+    </g>
+
+    <!-- 6. Modular Ornate Spirit Censer (x: 416..498, y: 108..244) -->
+    <g id="part_spirit_censer" transform="translate(458, 178)">
+      <!-- Glow behind lantern -->
+      <circle cx="0" cy="-2" r="36" fill="url(#soulCoreGlow)" opacity="0.9"/>
+      <!-- Chain & ring -->
+      <circle cx="0" cy="-58" r="5" fill="none" stroke="url(#moonGold)" stroke-width="2"/>
+      <line x1="0" y1="-53" x2="0" y2="-28" stroke="url(#moonGold)" stroke-width="2.2" stroke-dasharray="4 2"/>
+      <!-- Finial cap -->
+      <polygon points="0,-34 7,-24 -7,-24" fill="url(#moonGold)" stroke="#5E4D36" stroke-width="1.4"/>
+      <!-- Crescent Filigree Cage -->
+      <path d="M-18,-20 C-28,0 -20,24 0,28 C20,24 28,0 18,-20 C19,4 11,16 0,18 C-11,16 -19,4 -18,-20 Z" fill="url(#moonGold)" stroke="#5E4D36" stroke-width="1.8" stroke-linejoin="round"/>
+      <!-- Inner ornamental arch -->
+      <path d="M-12,-14 C-4,-24 4,-24 12,-14" fill="none" stroke="url(#moonGold)" stroke-width="2"/>
+      <!-- Suspended Spirit Flame -->
+      <path d="M0,-20 C10,-6 10,8 0,14 C-10,8 -10,-6 0,-20 Z" fill="#70EBFA"/>
+      <path d="M0,-12 C5,-4 5,4 0,8 C-5,4 -5,-4 0,-12 Z" fill="#FFFFFF"/>
+      <!-- Violet ethereal tassel & crystal drop -->
+      <polygon points="0,28 5,36 0,44 -5,36" fill="url(#violetAccent)" stroke="#4A3685" stroke-width="1.4"/>
+      <path d="M0,44 C-4,52 -2,58 0,62 C2,58 4,52 0,44 Z" fill="#99F6FF" opacity="0.85"/>
+    </g>
+
+  </g>
+</svg>

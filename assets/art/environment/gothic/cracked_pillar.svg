@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="320" viewBox="0 0 96 320">
+  <defs>
+    <linearGradient id="colShaft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#141820"/>
+      <stop offset="18%" stop-color="#2f3746"/>
+      <stop offset="40%" stop-color="#485266"/>
+      <stop offset="65%" stop-color="#2d3442"/>
+      <stop offset="88%" stop-color="#1d222c"/>
+      <stop offset="100%" stop-color="#0e1117"/>
+    </linearGradient>
+    <linearGradient id="capStone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#586378"/>
+      <stop offset="32%" stop-color="#374050"/>
+      <stop offset="75%" stop-color="#222833"/>
+      <stop offset="100%" stop-color="#141820"/>
+    </linearGradient>
+    <linearGradient id="ironBand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#171211"/>
+      <stop offset="25%" stop-color="#3d2921"/>
+      <stop offset="48%" stop-color="#5a3929"/>
+      <stop offset="72%" stop-color="#2e211d"/>
+      <stop offset="100%" stop-color="#141010"/>
+    </linearGradient>
+    <linearGradient id="plinthStone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a5468"/>
+      <stop offset="30%" stop-color="#2b313e"/>
+      <stop offset="100%" stop-color="#13161e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fluted Gothic Stone Shaft -->
+  <path d="M 22,58 L 74,58 L 74,144 L 69,150 L 74,158 L 74,274 L 22,274 L 22,196 L 27,190 L 22,184 Z"
+        fill="url(#colShaft)" stroke="#0b0d12" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- Vertical Carved Flutes (5 recessed grooves) -->
+  <g>
+    <rect x="27" y="62" width="5" height="208" rx="2" fill="#131720" opacity="0.72"/>
+    <line x1="32" y1="62" x2="32" y2="270" stroke="#5b667a" stroke-width="0.9" opacity="0.5"/>
+
+    <rect x="37" y="62" width="6" height="208" rx="2.5" fill="#161b25" opacity="0.65"/>
+    <line x1="43" y1="62" x2="43" y2="270" stroke="#6c788e" stroke-width="1" opacity="0.55"/>
+
+    <rect x="48" y="62" width="6" height="208" rx="2.5" fill="#151923" opacity="0.65"/>
+    <line x1="54" y1="62" x2="54" y2="270" stroke="#5c677b" stroke-width="0.9" opacity="0.45"/>
+
+    <rect x="59" y="62" width="5" height="208" rx="2" fill="#10131b" opacity="0.78"/>
+    <line x1="64" y1="62" x2="64" y2="270" stroke="#454f61" stroke-width="0.8" opacity="0.4"/>
+
+    <rect x="68" y="62" width="3" height="208" rx="1.5" fill="#0c0e14" opacity="0.85"/>
+  </g>
+
+  <!-- Horizontal Stone Drum Seams -->
+  <g stroke="#0c0e13" stroke-width="1.6">
+    <line x1="22" y1="112" x2="74" y2="112"/>
+    <line x1="22" y1="170" x2="74" y2="170"/>
+    <line x1="22" y1="228" x2="74" y2="228"/>
+  </g>
+  <g stroke="#5b667a" stroke-width="0.9" opacity="0.45">
+    <line x1="24" y1="113.5" x2="72" y2="113.5"/>
+    <line x1="24" y1="171.5" x2="72" y2="171.5"/>
+    <line x1="24" y1="229.5" x2="72" y2="229.5"/>
+  </g>
+
+  <!-- Deep Fractures & Chipped Ruin Cracks -->
+  <g fill="none" stroke="#090b0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 73,144 L 58,154 L 62,165 L 44,178 L 49,192 L 36,204"/>
+    <path d="M 58,154 L 49,150 L 42,158"/>
+    <path d="M 23,82 L 36,92 L 32,102 L 45,111"/>
+    <path d="M 24,238 L 38,246 L 34,258 L 46,268"/>
+  </g>
+  <!-- Crack rim highlights -->
+  <g fill="none" stroke="#626e83" stroke-width="0.8" opacity="0.5">
+    <path d="M 72,146 L 59,155 L 63,166 L 45,179"/>
+    <path d="M 25,84 L 37,93 L 33,103"/>
+  </g>
+
+  <!-- Chiseled Gothic Capital (Top) -->
+  <g>
+    <!-- Abacus top slab -->
+    <rect x="6" y="8" width="84" height="12" rx="1" fill="url(#capStone)" stroke="#0a0c10" stroke-width="2"/>
+    <line x1="8" y1="10.5" x2="88" y2="10.5" stroke="#78859c" stroke-width="1.2" opacity="0.65"/>
+    <!-- Stepped molding -->
+    <polygon points="10,20 86,20 80,28 16,28" fill="#2b3240" stroke="#0a0c10" stroke-width="1.8"/>
+    <!-- Carved bell with pointed trefoil reliefs -->
+    <polygon points="14,28 82,28 74,56 22,56" fill="url(#capStone)" stroke="#0a0c10" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Carved gothic lancet grooves on capital bell -->
+    <path d="M 28,54 L 28,39 Q 33,31 38,39 L 38,54 Z" fill="#161a23" stroke="#535e72" stroke-width="1"/>
+    <path d="M 43,54 L 43,38 Q 48,30 53,38 L 53,54 Z" fill="#161a23" stroke="#5b677d" stroke-width="1"/>
+    <path d="M 58,54 L 58,39 Q 63,31 68,39 L 68,54 Z" fill="#161a23" stroke="#485266" stroke-width="1"/>
+    <!-- Necking astragal collar -->
+    <rect x="19" y="54" width="58" height="7" rx="2" fill="#3a4354" stroke="#0b0d12" stroke-width="1.8"/>
+    <line x1="21" y1="56" x2="75" y2="56" stroke="#6f7c92" stroke-width="1" opacity="0.6"/>
+    <!-- Capital corner chip -->
+    <polygon points="84,8 90,8 90,15 86,16" fill="#0b0d12"/>
+  </g>
+
+  <!-- Upper Rusted Iron Reinforcement Band -->
+  <g>
+    <rect x="18" y="122" width="60" height="12" rx="1.5" fill="url(#ironBand)" stroke="#0d0a0a" stroke-width="1.8"/>
+    <line x1="20" y1="124.5" x2="76" y2="124.5" stroke="#7d533c" stroke-width="1" opacity="0.6"/>
+    <circle cx="25" cy="128" r="2" fill="#211816" stroke="#6b442d" stroke-width="0.9"/>
+    <circle cx="48" cy="128" r="2" fill="#211816" stroke="#7b4e34" stroke-width="0.9"/>
+    <circle cx="71" cy="128" r="2" fill="#211816" stroke="#5c3a27" stroke-width="0.9"/>
+  </g>
+
+  <!-- Lower Rusted Iron Band with Hanging Iron Ring -->
+  <g>
+    <rect x="18" y="206" width="60" height="12" rx="1.5" fill="url(#ironBand)" stroke="#0d0a0a" stroke-width="1.8"/>
+    <line x1="20" y1="208.5" x2="76" y2="208.5" stroke="#7d533c" stroke-width="1" opacity="0.55"/>
+    <circle cx="25" cy="212" r="2" fill="#211816" stroke="#6b442d" stroke-width="0.9"/>
+    <circle cx="71" cy="212" r="2" fill="#211816" stroke="#5c3a27" stroke-width="0.9"/>
+    <!-- Iron staple & hanging ring -->
+    <rect x="44" y="210" width="8" height="7" rx="1" fill="#2c1e1a" stroke="#0c0909" stroke-width="1.2"/>
+    <ellipse cx="48" cy="226" rx="9" ry="10" fill="none" stroke="#141010" stroke-width="5.5"/>
+    <ellipse cx="48" cy="226" rx="9" ry="10" fill="none" stroke="#563626" stroke-width="2.5"/>
+    <path d="M 41,222 A 8,9 0 0,1 52,218" fill="none" stroke="#855b43" stroke-width="1" opacity="0.65"/>
+  </g>
+
+  <!-- Stepped Gothic Plinth Base (Bottom) -->
+  <g>
+    <rect x="19" y="270" width="58" height="7" rx="2" fill="#3a4354" stroke="#0b0d12" stroke-width="1.8"/>
+    <polygon points="16,277 80,277 86,292 10,292" fill="url(#plinthStone)" stroke="#0a0c10" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="17" y1="279" x2="79" y2="279" stroke="#6a778d" stroke-width="1.1" opacity="0.55"/>
+    <rect x="6" y="292" width="84" height="24" rx="1" fill="url(#plinthStone)" stroke="#0a0c10" stroke-width="2.2"/>
+    <line x1="8" y1="294.5" x2="88" y2="294.5" stroke="#636f85" stroke-width="1.2" opacity="0.55"/>
+    <!-- Base vertical crack -->
+    <path d="M 62,292 L 66,304 L 61,316" fill="none" stroke="#090b0f" stroke-width="1.8"/>
+  </g>
+</svg>

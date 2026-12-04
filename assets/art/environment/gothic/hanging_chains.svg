@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="240" viewBox="0 0 64 240">
+  <defs>
+    <linearGradient id="anchorMetal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#141112"/>
+      <stop offset="30%" stop-color="#3c2a22"/>
+      <stop offset="55%" stop-color="#573a2b"/>
+      <stop offset="82%" stop-color="#271e1c"/>
+      <stop offset="100%" stop-color="#0f0d0e"/>
+    </linearGradient>
+    <linearGradient id="linkIron" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5d4235"/>
+      <stop offset="45%" stop-color="#302523"/>
+      <stop offset="100%" stop-color="#141214"/>
+    </linearGradient>
+    <linearGradient id="shackleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#151213"/>
+      <stop offset="28%" stop-color="#473126"/>
+      <stop offset="56%" stop-color="#66422f"/>
+      <stop offset="85%" stop-color="#29201e"/>
+      <stop offset="100%" stop-color="#100e0f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Heavy Ceiling Iron Anchor Plate & Ring -->
+  <g>
+    <rect x="10" y="0" width="44" height="10" rx="1" fill="url(#anchorMetal)" stroke="#090809" stroke-width="1.8"/>
+    <circle cx="17" cy="5" r="1.8" fill="#1b1413" stroke="#754c35" stroke-width="0.9"/>
+    <circle cx="47" cy="5" r="1.8" fill="#1b1413" stroke="#754c35" stroke-width="0.9"/>
+    <!-- Hanging anchor lug -->
+    <path d="M 22,10 L 34,10 L 32,20 L 24,20 Z" fill="url(#anchorMetal)" stroke="#090809" stroke-width="1.6"/>
+    <!-- Secondary small lug -->
+    <path d="M 42,10 L 50,10 L 49,17 L 43,17 Z" fill="#291f1d" stroke="#090809" stroke-width="1.4"/>
+  </g>
+
+  <!-- Secondary Thinner Slack Chain (right side, shorter with broken hook) -->
+  <g stroke-linecap="round">
+    <!-- Front oval links -->
+    <g fill="none">
+      <rect x="42" y="15" width="8" height="16" rx="4" stroke="#0b090a" stroke-width="4.2"/>
+      <rect x="42" y="15" width="8" height="16" rx="4" stroke="#453026" stroke-width="2"/>
+
+      <rect x="43" y="40" width="8" height="16" rx="4" stroke="#0b090a" stroke-width="4.2"/>
+      <rect x="43" y="40" width="8" height="16" rx="4" stroke="#4d3529" stroke-width="2"/>
+
+      <rect x="43" y="65" width="8" height="16" rx="4" stroke="#0b090a" stroke-width="4.2"/>
+      <rect x="43" y="65" width="8" height="16" rx="4" stroke="#3e2c24" stroke-width="2"/>
+
+      <rect x="42" y="90" width="8" height="16" rx="4" stroke="#0b090a" stroke-width="4.2"/>
+      <rect x="42" y="90" width="8" height="16" rx="4" stroke="#4d3428" stroke-width="2"/>
+
+      <rect x="42" y="115" width="8" height="16" rx="4" stroke="#0b090a" stroke-width="4.2"/>
+      <rect x="42" y="115" width="8" height="16" rx="4" stroke="#3b2922" stroke-width="2"/>
+    </g>
+    <!-- Edge-on connecting links -->
+    <g fill="#2b2120" stroke="#0a090a" stroke-width="1.2">
+      <rect x="44.5" y="27" width="4" height="16" rx="2"/>
+      <rect x="45.5" y="52" width="4" height="16" rx="2"/>
+      <rect x="45" y="77" width="4" height="16" rx="2"/>
+      <rect x="44.5" y="102" width="4" height="16" rx="2"/>
+      <rect x="44.5" y="127" width="4" height="14" rx="2"/>
+    </g>
+    <!-- Rusted iron hook at bottom of secondary chain -->
+    <path d="M 46.5,138 L 46.5,148 C 46.5,155 54,155 54,148 C 54,145 51.5,144 50,145"
+          fill="none" stroke="#090809" stroke-width="4.6" stroke-linecap="round"/>
+    <path d="M 46.5,138 L 46.5,148 C 46.5,155 54,155 54,148 C 54,145 51.5,144 50,145"
+          fill="none" stroke="#5b3b2a" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Primary Heavy Forged Iron Chain (left-center) -->
+  <g>
+    <!-- Front-facing heavy forged oval links -->
+    <g fill="none">
+      <!-- Link 1 -->
+      <rect x="21" y="17" width="14" height="24" rx="6.5" stroke="#09080a" stroke-width="6.4"/>
+      <rect x="21" y="17" width="14" height="24" rx="6.5" stroke="url(#linkIron)" stroke-width="3.4"/>
+      <path d="M 22,22 L 22,35" stroke="#7d5843" stroke-width="1" opacity="0.6" stroke-linecap="round"/>
+      <!-- Link 3 -->
+      <rect x="21" y="53" width="14" height="24" rx="6.5" stroke="#09080a" stroke-width="6.4"/>
+      <rect x="21" y="53" width="14" height="24" rx="6.5" stroke="url(#linkIron)" stroke-width="3.4"/>
+      <path d="M 22,58 L 22,71" stroke="#805841" stroke-width="1" opacity="0.55" stroke-linecap="round"/>
+      <!-- Link 5 -->
+      <rect x="21" y="89" width="14" height="24" rx="6.5" stroke="#09080a" stroke-width="6.4"/>
+      <rect x="21" y="89" width="14" height="24" rx="6.5" stroke="url(#linkIron)" stroke-width="3.4"/>
+      <path d="M 22,94 L 22,107" stroke="#75523f" stroke-width="1" opacity="0.55" stroke-linecap="round"/>
+      <!-- Link 7 -->
+      <rect x="21" y="125" width="14" height="24" rx="6.5" stroke="#09080a" stroke-width="6.4"/>
+      <rect x="21" y="125" width="14" height="24" rx="6.5" stroke="url(#linkIron)" stroke-width="3.4"/>
+      <path d="M 22,130 L 22,143" stroke="#855a41" stroke-width="1" opacity="0.55" stroke-linecap="round"/>
+      <!-- Link 9 -->
+      <rect x="21" y="161" width="14" height="22" rx="6.5" stroke="#09080a" stroke-width="6.4"/>
+      <rect x="21" y="161" width="14" height="22" rx="6.5" stroke="url(#linkIron)" stroke-width="3.4"/>
+      <path d="M 22,166 L 22,177" stroke="#78533f" stroke-width="1" opacity="0.55" stroke-linecap="round"/>
+    </g>
+
+    <!-- Edge-on interlocking vertical links -->
+    <g>
+      <rect x="25" y="34" width="6" height="25" rx="3" fill="url(#shackleGrad)" stroke="#09080a" stroke-width="1.6"/>
+      <line x1="27" y1="37" x2="27" y2="56" stroke="#8b624a" stroke-width="0.9" opacity="0.6"/>
+
+      <rect x="25" y="70" width="6" height="25" rx="3" fill="url(#shackleGrad)" stroke="#09080a" stroke-width="1.6"/>
+      <line x1="27" y1="73" x2="27" y2="92" stroke="#8b624a" stroke-width="0.9" opacity="0.6"/>
+
+      <rect x="25" y="106" width="6" height="25" rx="3" fill="url(#shackleGrad)" stroke="#09080a" stroke-width="1.6"/>
+      <line x1="27" y1="109" x2="27" y2="128" stroke="#8b624a" stroke-width="0.9" opacity="0.6"/>
+
+      <rect x="25" y="142" width="6" height="25" rx="3" fill="url(#shackleGrad)" stroke="#09080a" stroke-width="1.6"/>
+      <line x1="27" y1="145" x2="27" y2="164" stroke="#8b624a" stroke-width="0.9" opacity="0.6"/>
+    </g>
+
+    <!-- Heavy Hinged Dungeon Shackle / Manacle at Bottom -->
+    <g>
+      <!-- Top swivel collar -->
+      <rect x="22" y="180" width="12" height="9" rx="2" fill="url(#shackleGrad)" stroke="#09080a" stroke-width="1.8"/>
+      <circle cx="28" cy="184.5" r="1.8" fill="#171211" stroke="#7a4e35" stroke-width="0.9"/>
+
+      <!-- Main circular forged iron manacle band -->
+      <path d="M 28,189 C 14,189 9,200 10,212 C 11,223 19,231 28,231 C 37,231 45,223 46,212 C 47,200 42,189 28,189 Z
+               M 28,197 C 36,197 39,204 38.5,212 C 38,219 33,223 28,223 C 23,223 18,219 17.5,212 C 17,204 20,197 28,197 Z"
+            fill="url(#shackleGrad)" fill-rule="evenodd" stroke="#09080a" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Shackle highlight bevel & rust flecks -->
+      <path d="M 14,203 C 16,195 22,191 28,191" fill="none" stroke="#8c5f44" stroke-width="1.2" opacity="0.65"/>
+      <!-- Lock clasp hinge & iron bolt pin on right side -->
+      <rect x="41" y="206" width="10" height="10" rx="1.5" fill="url(#anchorMetal)" stroke="#09080a" stroke-width="1.6"/>
+      <line x1="46" y1="204" x2="46" y2="218" stroke="#6c4530" stroke-width="2" stroke-linecap="round"/>
+      <!-- Bottom heavy iron stud -->
+      <circle cx="28" cy="227" r="2.2" fill="#231a18" stroke="#754c35" stroke-width="0.9"/>
+      <circle cx="13.5" cy="211" r="2" fill="#231a18" stroke="#6e4630" stroke-width="0.9"/>
+    </g>
+  </g>
+</svg>

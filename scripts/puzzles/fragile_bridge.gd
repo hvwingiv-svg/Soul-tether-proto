@@ -162,6 +162,9 @@ func _collapse() -> void:
 	if _collision_shape != null:
 		_collision_shape.set_deferred("disabled", true)
 	_spawn_collapse_shards()
+	var vfx := _get_vfx_manager()
+	if vfx != null:
+		vfx.call("spawn_crystal_shatter", global_position, 1.15)
 	bridge_collapsed.emit()
 	queue_redraw()
 
@@ -173,9 +176,18 @@ func _reform() -> void:
 	set_deferred("collision_layer", LAYER_WORLD)
 	if _collision_shape != null:
 		_collision_shape.set_deferred("disabled", false)
+	var vfx := _get_vfx_manager()
+	if vfx != null:
+		vfx.call("spawn_shield_snap", global_position, 0.72)
 	bridge_reformed.emit()
 	_evaluate_weight()
 	queue_redraw()
+
+
+func _get_vfx_manager() -> Node:
+	if not is_inside_tree():
+		return null
+	return get_node_or_null("/root/VfxManager")
 
 
 func _spawn_collapse_shards() -> void:

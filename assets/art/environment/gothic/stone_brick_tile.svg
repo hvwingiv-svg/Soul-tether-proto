@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="stoneA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3342"/>
+      <stop offset="18%" stop-color="#232936"/>
+      <stop offset="86%" stop-color="#1c212c"/>
+      <stop offset="100%" stop-color="#141820"/>
+    </linearGradient>
+    <linearGradient id="stoneB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#31394a"/>
+      <stop offset="18%" stop-color="#272e3c"/>
+      <stop offset="86%" stop-color="#1f2531"/>
+      <stop offset="100%" stop-color="#161a23"/>
+    </linearGradient>
+    <linearGradient id="stoneC" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#282f3d"/>
+      <stop offset="20%" stop-color="#1f2430"/>
+      <stop offset="86%" stop-color="#191d27"/>
+      <stop offset="100%" stop-color="#12151d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep dark gothic mortar bed -->
+  <rect x="0" y="0" width="128" height="128" fill="#0b0d13"/>
+
+  <!-- COURSE 1 (y: 1..30) — 2 full ashlar blocks -->
+  <g>
+    <rect x="1" y="1" width="61" height="29" rx="1.5" fill="url(#stoneA)"/>
+    <line x1="3" y1="2.5" x2="60" y2="2.5" stroke="#475266" stroke-width="1" opacity="0.65"/>
+    <line x1="2.5" y1="3" x2="2.5" y2="28" stroke="#3c4658" stroke-width="0.9" opacity="0.5"/>
+
+    <rect x="65" y="1" width="62" height="29" rx="1.5" fill="url(#stoneB)"/>
+    <line x1="67" y1="2.5" x2="125" y2="2.5" stroke="#4c586e" stroke-width="1" opacity="0.65"/>
+    <line x1="66.5" y1="3" x2="66.5" y2="28" stroke="#404b5f" stroke-width="0.9" opacity="0.5"/>
+  </g>
+
+  <!-- COURSE 2 (y: 33..62) — staggered seamlessly across x=0/128 -->
+  <g>
+    <!-- Wrap stone (left half x=0..29, right half x=97..128, identical vertical gradient) -->
+    <rect x="0" y="33" width="29" height="29" fill="url(#stoneC)"/>
+    <line x1="0" y1="34.5" x2="27" y2="34.5" stroke="#424c60" stroke-width="1" opacity="0.6"/>
+
+    <rect x="32" y="33" width="62" height="29" rx="1.5" fill="url(#stoneB)"/>
+    <line x1="34" y1="34.5" x2="92" y2="34.5" stroke="#4d5970" stroke-width="1" opacity="0.65"/>
+    <line x1="33.5" y1="35" x2="33.5" y2="60" stroke="#3f4a5d" stroke-width="0.9" opacity="0.5"/>
+
+    <rect x="97" y="33" width="31" height="29" fill="url(#stoneC)"/>
+    <line x1="99" y1="34.5" x2="128" y2="34.5" stroke="#424c60" stroke-width="1" opacity="0.6"/>
+    <line x1="98.5" y1="35" x2="98.5" y2="60" stroke="#394354" stroke-width="0.9" opacity="0.5"/>
+  </g>
+
+  <!-- COURSE 3 (y: 65..94) — asymmetric gothic ashlar blocks -->
+  <g>
+    <rect x="1" y="65" width="44" height="29" rx="1.5" fill="url(#stoneB)"/>
+    <line x1="3" y1="66.5" x2="43" y2="66.5" stroke="#4d5970" stroke-width="1" opacity="0.65"/>
+    <line x1="2.5" y1="67" x2="2.5" y2="92" stroke="#3f495c" stroke-width="0.9" opacity="0.5"/>
+
+    <rect x="48" y="65" width="79" height="29" rx="1.5" fill="url(#stoneA)"/>
+    <line x1="50" y1="66.5" x2="125" y2="66.5" stroke="#475266" stroke-width="1" opacity="0.65"/>
+    <line x1="49.5" y1="67" x2="49.5" y2="92" stroke="#3c4658" stroke-width="0.9" opacity="0.5"/>
+  </g>
+
+  <!-- COURSE 4 (y: 97..126) — staggered seamlessly across x=0/128 -->
+  <g>
+    <!-- Wrap stone (left half x=0..18, right half x=86..128, identical vertical gradient) -->
+    <rect x="0" y="97" width="18" height="29" fill="url(#stoneA)"/>
+    <line x1="0" y1="98.5" x2="16" y2="98.5" stroke="#475266" stroke-width="1" opacity="0.6"/>
+
+    <rect x="21" y="97" width="62" height="29" rx="1.5" fill="url(#stoneC)"/>
+    <line x1="23" y1="98.5" x2="81" y2="98.5" stroke="#434d61" stroke-width="1" opacity="0.6"/>
+    <line x1="22.5" y1="99" x2="22.5" y2="124" stroke="#394253" stroke-width="0.9" opacity="0.5"/>
+
+    <rect x="86" y="97" width="42" height="29" fill="url(#stoneA)"/>
+    <line x1="88" y1="98.5" x2="128" y2="98.5" stroke="#475266" stroke-width="1" opacity="0.6"/>
+    <line x1="87.5" y1="99" x2="87.5" y2="124" stroke="#3b4557" stroke-width="0.9" opacity="0.5"/>
+  </g>
+
+  <!-- Subtle Chisel Tooling Marks, Hairline Fractures & Stone Weathering (kept strictly inside blocks for seamless tiling) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Fine horizontal chisel grooves -->
+    <path d="M 10,12 L 26,12 M 38,20 L 52,20 M 76,14 L 96,14 M 104,22 L 118,22"
+          stroke="#131720" stroke-width="1" opacity="0.55"/>
+    <path d="M 42,46 L 60,46 M 70,53 L 86,53 M 106,45 L 120,45 M 8,52 L 22,52"
+          stroke="#131720" stroke-width="1" opacity="0.55"/>
+    <path d="M 12,78 L 32,78 M 62,76 L 84,76 M 94,85 L 116,85"
+          stroke="#131720" stroke-width="1" opacity="0.55"/>
+    <path d="M 32,110 L 54,110 M 62,118 L 76,118 M 96,112 L 118,112"
+          stroke="#131720" stroke-width="1" opacity="0.55"/>
+
+    <!-- Subtle recessed stone cracks -->
+    <path d="M 18,3 L 23,11 L 19,19 L 25,27" stroke="#0d1016" stroke-width="1.3" opacity="0.8"/>
+    <path d="M 78,34 L 72,44 L 77,52" stroke="#0d1016" stroke-width="1.3" opacity="0.75"/>
+    <path d="M 108,67 L 102,77 L 106,86 L 100,92" stroke="#0d1016" stroke-width="1.3" opacity="0.8"/>
+    <path d="M 48,98 L 53,108 L 49,117" stroke="#0d1016" stroke-width="1.2" opacity="0.75"/>
+
+    <!-- Faint lighter highlight next to cracks -->
+    <path d="M 19.2,4 L 24.2,11.5 L 20.2,19.2" stroke="#485368" stroke-width="0.7" opacity="0.45"/>
+    <path d="M 109.2,68 L 103.2,77.5 L 107.2,86" stroke="#465166" stroke-width="0.7" opacity="0.45"/>
+  </g>
+
+  <!-- Subtle weathered pockmarks & mineral flecks -->
+  <g fill="#11151d" opacity="0.65">
+    <circle cx="48" cy="11" r="1.4"/>
+    <circle cx="90" cy="24" r="1.2"/>
+    <circle cx="54" cy="40" r="1.5"/>
+    <circle cx="15" cy="86" r="1.3"/>
+    <circle cx="72" cy="84" r="1.6"/>
+    <circle cx="38" cy="120" r="1.2"/>
+    <circle cx="112" cy="105" r="1.5"/>
+  </g>
+</svg>

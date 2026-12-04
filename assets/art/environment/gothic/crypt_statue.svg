@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="240" viewBox="0 0 160 240">
+  <defs>
+    <linearGradient id="statueStone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1a1f29"/>
+      <stop offset="28%" stop-color="#3b4455"/>
+      <stop offset="52%" stop-color="#4c576b"/>
+      <stop offset="78%" stop-color="#2a313f"/>
+      <stop offset="100%" stop-color="#141820"/>
+    </linearGradient>
+    <linearGradient id="wingStone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#454f62"/>
+      <stop offset="50%" stop-color="#272e3b"/>
+      <stop offset="100%" stop-color="#141820"/>
+    </linearGradient>
+    <linearGradient id="cloakStone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#434d60"/>
+      <stop offset="45%" stop-color="#2c3342"/>
+      <stop offset="100%" stop-color="#151922"/>
+    </linearGradient>
+    <linearGradient id="swordStone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#262d3a"/>
+      <stop offset="48%" stop-color="#616e85"/>
+      <stop offset="52%" stop-color="#323a4a"/>
+      <stop offset="100%" stop-color="#181c26"/>
+    </linearGradient>
+    <linearGradient id="pedestalStone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4b566a"/>
+      <stop offset="28%" stop-color="#2c3342"/>
+      <stop offset="100%" stop-color="#13171f"/>
+    </linearGradient>
+    <radialGradient id="hoodVoid" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#050608"/>
+      <stop offset="70%" stop-color="#0a0c11"/>
+      <stop offset="100%" stop-color="#181d26"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Folded Carved Stone Gargoyle / Sentinel Wings behind shoulders -->
+  <g stroke="#0b0d12" stroke-width="2" stroke-linejoin="round">
+    <!-- Left wing -->
+    <path d="M 62,64 C 44,44 26,38 14,50 C 20,64 22,78 18,98 C 28,108 32,126 30,152 L 54,142 Z"
+          fill="url(#wingStone)"/>
+    <path d="M 24,52 L 52,76 M 22,72 L 50,92 M 24,96 L 48,112 M 29,122 L 50,130"
+          fill="none" stroke="#10131b" stroke-width="1.6"/>
+    <path d="M 18,52 C 30,44 45,50 58,66" fill="none" stroke="#647188" stroke-width="1.1" opacity="0.55"/>
+
+    <!-- Right wing (slightly chipped upper tip) -->
+    <path d="M 98,64 C 116,44 134,38 144,49 L 138,56 L 145,62 C 140,74 138,84 142,98 C 132,108 128,126 130,152 L 106,142 Z"
+          fill="url(#wingStone)"/>
+    <path d="M 136,54 L 108,76 M 138,72 L 110,92 M 136,96 L 112,112 M 131,122 L 110,130"
+          fill="none" stroke="#10131b" stroke-width="1.6"/>
+    <path d="M 141,51 C 129,44 115,50 102,66" fill="none" stroke="#5b677c" stroke-width="1.1" opacity="0.5"/>
+  </g>
+
+  <!-- Broad Weathered Stone Pauldrons & Cloak Body -->
+  <g stroke="#0a0c11" stroke-width="2.1" stroke-linejoin="round">
+    <!-- Main heavy draped gothic robe / mantle -->
+    <path d="M 48,74 C 38,82 36,102 38,132 L 32,188 L 128,188 L 122,132 C 124,102 122,82 112,74 L 96,64 L 64,64 Z"
+          fill="url(#cloakStone)"/>
+    <!-- Sculpted angular cloak folds -->
+    <path d="M 52,96 L 42,186 M 62,110 L 56,186 M 108,96 L 118,186 M 98,110 L 104,186"
+          fill="none" stroke="#12161f" stroke-width="2"/>
+    <path d="M 54,100 L 45,184 M 106,100 L 115,184"
+          fill="none" stroke="#59657a" stroke-width="1" opacity="0.45"/>
+
+    <!-- Layered stone pauldrons (knight armor shoulders) -->
+    <path d="M 44,74 C 46,62 58,56 70,60 L 66,84 C 54,86 44,82 44,74 Z" fill="url(#statueStone)"/>
+    <path d="M 116,74 C 114,62 102,56 90,60 L 94,84 C 106,86 116,82 116,74 Z" fill="url(#statueStone)"/>
+    <path d="M 48,68 C 54,61 62,60 68,62" fill="none" stroke="#6f7c94" stroke-width="1.1" opacity="0.6"/>
+    <path d="M 112,68 C 106,61 98,60 92,62" fill="none" stroke="#68758b" stroke-width="1.1" opacity="0.55"/>
+
+    <!-- Armored sleeves folding inward toward sword -->
+    <path d="M 44,84 L 58,84 L 72,102 L 66,112 L 46,104 Z" fill="url(#statueStone)"/>
+    <path d="M 116,84 L 102,84 L 88,102 L 94,112 L 114,104 Z" fill="url(#statueStone)"/>
+  </g>
+
+  <!-- Tall Pointed Gothic Stone Cowl / Hood & Hollow Shadowed Visage -->
+  <g>
+    <!-- Outer sculpted hood -->
+    <path d="M 80,14 C 95,22 104,38 103,64 C 96,72 88,75 80,75 C 72,75 64,72 57,64 C 56,38 65,22 80,14 Z"
+          fill="url(#statueStone)" stroke="#0a0c11" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Highlight ridge along hood apex -->
+    <path d="M 80,17 C 69,24 62,38 61,60" fill="none" stroke="#748199" stroke-width="1.3" opacity="0.65"/>
+    <!-- Deep recessed hollow face void inside hood -->
+    <path d="M 80,27 C 89,33 94,45 92,62 C 88,68 84,70 80,70 C 76,70 72,68 68,62 C 66,45 71,33 80,27 Z"
+          fill="url(#hoodVoid)" stroke="#11151d" stroke-width="1.5"/>
+    <!-- Faint weathered gothic visor / sunken brow carving inside shadow -->
+    <path d="M 73,46 L 80,49 L 87,46" fill="none" stroke="#313948" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M 80,49 L 80,63" fill="none" stroke="#282f3d" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M 74,53 L 78,54 M 86,53 L 82,54" fill="none" stroke="#222835" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Grounded Stone Greatsword Planted Vertically in Center -->
+  <g>
+    <!-- Pommel -->
+    <polygon points="80,82 85,88 80,94 75,88" fill="#4f5b70" stroke="#0a0c11" stroke-width="1.6"/>
+    <!-- Grip -->
+    <rect x="77" y="93" width="6" height="16" fill="#252c38" stroke="#0a0c11" stroke-width="1.5"/>
+    <!-- Gothic winged crossguard -->
+    <path d="M 60,108 L 80,105 L 100,108 L 96,115 L 80,113 L 64,115 Z"
+          fill="url(#statueStone)" stroke="#0a0c11" stroke-width="1.8" stroke-linejoin="round"/>
+    <line x1="64" y1="108.5" x2="96" y2="108.5" stroke="#717e96" stroke-width="1" opacity="0.6"/>
+    <!-- Stone gauntlets clasped over grip & crossguard -->
+    <rect x="69" y="97" width="22" height="11" rx="3" fill="url(#statueStone)" stroke="#0a0c11" stroke-width="1.8"/>
+    <line x1="74" y1="97" x2="74" y2="108" stroke="#11151d" stroke-width="1.3"/>
+    <line x1="80" y1="97" x2="80" y2="108" stroke="#11151d" stroke-width="1.4"/>
+    <line x1="86" y1="97" x2="86" y2="108" stroke="#11151d" stroke-width="1.3"/>
+    <!-- Broad weathered stone blade planted into pedestal -->
+    <polygon points="73,114 87,114 85,187 75,187" fill="url(#swordStone)" stroke="#0a0c11" stroke-width="1.9" stroke-linejoin="round"/>
+    <line x1="80" y1="115" x2="80" y2="186" stroke="#75839c" stroke-width="1.1" opacity="0.65"/>
+    <!-- Chipped notch in sword blade -->
+    <polygon points="86,144 82,147 86,150" fill="#0a0c11"/>
+  </g>
+
+  <!-- Cracked Gothic Reliquary Pedestal (Bottom) -->
+  <g>
+    <!-- Upper beveled plinth cap -->
+    <polygon points="22,186 138,186 132,196 28,196" fill="url(#pedestalStone)" stroke="#0a0c11" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="25" y1="188.5" x2="135" y2="188.5" stroke="#75839b" stroke-width="1.2" opacity="0.6"/>
+    <!-- Pedestal body -->
+    <rect x="28" y="196" width="104" height="28" fill="url(#pedestalStone)" stroke="#0a0c11" stroke-width="2"/>
+    <!-- Recessed gothic lancet relief arches on pedestal -->
+    <path d="M 38,220 L 38,207 Q 45,200 52,207 L 52,220 Z" fill="#151922" stroke="#4c566b" stroke-width="1.1"/>
+    <path d="M 108,220 L 108,207 Q 115,200 122,207 L 122,220 Z" fill="#151922" stroke="#4c566b" stroke-width="1.1"/>
+    <!-- Center gothic skull-crest relief medallion -->
+    <path d="M 70,220 L 70,206 Q 80,198 90,206 L 90,220 Z" fill="#131720" stroke="#5b677d" stroke-width="1.2"/>
+    <circle cx="80" cy="209" r="4.5" fill="#3a4354" stroke="#0d1017" stroke-width="1"/>
+    <circle cx="78.3" cy="208.5" r="1.1" fill="#0c0e14"/>
+    <circle cx="81.7" cy="208.5" r="1.1" fill="#0c0e14"/>
+    <rect x="78" y="213" width="4" height="3" fill="#323a49"/>
+    <!-- Bottom stepped stone base -->
+    <rect x="18" y="224" width="124" height="14" rx="1" fill="#1b202b" stroke="#090b0f" stroke-width="2.2"/>
+    <line x1="20" y1="226.5" x2="140" y2="226.5" stroke="#5f6c82" stroke-width="1.1" opacity="0.55"/>
+  </g>
+
+  <!-- Statue Fracture Lines & Ancient Weathering -->
+  <g fill="none" stroke="#090b0f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 48,138 L 58,148 L 53,160 L 63,172"/>
+    <path d="M 116,120 L 105,130 L 109,144"/>
+    <path d="M 96,196 L 102,208 L 98,222 L 105,236"/>
+    <path d="M 35,202 L 42,212"/>
+  </g>
+</svg>

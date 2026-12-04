@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="128" viewBox="0 0 96 128">
+  <defs>
+    <radialGradient id="lanternAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e3ffff" stop-opacity="0.82"/>
+      <stop offset="32%" stop-color="#6ef2ec" stop-opacity="0.45"/>
+      <stop offset="68%" stop-color="#8b73e8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#202a59" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wispCore" cx="50%" cy="54%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="42%" stop-color="#d4fffc" stop-opacity="0.95"/>
+      <stop offset="76%" stop-color="#58ebea" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#38c4e0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="petalOuter" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#2b7e96" stop-opacity="0.88"/>
+      <stop offset="48%" stop-color="#6ee8ec" stop-opacity="0.62"/>
+      <stop offset="88%" stop-color="#d4c7ff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#f2ecff" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="petalFront" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#389cb0" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#9cfbf8" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#ebffff" stop-opacity="0.84"/>
+    </linearGradient>
+    <linearGradient id="calyxGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#174c61"/>
+      <stop offset="100%" stop-color="#35b0ba"/>
+    </linearGradient>
+    <linearGradient id="tendrilGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#88f7f2" stop-opacity="0.4"/>
+      <stop offset="55%" stop-color="#56d4dc" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#1f6d80" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft radial bioluminescent halo -->
+  <circle cx="48" cy="64" r="46" fill="url(#lanternAura)"/>
+
+  <!-- Delicate curling floating spirit tendril & crown calyx -->
+  <g id="crown-tendril">
+    <path d="M48,6 C43,11 45,17 48,22 C51,26 48,29 48,32" fill="none" stroke="url(#tendrilGrad)" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="48" cy="6" r="2.4" fill="#d8fffc" opacity="0.9"/>
+    <!-- Organic calyx leaves crowning the blossom lantern -->
+    <path d="M48,28 C38,24 28,28 24,36 C33,36 42,35 48,32 Z" fill="url(#calyxGrad)"/>
+    <path d="M48,28 C58,24 68,28 72,36 C63,36 54,35 48,32 Z" fill="url(#calyxGrad)"/>
+    <path d="M48,26 C44,30 43,35 48,38 C53,35 52,30 48,26 Z" fill="#46c9d1"/>
+  </g>
+
+  <!-- Back translucent petals -->
+  <g id="back-petals">
+    <path d="M48,32 C26,38 18,62 28,84 C36,92 43,95 48,96 C53,95 60,92 68,84 C78,62 70,38 48,32 Z" fill="#45cad9" opacity="0.24"/>
+    <path d="M48,32 C30,38 22,58 26,80 C30,86 35,90 40,86 C35,68 38,48 48,32 Z" fill="url(#petalOuter)" opacity="0.72"/>
+    <path d="M48,32 C66,38 74,58 70,80 C66,86 61,90 56,86 C61,68 58,48 48,32 Z" fill="url(#petalOuter)" opacity="0.72"/>
+  </g>
+
+  <!-- Gentle floating spirit wisp inside the translucent blossom -->
+  <g id="inner-wisp">
+    <circle cx="48" cy="64" r="20" fill="url(#wispCore)"/>
+    <!-- Ethereal flame-drop wisp silhouette -->
+    <path d="M48,46 C51,54 57,59 56,67 C55.5,72 52,75 48,75 C44,75 40.5,72 40,67 C39,59 45,54 48,46 Z" fill="#e8ffff" opacity="0.92"/>
+    <path d="M48,52 C50,57 53,61 52.5,66.5 C52,70 50,72 48,72 C46,72 44,70 43.5,66.5 C43,61 46,57 48,52 Z" fill="#ffffff"/>
+    <!-- Tiny orbiting wisp motes -->
+    <circle cx="38" cy="58" r="1.7" fill="#ffffff" opacity="0.9"/>
+    <circle cx="58" cy="68" r="1.4" fill="#d8fffc" opacity="0.88"/>
+    <circle cx="55" cy="54" r="1.2" fill="#efe6ff" opacity="0.85"/>
+  </g>
+
+  <!-- Foreground translucent lotus petals with luminous veins -->
+  <g id="front-petals">
+    <!-- Left curving front petal -->
+    <path d="M48,33 C31,42 26,66 36,88 C41,94 45,96 48,96 C40,78 40,54 48,33 Z" fill="url(#petalFront)"/>
+    <path d="M48,33 C31,42 26,66 36,88 C41,94 45,96 48,96" fill="none" stroke="#c8fffc" stroke-width="1.2" opacity="0.88"/>
+    <!-- Right curving front petal -->
+    <path d="M48,33 C65,42 70,66 60,88 C55,94 51,96 48,96 C56,78 56,54 48,33 Z" fill="url(#petalFront)"/>
+    <path d="M48,33 C65,42 70,66 60,88 C55,94 51,96 48,96" fill="none" stroke="#e4d9ff" stroke-width="1.2" opacity="0.88"/>
+    <!-- Delicate outer flared petal tips -->
+    <path d="M31,74 C24,80 22,87 26,92 C30,88 33,84 35,78" fill="none" stroke="#a8fff9" stroke-width="1.15" stroke-linecap="round" opacity="0.8"/>
+    <path d="M65,74 C72,80 74,87 70,92 C66,88 63,84 61,78" fill="none" stroke="#d8ccff" stroke-width="1.15" stroke-linecap="round" opacity="0.8"/>
+    <!-- Subtle petal center vein -->
+    <path d="M48,34 C44,54 44,74 48,95" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
+    <path d="M48,34 C52,54 52,74 48,95" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
+  </g>
+
+  <!-- Hanging bioluminescent stamen filaments & dewdrop beads -->
+  <g id="stamen-tassels">
+    <path d="M44,94 Q40,104 38,113" fill="none" stroke="#9cfaf4" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
+    <path d="M48,96 L48,120" fill="none" stroke="#e6ffff" stroke-width="1.25" stroke-linecap="round" opacity="0.92"/>
+    <path d="M52,94 Q56,104 58,113" fill="none" stroke="#d4c7ff" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
+
+    <circle cx="38" cy="114" r="2.2" fill="#b8fffc"/>
+    <circle cx="48" cy="121" r="2.8" fill="#ffffff"/>
+    <circle cx="58" cy="114" r="2.2" fill="#e8deff"/>
+  </g>
+
+  <!-- Ambient sparkle flecks -->
+  <g id="sparkles">
+    <circle cx="18" cy="52" r="1.8" fill="#9cfcf8" opacity="0.78"/>
+    <circle cx="78" cy="56" r="1.6" fill="#dfd4ff" opacity="0.78"/>
+    <circle cx="24" cy="98" r="1.4" fill="#ffffff" opacity="0.75"/>
+    <circle cx="74" cy="96" r="1.5" fill="#a8fffb" opacity="0.75"/>
+  </g>
+</svg>

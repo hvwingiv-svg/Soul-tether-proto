@@ -164,6 +164,9 @@ func _handle_player_input(delta: float) -> void:
 			_controller.movement_locked = false
 			_resurrect_burst_timer = 0.65
 			_muscle_combat.revive(0.6)
+			var vfx := _get_vfx_manager()
+			if vfx != null:
+				vfx.call("spawn_resurrect_pillar", muscle_target.global_position, 1.15)
 			resurrect_completed.emit(muscle_target)
 		return
 
@@ -227,6 +230,10 @@ func _cast_direct_heal_projectile() -> void:
 		host.add_child(proj)
 		proj.setup(cast_origin, muscle_target, aim_dir, heal_amt)
 
+	var vfx := _get_vfx_manager()
+	if vfx != null:
+		vfx.call("spawn_heal_bloom", cast_origin, 0.72)
+
 	heal_cooldown = HEAL_BASE_COOLDOWN * _combat.stats.get_cooldown_scale()
 	skill_cast.emit(&"direct_heal")
 
@@ -241,6 +248,9 @@ func _cast_self_heal() -> void:
 	var heal_amt := 32.0 * _combat.stats.get_heal_multiplier()
 	_combat.receive_heal(heal_amt, &"healer")
 	_self_heal_vfx_timer = 0.45
+	var vfx := _get_vfx_manager()
+	if vfx != null:
+		vfx.call("spawn_heal_bloom", _controller.global_position + Vector2(0.0, -24.0), 1.05)
 	heal_cooldown = HEAL_BASE_COOLDOWN * _combat.stats.get_cooldown_scale()
 	skill_cast.emit(&"self_heal")
 
@@ -258,6 +268,9 @@ func _cast_empower_buff() -> void:
 	var mult := EMPOWER_MULTIPLIER + spirit_bonus
 	_muscle_combat.receive_empower(mult, EMPOWER_DURATION, &"healer")
 	_empower_vfx_timer = 0.65
+	var vfx := _get_vfx_manager()
+	if vfx != null and muscle_target != null and is_instance_valid(muscle_target):
+		vfx.call("spawn_empower_burst", muscle_target.global_position + Vector2(0.0, -28.0), 1.05)
 	empower_cooldown = EMPOWER_COOLDOWN_MAX * _combat.stats.get_cooldown_scale()
 	skill_cast.emit(&"empower")
 
@@ -277,6 +290,12 @@ func _cast_spirit_shield(target_self: bool) -> void:
 	recipient.receive_shield(shield_amt, &"healer")
 	_shield_vfx_on_self = target_self
 	_shield_vfx_timer = 0.55
+	var vfx := _get_vfx_manager()
+	if vfx != null:
+		var shield_pos := _controller.global_position + Vector2(0.0, -24.0)
+		if not target_self and muscle_target != null and is_instance_valid(muscle_target):
+			shield_pos = muscle_target.global_position + Vector2(0.0, -32.0)
+		vfx.call("spawn_shield_snap", shield_pos, 1.05)
 	shield_cooldown = SHIELD_COOLDOWN_MAX * _combat.stats.get_cooldown_scale()
 	skill_cast.emit(&"spirit_shield")
 
@@ -303,6 +322,9 @@ func _cast_stasis_push() -> void:
 			if enemy.has_method("apply_stasis_push"):
 				enemy.call("apply_stasis_push", impulse, STASIS_SLOW_DURATION)
 
+	var vfx := _get_vfx_manager()
+	if vfx != null:
+		vfx.call("spawn_stasis_wave", _controller.global_position + Vector2(0.0, -24.0), 1.0)
 	_spawn_status_text("STASIS PULSE", Color(0.76, 0.56, 1.0, 1.0), 15)
 	skill_cast.emit(&"stasis_push")
 
@@ -368,6 +390,12 @@ func _spawn_status_text(text: String, color: Color, font_size: int) -> void:
 	var host := get_tree().current_scene if get_tree() != null else get_parent()
 	if host != null and _controller != null:
 		FloatingText.spawn(host, _controller.global_position + Vector2(0.0, -56.0), text, color, font_size)
+
+
+func _get_vfx_manager() -> Node:
+	if not is_inside_tree():
+		return null
+	return get_node_or_null("/root/VfxManager")
 
 
 func _is_action_just_pressed_safe(action_name: StringName) -> bool:

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="320" viewBox="0 0 256 320">
+  <defs>
+    <radialGradient id="treeAura" cx="50%" cy="34%" r="48%">
+      <stop offset="0%" stop-color="#c4ffff" stop-opacity="0.42"/>
+      <stop offset="42%" stop-color="#48d4de" stop-opacity="0.22"/>
+      <stop offset="76%" stop-color="#8b73e8" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#13223b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="barkGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2c4463"/>
+      <stop offset="32%" stop-color="#7c9db8"/>
+      <stop offset="56%" stop-color="#c4ddf0"/>
+      <stop offset="80%" stop-color="#587696"/>
+      <stop offset="100%" stop-color="#1d304a"/>
+    </linearGradient>
+    <linearGradient id="barkHighlight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef9ff" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#9be8f2" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#5a9bb8" stop-opacity="0.3"/>
+    </linearGradient>
+    <radialGradient id="canopyDeep" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#1d6678"/>
+      <stop offset="65%" stop-color="#133d54"/>
+      <stop offset="100%" stop-color="#0d263d"/>
+    </radialGradient>
+    <radialGradient id="canopyTurquoise" cx="46%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#a8fff8"/>
+      <stop offset="48%" stop-color="#3cd4d8"/>
+      <stop offset="100%" stop-color="#186b7d"/>
+    </radialGradient>
+    <radialGradient id="canopyLavender" cx="52%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#f2ebff"/>
+      <stop offset="48%" stop-color="#a991f5"/>
+      <stop offset="100%" stop-color="#453a87"/>
+    </radialGradient>
+    <linearGradient id="rootMossGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#36b5bf"/>
+      <stop offset="100%" stop-color="#102c40"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Radiant moonlight halo behind ancient sanctuary crown -->
+  <ellipse cx="128" cy="108" rx="116" ry="96" fill="url(#treeAura)"/>
+
+  <!-- Back deep twilight canopy silhouette -->
+  <g id="canopy-back" opacity="0.92">
+    <path d="M36,138 C16,126 14,96 34,82 C36,54 64,34 94,38 C110,16 148,14 166,36 C196,32 224,54 224,84 C244,98 240,130 218,142 C202,158 176,162 154,154 C136,166 112,166 94,154 C70,162 48,154 36,138 Z" fill="url(#canopyDeep)"/>
+  </g>
+
+  <!-- Hanging weeping bioluminescent foliage curtains behind trunk -->
+  <g id="weeping-strands" fill="none" stroke-linecap="round">
+    <path d="M52,134 Q46,166 50,196" stroke="#45d8de" stroke-width="2" opacity="0.52"/>
+    <path d="M68,144 Q64,174 66,204" stroke="#a694f5" stroke-width="1.8" opacity="0.48"/>
+    <path d="M188,144 Q192,174 188,202" stroke="#45d8de" stroke-width="2" opacity="0.52"/>
+    <path d="M204,132 Q210,164 206,192" stroke="#a694f5" stroke-width="1.8" opacity="0.48"/>
+    <path d="M164,148 Q166,170 162,188" stroke="#9cfbf6" stroke-width="1.5" opacity="0.55"/>
+    <path d="M92,148 Q90,172 94,190" stroke="#9cfbf6" stroke-width="1.5" opacity="0.55"/>
+  </g>
+
+  <!-- Ancient silver-barked sanctuary trunk, roots, and sweeping boughs -->
+  <g id="silver-trunk">
+    <!-- Main trunk & flared root silhouette -->
+    <path d="M54,312 C78,302 96,288 104,264 C112,238 110,202 106,174 C98,150 76,134 54,122 C74,124 94,132 108,146 C112,126 112,106 106,88 C114,100 122,118 126,136 C134,116 144,96 156,82 C148,104 144,126 146,144 C162,130 184,122 204,118 C184,130 162,148 150,174 C144,204 146,240 156,268 C166,290 184,302 206,312 C182,314 162,308 148,298 C138,310 120,310 110,298 C94,308 74,314 54,312 Z" fill="url(#barkGrad)"/>
+
+    <!-- Inner hollow-light spirit sap vein -->
+    <path d="M126,286 C122,250 128,214 124,178 C122,158 128,138 134,118" fill="none" stroke="#8ffbf4" stroke-width="2.4" stroke-linecap="round" opacity="0.72"/>
+    <path d="M124,180 C110,162 92,146 72,134" fill="none" stroke="#9efcf6" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+    <path d="M126,174 C144,158 164,142 186,130" fill="none" stroke="#cfc2ff" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+
+    <!-- Moonlit silver bark edge highlights -->
+    <path d="M68,308 C92,294 108,274 112,244 C116,214 112,186 106,162" fill="none" stroke="url(#barkHighlight)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M188,308 C166,294 150,274 146,244 C142,214 146,184 152,162" fill="none" stroke="#cfe8fa" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M114,294 C122,276 126,258 126,242" fill="none" stroke="#e4f6ff" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
+  </g>
+
+  <!-- Mid-ground luminous lavender & turquoise leaf clusters -->
+  <g id="canopy-mid">
+    <!-- Left lavender bough cluster -->
+    <path d="M24,112 C18,92 34,74 56,76 C66,60 92,58 106,74 C112,92 100,116 80,122 C58,132 30,128 24,112 Z" fill="url(#canopyLavender)" opacity="0.88"/>
+    <!-- Right lavender bough cluster -->
+    <path d="M152,78 C166,60 192,62 204,78 C224,78 238,96 232,116 C224,132 196,136 176,124 C156,118 144,96 152,78 Z" fill="url(#canopyLavender)" opacity="0.86"/>
+    <!-- Crown hero turquoise canopy cloud -->
+    <path d="M66,76 C56,52 76,28 104,32 C116,14 148,14 162,34 C188,30 206,54 194,78 C184,98 158,106 134,100 C110,108 76,98 66,76 Z" fill="url(#canopyTurquoise)" opacity="0.94"/>
+    <!-- Foreground lower turquoise leaf pillows -->
+    <path d="M40,126 C36,108 54,96 74,102 C88,94 108,104 108,120 C102,134 78,140 60,136 C48,136 42,132 40,126 Z" fill="url(#canopyTurquoise)" opacity="0.88"/>
+    <path d="M148,118 C150,102 170,94 186,102 C204,98 220,110 216,126 C210,136 186,140 168,134 C154,134 148,126 148,118 Z" fill="url(#canopyTurquoise)" opacity="0.88"/>
+    <path d="M92,102 C92,82 114,72 132,78 C150,74 168,86 164,104 C156,118 138,122 124,118 C108,122 92,114 92,102 Z" fill="url(#canopyLavender)" opacity="0.78"/>
+  </g>
+
+  <!-- Crisp moonlit rim light & glowing leaf blossoms in the crown -->
+  <g id="canopy-highlights">
+    <path d="M84,42 C104,24 146,22 168,40" fill="none" stroke="#eaffff" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+    <path d="M44,88 C58,76 76,74 90,82" fill="none" stroke="#f4edff" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+    <path d="M168,82 C182,74 202,76 214,88" fill="none" stroke="#f4edff" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- Glowing turquoise & white blossom stars across canopy -->
+    <circle cx="128" cy="48" r="3.4" fill="#ffffff" opacity="0.92"/>
+    <circle cx="96" cy="64" r="2.8" fill="#c8fffc" opacity="0.9"/>
+    <circle cx="158" cy="62" r="3" fill="#f0e8ff" opacity="0.9"/>
+    <circle cx="66" cy="108" r="2.6" fill="#d8fffc" opacity="0.88"/>
+    <circle cx="192" cy="110" r="2.6" fill="#d8fffc" opacity="0.88"/>
+    <circle cx="124" cy="96" r="2.4" fill="#ffffff" opacity="0.88"/>
+    <circle cx="48" cy="126" r="2" fill="#b4fffc" opacity="0.85"/>
+    <circle cx="208" cy="122" r="2.2" fill="#e5d9ff" opacity="0.85"/>
+    <circle cx="82" cy="134" r="2" fill="#ffffff" opacity="0.8"/>
+    <circle cx="174" cy="132" r="2" fill="#ffffff" opacity="0.8"/>
+    <circle cx="50" cy="196" r="2.2" fill="#b8fffc" opacity="0.85"/>
+    <circle cx="188" cy="202" r="2.2" fill="#b8fffc" opacity="0.85"/>
+    <circle cx="66" cy="204" r="1.8" fill="#e8deff" opacity="0.82"/>
+    <circle cx="206" cy="192" r="1.8" fill="#e8deff" opacity="0.82"/>
+  </g>
+
+  <!-- Soft glowing sanctuary moss around roots -->
+  <g id="root-moss">
+    <path d="M40,312 C62,302 92,306 128,304 C164,306 196,302 216,312 C202,318 166,319 128,319 C88,319 54,318 40,312 Z" fill="url(#rootMossGrad)" opacity="0.92"/>
+    <path d="M58,310 C86,305 112,308 128,306 C148,308 176,305 198,310" fill="none" stroke="#9cfcf8" stroke-width="1.6" stroke-linecap="round" opacity="0.68"/>
+  </g>
+</svg>

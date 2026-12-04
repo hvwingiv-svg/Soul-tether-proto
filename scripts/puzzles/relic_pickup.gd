@@ -20,6 +20,7 @@ var _time: float = 0.0
 var _burst_elapsed: float = 0.0
 var _burst_active: bool = false
 var _motes: Array[Dictionary] = []
+var _icon_texture: Texture2D = null
 
 
 func _ready() -> void:
@@ -29,6 +30,7 @@ func _ready() -> void:
 	monitoring = true
 	monitorable = false
 
+	_icon_texture = ItemIconLibrary.get_icon(relic_id)
 	_setup_pickup_shape()
 	body_entered.connect(_on_body_entered)
 	queue_redraw()
@@ -117,8 +119,17 @@ func _collect(collector: CharacterController) -> void:
 		unlock_on_character(recipient)
 
 	_spawn_vanish_burst()
+	var vfx := _get_vfx_manager()
+	if vfx != null:
+		vfx.call("spawn_relic_celebration", global_position + Vector2(0.0, -34.0), 1.15)
 	relic_collected.emit(relic_id, target_role, display_name)
 	queue_redraw()
+
+
+func _get_vfx_manager() -> Node:
+	if not is_inside_tree():
+		return null
+	return get_node_or_null("/root/VfxManager")
 
 
 func _resolve_recipient(collector: CharacterController) -> CharacterController:
@@ -205,22 +216,27 @@ func _draw_hovering_relic() -> void:
 		var orbit_pos := center + Vector2(cos(a) * 18.0, sin(a) * 8.0)
 		draw_circle(orbit_pos, 2.2, Color(accent_color.r, accent_color.g, accent_color.b, 0.85))
 
-	# Faceted outer crystal shell
-	var outer_crystal := PackedVector2Array([
-		center + Vector2(0.0, -15.0),
-		center + Vector2(11.0, -2.0),
-		center + Vector2(7.0, 12.0),
-		center + Vector2(0.0, 16.0),
-		center + Vector2(-7.0, 12.0),
-		center + Vector2(-11.0, -2.0),
-	])
-	draw_colored_polygon(outer_crystal, Color(accent_color.r, accent_color.g, accent_color.b, 0.34))
-	var outline := PackedVector2Array(outer_crystal)
-	outline.append(outer_crystal[0])
-	draw_polyline(outline, accent_color.lightened(0.25), 1.8, true)
+	# Render crafted 64x64 SVG relic artwork inside the crystal aura (with procedural fallback)
+	if _icon_texture != null:
+		var icon_sz := Vector2(36.0, 36.0)
+		draw_texture_rect(_icon_texture, Rect2(center - icon_sz * 0.5, icon_sz), false, Color(1.0, 1.0, 1.0, 0.98))
+	else:
+		# Faceted outer crystal shell
+		var outer_crystal := PackedVector2Array([
+			center + Vector2(0.0, -15.0),
+			center + Vector2(11.0, -2.0),
+			center + Vector2(7.0, 12.0),
+			center + Vector2(0.0, 16.0),
+			center + Vector2(-7.0, 12.0),
+			center + Vector2(-11.0, -2.0),
+		])
+		draw_colored_polygon(outer_crystal, Color(accent_color.r, accent_color.g, accent_color.b, 0.34))
+		var outline := PackedVector2Array(outer_crystal)
+		outline.append(outer_crystal[0])
+		draw_polyline(outline, accent_color.lightened(0.25), 1.8, true)
 
-	# Distinctive inner emblem per traversal relic
-	_draw_relic_emblem(center)
+		# Distinctive inner emblem per traversal relic
+		_draw_relic_emblem(center)
 
 
 func _draw_relic_emblem(center: Vector2) -> void:

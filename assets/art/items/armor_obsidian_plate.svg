@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="obsAura" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#ff7a24" stop-opacity="0.44"/>
+      <stop offset="52%" stop-color="#5e326e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0b0912" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="obsidianPlate" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#59506b"/>
+      <stop offset="32%" stop-color="#2c2738"/>
+      <stop offset="70%" stop-color="#171421"/>
+      <stop offset="100%" stop-color="#0c0a12"/>
+    </linearGradient>
+    <linearGradient id="obsidianFacet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c7296"/>
+      <stop offset="48%" stop-color="#312b40"/>
+      <stop offset="100%" stop-color="#120f1a"/>
+    </linearGradient>
+    <linearGradient id="goldFiligree" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe08c"/>
+      <stop offset="48%" stop-color="#c98532"/>
+      <stop offset="100%" stop-color="#5c3310"/>
+    </linearGradient>
+    <radialGradient id="emberSigil" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#fff6c7"/>
+      <stop offset="45%" stop-color="#ff8c24"/>
+      <stop offset="100%" stop-color="#a8240c"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Volcanic ember & obsidian back-glow -->
+  <circle cx="32" cy="32" r="29" fill="url(#obsAura)"/>
+
+  <!-- High gothic armored collar -->
+  <path d="M22 9 L32 14 L42 9 L45 18 L19 18 Z" fill="#181524" stroke="#08060d" stroke-width="1.8"/>
+
+  <!-- Left Spiked Obsidian Pauldron with Gold Trim -->
+  <path d="M22 14 L11 12 L5 21 L7 32 L17 33 L21 24 Z"
+        fill="url(#obsidianFacet)" stroke="#08070d" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M11 12 L6 21 L16 23" fill="none" stroke="url(#goldFiligree)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8 29 L16 30" stroke="url(#goldFiligree)" stroke-width="1.5"/>
+
+  <!-- Right Spiked Obsidian Pauldron with Gold Trim -->
+  <path d="M42 14 L53 12 L59 21 L57 32 L47 33 L43 24 Z"
+        fill="url(#obsidianFacet)" stroke="#08070d" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M53 12 L58 21 L48 23" fill="none" stroke="url(#goldFiligree)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56 29 L48 30" stroke="url(#goldFiligree)" stroke-width="1.5"/>
+
+  <!-- Faceted Obsidian Cuirass -->
+  <path d="M19 15 L32 18 L45 15 L49 30 L43 45 L32 50 L21 45 L15 30 Z"
+        fill="url(#obsidianPlate)" stroke="#07060c" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Volcanic obsidian highlight facets -->
+  <polygon points="20,16 32,19 32,48 22,44 16,30" fill="#63597a" fill-opacity="0.28"/>
+
+  <!-- Ornate Gold Cathedral Ribbing -->
+  <path d="M20 16 L32 20 L44 16" fill="none" stroke="url(#goldFiligree)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M21 24 L32 34 L43 24" fill="none" stroke="url(#goldFiligree)" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M22 39 L32 45 L42 39" fill="none" stroke="url(#goldFiligree)" stroke-width="1.6" stroke-linejoin="round"/>
+  <line x1="32" y1="19" x2="32" y2="49" stroke="url(#goldFiligree)" stroke-width="1.6"/>
+
+  <!-- Molten Ember Core Sigil in Center Chest -->
+  <polygon points="32,23 37,29 32,36 27,29" fill="url(#emberSigil)" stroke="#1b0a07" stroke-width="1.4"/>
+  <polygon points="32,26 34.5,29 32,32.5 29.5,29" fill="#fff7cc"/>
+
+  <!-- Layered Obsidian Tassets / Faulds with Gold Edge -->
+  <path d="M21 45 L32 50 L43 45 L47 55 L32 59 L17 55 Z"
+        fill="url(#obsidianFacet)" stroke="#08060d" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M18 54 L32 58 L46 54" fill="none" stroke="url(#goldFiligree)" stroke-width="1.7"/>
+  <path d="M21 49 L32 53.5 L43 49" fill="none" stroke="#ff8f33" stroke-opacity="0.6" stroke-width="1.1"/>
+
+  <!-- Floating ember sparks -->
+  <circle cx="14" cy="10" r="1.4" fill="#ffad42"/>
+  <circle cx="51" cy="10" r="1.4" fill="#ffad42"/>
+  <circle cx="54" cy="46" r="1.2" fill="#ff7324"/>
+</svg>

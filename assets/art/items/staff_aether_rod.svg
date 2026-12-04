@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="aetherHalo" cx="62%" cy="32%" r="44%">
+      <stop offset="0%" stop-color="#7ef8ff" stop-opacity="0.56"/>
+      <stop offset="48%" stop-color="#8b5cf6" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#0d1228" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="staffShaft" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2e3f69"/>
+      <stop offset="48%" stop-color="#9ec3e6"/>
+      <stop offset="85%" stop-color="#ebf8ff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="prismBright" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#6ef4ff"/>
+      <stop offset="72%" stop-color="#7462ff"/>
+      <stop offset="100%" stop-color="#3c268c"/>
+    </linearGradient>
+    <linearGradient id="crescentSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#a2c2e0"/>
+      <stop offset="100%" stop-color="#3a527a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Radiant crystalline aura around staff head -->
+  <circle cx="40" cy="22" r="27" fill="url(#aetherHalo)"/>
+
+  <!-- Orbiting ethereal halo ring behind crystal -->
+  <ellipse cx="42" cy="21" rx="16" ry="7.5" transform="rotate(-38 42 21)"
+           fill="none" stroke="#b694ff" stroke-opacity="0.72" stroke-width="1.6"/>
+
+  <!-- Slender diagonal celestial silver staff shaft -->
+  <path d="M10 55 L34 31 L36 33 L12 57 Z" fill="url(#staffShaft)" stroke="#0c152c" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Glowing spiral ribbon wrapped along shaft -->
+  <path d="M15 51 C18 46, 22 46, 24 41 C26 37, 30 37, 32 33" fill="none" stroke="#75f4ff" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Decorative crystal butt-cap finial -->
+  <polygon points="10,54 13,57 8,59 7,56" fill="#82f6ff" stroke="#0c152c" stroke-width="1.3"/>
+
+  <!-- Ornate crescent moon silver cradle holding the levitating crystal -->
+  <path d="M27 23 C25 14, 33 7, 43 8 C35 12, 33 21, 37 28 C44 33, 52 31, 56 23 C57 34, 48 41, 38 38 C32 36, 28 30, 27 23 Z"
+        fill="url(#crescentSilver)" stroke="#0c142a" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Crescent inner specular highlight -->
+  <path d="M30 24 C29 17, 33 12, 39 10" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- Staff collar wings at base of crescent -->
+  <path d="M29 31 L36 38 L31 40 L26 35 Z" fill="#f3d68b" stroke="#0c142a" stroke-width="1.4" stroke-linejoin="round"/>
+
+  <!-- Multi-faceted Levitating Aether Prism Crystal -->
+  <polygon points="44,8 53,16 49,29 39,28 35,17"
+           fill="url(#prismBright)" stroke="#0d1736" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Bright crystal internal facets -->
+  <polygon points="44,8 50,17 43,21 38,16" fill="#ffffff" fill-opacity="0.72"/>
+  <polygon points="43,21 50,17 49,29 41,28" fill="#5b3de6" fill-opacity="0.45"/>
+  <line x1="44" y1="8" x2="43" y2="21" stroke="#ffffff" stroke-width="1.2"/>
+  <line x1="35" y1="17" x2="43" y2="21" stroke="#b8fbff" stroke-width="1"/>
+  <line x1="53" y1="16" x2="43" y2="21" stroke="#b8fbff" stroke-width="1"/>
+
+  <!-- Front arc of orbiting halo ring passing over crystal -->
+  <path d="M31 28 C37 26, 46 21, 53 14" fill="none" stroke="#9bf8ff" stroke-opacity="0.9" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Starlight sparkles -->
+  <path d="M54 9 L55.5 12 L58.5 13.5 L55.5 15 L54 18 L52.5 15 L49.5 13.5 L52.5 12 Z" fill="#ffffff"/>
+  <circle cx="24" cy="14" r="1.6" fill="#92f6ff"/>
+  <circle cx="53" cy="36" r="1.5" fill="#c7a8ff"/>
+</svg>

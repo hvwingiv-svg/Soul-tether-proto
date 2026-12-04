@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="plateAura" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#92a5c4" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#3e485e" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0b0e14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cuirassSteel" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#b8c4d9"/>
+      <stop offset="32%" stop-color="#6b768c"/>
+      <stop offset="68%" stop-color="#353d4f"/>
+      <stop offset="100%" stop-color="#191e29"/>
+    </linearGradient>
+    <linearGradient id="pauldronSteel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d4def0"/>
+      <stop offset="45%" stop-color="#6c7890"/>
+      <stop offset="100%" stop-color="#262c3a"/>
+    </linearGradient>
+    <linearGradient id="trimBronze" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#deb06c"/>
+      <stop offset="55%" stop-color="#875a2b"/>
+      <stop offset="100%" stop-color="#3d240f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Steel aura for dark UI legibility -->
+  <circle cx="32" cy="32" r="29" fill="url(#plateAura)"/>
+
+  <!-- Dark under-mail collar shadow -->
+  <path d="M23 11 C27 14, 37 14, 41 11 L44 19 L20 19 Z" fill="#181c26" stroke="#090b10" stroke-width="1.8"/>
+
+  <!-- Left Heavy Layered Pauldron -->
+  <path d="M22 14 C12 14, 6 21, 7 31 L16 33 L21 24 Z"
+        fill="url(#pauldronSteel)" stroke="#090c12" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M8 25 C12 23, 17 22, 20 22" fill="none" stroke="#171b26" stroke-width="1.6"/>
+  <path d="M9 20 C13 18, 17 17, 20 17" fill="none" stroke="#e1eaf8" stroke-opacity="0.7" stroke-width="1.1"/>
+
+  <!-- Right Heavy Layered Pauldron -->
+  <path d="M42 14 C52 14, 58 21, 57 31 L48 33 L43 24 Z"
+        fill="url(#pauldronSteel)" stroke="#090c12" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M56 25 C52 23, 47 22, 44 22" fill="none" stroke="#171b26" stroke-width="1.6"/>
+  <path d="M55 20 C51 18, 47 17, 44 17" fill="none" stroke="#e1eaf8" stroke-opacity="0.7" stroke-width="1.1"/>
+
+  <!-- Central Gothic Plate Cuirass -->
+  <path d="M20 15 L44 15 L48 30 L43 44 L32 49 L21 44 L16 30 Z"
+        fill="url(#cuirassSteel)" stroke="#090b10" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- Fluted chest bevel & central gothic keel ridge -->
+  <path d="M32 16 L32 48" stroke="#151924" stroke-width="2.2"/>
+  <path d="M30.5 17 L30.5 47" stroke="#dbe4f5" stroke-opacity="0.7" stroke-width="1.2"/>
+  <!-- Left & right gothic chest fluting -->
+  <path d="M21 23 L29 31 L24 41" fill="none" stroke="#1b202e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M43 23 L35 31 L40 41" fill="none" stroke="#1b202e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Battle scar notch on chest -->
+  <path d="M24 27 L28 24" stroke="#e6eefc" stroke-opacity="0.75" stroke-width="1.1" stroke-linecap="round"/>
+
+  <!-- Gorget neck guard with tarnished bronze trim -->
+  <path d="M22 11 C26 16, 38 16, 42 11 L44 16 C38 20, 26 20, 20 16 Z"
+        fill="url(#trimBronze)" stroke="#0b0d12" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- Segmented Faulds / Waist Tassets -->
+  <path d="M21 44 L32 49 L43 44 L46 54 L32 58 L18 54 Z"
+        fill="url(#cuirassSteel)" stroke="#090b10" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M20 49 L32 53.5 L44 49" fill="none" stroke="#141822" stroke-width="1.8"/>
+  <path d="M32 49 L32 57" stroke="#141822" stroke-width="1.6"/>
+
+  <!-- Heavy belt buckle & cathedral rivets -->
+  <rect x="29" y="42" width="6" height="6" rx="1" fill="url(#trimBronze)" stroke="#0b0d12" stroke-width="1.3"/>
+  <circle cx="13" cy="28" r="1.4" fill="#d9e3f2"/>
+  <circle cx="51" cy="28" r="1.4" fill="#d9e3f2"/>
+  <circle cx="24" cy="52" r="1.3" fill="#c7a063"/>
+  <circle cx="40" cy="52" r="1.3" fill="#c7a063"/>
+</svg>

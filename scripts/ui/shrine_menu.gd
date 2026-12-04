@@ -226,6 +226,15 @@ func _build_ui() -> void:
 	_title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(_title_label)
 
+	var soul_tex := ItemIconLibrary.get_icon(&"soul_essence")
+	if soul_tex != null:
+		var soul_icon := TextureRect.new()
+		soul_icon.texture = soul_tex
+		soul_icon.custom_minimum_size = Vector2(28.0, 28.0)
+		soul_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		soul_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		header.add_child(soul_icon)
+
 	_souls_label = Label.new()
 	_souls_label.text = "SOUL ESSENCE: 150"
 	_souls_label.add_theme_font_size_override("font_size", 18)
@@ -351,8 +360,21 @@ func _build_role_column(role_id: StringName, heading: String, accent: Color, sta
 		if item.allowed_role != role_id:
 			continue
 		var gear_row := HBoxContainer.new()
-		gear_row.add_theme_constant_override("separation", 8)
+		gear_row.add_theme_constant_override("separation", 10)
 		vbox.add_child(gear_row)
+
+		var icon_tex := ItemIconLibrary.get_icon(StringName(item.item_id))
+		if icon_tex != null:
+			var icon_frame := PanelContainer.new()
+			icon_frame.custom_minimum_size = Vector2(44.0, 44.0)
+			icon_frame.add_theme_stylebox_override("panel", _make_panel_style(Color(0.06, 0.08, 0.13, 0.95), Color(accent.r, accent.g, accent.b, 0.65), 1, 6))
+			var icon_rect := TextureRect.new()
+			icon_rect.texture = icon_tex
+			icon_rect.custom_minimum_size = Vector2(38.0, 38.0)
+			icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			icon_frame.add_child(icon_rect)
+			gear_row.add_child(icon_frame)
 
 		var info_box := VBoxContainer.new()
 		info_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL

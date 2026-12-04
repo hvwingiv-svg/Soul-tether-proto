@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <defs>
+    <!-- Obsidian & Royal Plum Cathedral Vestments -->
+    <linearGradient id="obsidianRobe" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2C1A3D"/>
+      <stop offset="50%" stop-color="#1A0E26"/>
+      <stop offset="100%" stop-color="#0C0612"/>
+    </linearGradient>
+    <linearGradient id="royalPlum" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6B287D"/>
+      <stop offset="55%" stop-color="#451854"/>
+      <stop offset="100%" stop-color="#240B2E"/>
+    </linearGradient>
+    <!-- Burnished Cathedral Gold -->
+    <linearGradient id="cathedralGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2B2"/>
+      <stop offset="35%" stop-color="#EBBD52"/>
+      <stop offset="75%" stop-color="#B88225"/>
+      <stop offset="100%" stop-color="#6E4912"/>
+    </linearGradient>
+    <linearGradient id="goldShaft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7A5216"/>
+      <stop offset="45%" stop-color="#F5CC66"/>
+      <stop offset="100%" stop-color="#96651A"/>
+    </linearGradient>
+    <!-- Corrupted Resurrection Violet-Gold Glows -->
+    <radialGradient id="haloAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD966" stop-opacity="0.52"/>
+      <stop offset="48%" stop-color="#B04DFF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#6B1FA6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="staffCoreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="30%" stop-color="#FFE484" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#C25EFF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#8A2BE2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="eyeGoldGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF6CC" stop-opacity="1"/>
+      <stop offset="45%" stop-color="#FFD24C" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#E68A00" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="prelateMist" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4A1A66" stop-opacity="0.58"/>
+      <stop offset="55%" stop-color="#190A26" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0B0512" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="boss_undying_prelate">
+    <!-- Ground Cathedral Mist & Hover Shadow -->
+    <ellipse cx="148" cy="300" rx="108" ry="15" fill="url(#prelateMist)"/>
+    <ellipse cx="148" cy="300" rx="58" ry="6" fill="#B85CFF" opacity="0.22"/>
+
+    <!-- Floating Fractured Golden Halo (Behind Crown & Shoulders) -->
+    <g id="prelate_fractured_halo" transform="translate(144, 78)">
+      <!-- Soft radiant aura -->
+      <circle cx="0" cy="0" r="72" fill="url(#haloAura)"/>
+      <!-- Inner broken filigree ring -->
+      <path d="M-46,-14 A48,48 0 0,1 -10,-47" fill="none" stroke="url(#cathedralGold)" stroke-width="2.5" opacity="0.9"/>
+      <path d="M12,-46 A48,48 0 0,1 46,-12" fill="none" stroke="url(#cathedralGold)" stroke-width="2.5" opacity="0.9"/>
+      <path d="M44,18 A48,48 0 0,1 14,45" fill="none" stroke="url(#cathedralGold)" stroke-width="2.2" opacity="0.8"/>
+      <path d="M-16,44 A48,48 0 0,1 -44,18" fill="none" stroke="url(#cathedralGold)" stroke-width="2.2" opacity="0.8"/>
+
+      <!-- Outer Fractured Cathedral Halo Arcs (4 offset shards) -->
+      <!-- Top-Left Shard -->
+      <path d="M-62,-14 A64,64 0 0,1 -14,-62 L-10,-52 A54,54 0 0,0 -52,-10 Z" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.6"/>
+      <!-- Top-Right Shard (slightly lifted/fractured) -->
+      <path d="M10,-65 A64,64 0 0,1 62,-18 L52,-12 A54,54 0 0,0 8,-55 Z" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.6"/>
+      <!-- Bottom-Right Shard -->
+      <path d="M62,8 A64,64 0 0,1 26,58 L21,49 A54,54 0 0,0 52,6 Z" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.6"/>
+      <!-- Bottom-Left Shard -->
+      <path d="M-28,56 A64,64 0 0,1 -62,8 L-52,6 A54,54 0 0,0 -22,47 Z" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.6"/>
+
+      <!-- Gothic Spire Rays jutting from halo -->
+      <polygon points="0,-78 4,-62 -4,-62" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.2"/>
+      <polygon points="-58,-48 -42,-42 -48,-36" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.2"/>
+      <polygon points="58,-50 48,-36 42,-43" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.2"/>
+      <polygon points="-76,0 -60,-4 -60,4" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.2"/>
+      <polygon points="76,0 60,-4 60,4" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.2"/>
+
+      <!-- Floating detached fracture splinters -->
+      <polygon points="-4,-66 3,-72 6,-63" fill="#FFF0A8"/>
+      <polygon points="56,-6 68,-10 62,-1" fill="#C25EFF" opacity="0.9"/>
+      <polygon points="-64,-4 -56,-11 -59,1" fill="#C25EFF" opacity="0.9"/>
+    </g>
+
+    <!-- Rear Sweeping Obsidian Cathedral Cloak -->
+    <g id="prelate_back_cloak">
+      <path d="M98,108 C72,154 56,226 48,292 L82,276 L98,298 L128,284 L164,298 L194,282 L226,294 C216,226 204,154 188,108 Z" fill="url(#obsidianRobe)" stroke="#09040E" stroke-width="2.6" stroke-linejoin="round"/>
+      <!-- Violet inner shadow glow along lower hem -->
+      <path d="M56,284 L82,272 L98,292 L128,278 L164,292 L194,276 L220,288" fill="none" stroke="#8C38C7" stroke-width="2.2" opacity="0.72"/>
+    </g>
+
+    <!-- Towering Ceremonial Obsidian & Royal Plum Vestments -->
+    <g id="prelate_vestments">
+      <!-- Main Cassock Column -->
+      <path d="M102,110 L186,110 L206,286 C182,294 110,294 82,286 Z" fill="url(#obsidianRobe)" stroke="#09040E" stroke-width="2.6" stroke-linejoin="round"/>
+      <!-- Deep vertical robe pleat highlights -->
+      <path d="M112,124 L98,282" stroke="#361E4D" stroke-width="2" opacity="0.7"/>
+      <path d="M176,124 L190,282" stroke="#361E4D" stroke-width="2" opacity="0.7"/>
+
+      <!-- Ornate Royal Plum Ecclesiastical Stole -->
+      <path d="M120,112 L168,112 L178,284 L144,298 L110,284 Z" fill="url(#royalPlum)" stroke="url(#cathedralGold)" stroke-width="2.6" stroke-linejoin="round"/>
+      <!-- Center Gold Filigree Spine & Cathedral Diamonds -->
+      <line x1="144" y1="114" x2="144" y2="290" stroke="url(#cathedralGold)" stroke-width="3.2"/>
+      <polygon points="144,142 156,158 144,174 132,158" fill="none" stroke="url(#cathedralGold)" stroke-width="2.2"/>
+      <polygon points="144,192 158,210 144,228 130,210" fill="none" stroke="url(#cathedralGold)" stroke-width="2.2"/>
+      <polygon points="144,244 156,260 144,276 132,260" fill="none" stroke="url(#cathedralGold)" stroke-width="2.2"/>
+      <!-- Glowing violet soul-gems inside stole diamonds -->
+      <circle cx="144" cy="158" r="4" fill="#D482FF" stroke="#FFF0A8" stroke-width="1"/>
+      <circle cx="144" cy="210" r="4.5" fill="#FFD966" stroke="#C25EFF" stroke-width="1.2"/>
+      <circle cx="144" cy="260" r="4" fill="#D482FF" stroke="#FFF0A8" stroke-width="1"/>
+
+      <!-- Gilded Waist Cincture & Reliquary Buckle -->
+      <path d="M104,178 L184,178 L187,192 L101,192 Z" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="2"/>
+      <polygon points="144,172 156,185 144,198 132,185" fill="#2A1138" stroke="url(#cathedralGold)" stroke-width="2.4"/>
+      <circle cx="144" cy="185" r="4.5" fill="#FFE484"/>
+    </g>
+
+    <!-- Ornate High-Priest Mantle & Winged Gilded Pauldrons -->
+    <g id="prelate_shoulders">
+      <!-- High Pointed Cathedral Collar -->
+      <path d="M106,102 L120,76 L144,94 L168,76 L182,102 L174,122 L114,122 Z" fill="url(#royalPlum)" stroke="url(#cathedralGold)" stroke-width="2.4" stroke-linejoin="round"/>
+      <!-- Left Winged Gilded Pauldron -->
+      <path d="M114,104 C88,98 66,110 60,136 C78,144 98,144 114,132 Z" fill="url(#royalPlum)" stroke="url(#cathedralGold)" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M64,122 C82,126 98,124 112,118" fill="none" stroke="url(#cathedralGold)" stroke-width="2"/>
+      <polygon points="62,124 46,112 68,108" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.6"/>
+      <!-- Hanging golden reliquary chains on left -->
+      <path d="M74,140 C78,164 88,180 100,186" fill="none" stroke="url(#cathedralGold)" stroke-width="2" stroke-dasharray="4 2"/>
+
+      <!-- Right Winged Gilded Pauldron -->
+      <path d="M174,104 C200,98 222,110 228,136 C210,144 190,144 174,132 Z" fill="url(#royalPlum)" stroke="url(#cathedralGold)" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M224,122 C206,126 190,124 176,118" fill="none" stroke="url(#cathedralGold)" stroke-width="2"/>
+      <polygon points="226,124 242,112 220,108" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.6"/>
+      <path d="M214,140 C210,164 200,180 188,186" fill="none" stroke="url(#cathedralGold)" stroke-width="2" stroke-dasharray="4 2"/>
+    </g>
+
+    <!-- Left Casting Hand (Channeling Violet-Gold Thread) -->
+    <g id="prelate_left_arm">
+      <path d="M104,134 C86,156 72,174 62,188 L80,200 C92,184 106,166 116,148 Z" fill="url(#obsidianRobe)" stroke="url(#cathedralGold)" stroke-width="2"/>
+      <!-- Gilded gauntlet fingers raised in necromantic invocation -->
+      <path d="M62,186 L46,178 L54,192 L44,196 L58,200 L68,196 Z" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.6" stroke-linejoin="round"/>
+      <!-- Channeling spark at fingertips -->
+      <circle cx="48" cy="186" r="14" fill="url(#staffCoreGlow)" opacity="0.75"/>
+      <circle cx="48" cy="186" r="4" fill="#FFF4C2"/>
+    </g>
+
+    <!-- Towering Pointed Gothic Mitre Crown + Hollow Golden-Eyed Visage -->
+    <g id="prelate_head">
+      <!-- Shadowed Hollow Visage beneath Mitre -->
+      <path d="M124,78 L164,78 L162,108 C154,116 134,116 126,108 Z" fill="#08040D" stroke="url(#cathedralGold)" stroke-width="1.8"/>
+      <!-- Ornate Gold Faceplate Half-Mask -->
+      <path d="M126,82 L162,82 L160,96 L144,104 L128,96 Z" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.6"/>
+      <path d="M132,86 L156,86 L154,94 L144,98 L134,94 Z" fill="#0A0512"/>
+      <!-- Piercing Glowing Amber-Gold Soul Eyes -->
+      <ellipse cx="144" cy="91" rx="16" ry="7" fill="url(#eyeGoldGlow)"/>
+      <polygon points="136,89 142,91 136,93 133,91" fill="#FFF4BF"/>
+      <polygon points="154,89 158,91 154,93 148,91" fill="#FFF4BF"/>
+
+      <!-- Tall Gothic Spire Mitre Crown -->
+      <path d="M120,82 L116,44 L144,14 L172,44 L168,82 Z" fill="url(#royalPlum)" stroke="url(#cathedralGold)" stroke-width="2.8" stroke-linejoin="round"/>
+      <!-- Mitre vertical gold spine & cathedral trefoil -->
+      <line x1="144" y1="18" x2="144" y2="80" stroke="url(#cathedralGold)" stroke-width="3"/>
+      <line x1="120" y1="54" x2="168" y2="54" stroke="url(#cathedralGold)" stroke-width="2.4"/>
+      <polygon points="144,32 152,44 144,56 136,44" fill="#FFD966" stroke="#2E1B08" stroke-width="1.4"/>
+      <circle cx="144" cy="44" r="3" fill="#C25EFF"/>
+      <!-- Crown brow spikes -->
+      <polygon points="120,80 112,68 126,74" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.4"/>
+      <polygon points="168,80 176,68 162,74" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.4"/>
+    </g>
+
+    <!-- Right Arm + Towering Ornate Resurrection Staff -->
+    <g id="prelate_staff_arm">
+      <!-- Staff Shaft (runs tall from bottom to top right) -->
+      <line x1="234" y1="298" x2="252" y2="90" stroke="#1A0F05" stroke-width="11" stroke-linecap="round"/>
+      <line x1="234" y1="298" x2="252" y2="90" stroke="url(#goldShaft)" stroke-width="7.5" stroke-linecap="round"/>
+      <!-- Decorative Shaft Collars -->
+      <rect x="234" y="218" width="14" height="6" rx="2" transform="rotate(5 241 221)" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.2"/>
+      <rect x="242" y="132" width="14" height="6" rx="2" transform="rotate(5 249 135)" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.2"/>
+
+      <!-- Right Robe Sleeve & Gilded Gauntlet gripping staff -->
+      <path d="M188,136 L236,158 L230,178 L178,162 Z" fill="url(#obsidianRobe)" stroke="url(#cathedralGold)" stroke-width="2.2"/>
+      <rect x="230" y="156" width="18" height="16" rx="4" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.8"/>
+
+      <!-- Ornate Resurrection Censer-Staff Head -->
+      <g transform="translate(254, 70)">
+        <!-- Radiant Golden-Violet Necromantic Aura -->
+        <circle cx="0" cy="0" r="48" fill="url(#staffCoreGlow)"/>
+        <!-- Outer Cathedral Gold Crescent Cradle -->
+        <path d="M-24,-18 C-34,4 -24,30 0,34 C24,30 34,4 24,-18 L16,-10 C22,6 16,20 0,24 C-16,20 -22,6 -16,-10 Z" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="2" stroke-linejoin="round"/>
+        <!-- Gothic Finial Spires flanking staff head -->
+        <polygon points="0,-44 7,-22 -7,-22" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.8"/>
+        <polygon points="-32,-12 -18,-18 -20,-4" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.6"/>
+        <polygon points="32,-12 18,-18 20,-4" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.6"/>
+        <!-- Rotating Runic Inner Ring -->
+        <circle cx="0" cy="0" r="15" fill="none" stroke="#FFF0A8" stroke-width="1.6" stroke-dasharray="5 3"/>
+        <!-- Blazing Golden-Violet Resurrection Core -->
+        <polygon points="0,-16 9,0 0,16 -9,0" fill="#D478FF" stroke="#FFF4C2" stroke-width="1.6"/>
+        <circle cx="0" cy="0" r="6" fill="#FFFFFF"/>
+        <!-- Hanging Censer Chains beneath staff head -->
+        <path d="M-16,26 C-20,42 -16,54 -14,62" fill="none" stroke="url(#cathedralGold)" stroke-width="1.8" stroke-dasharray="3 2"/>
+        <circle cx="-14" cy="64" r="3.5" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.2"/>
+        <path d="M16,26 C20,40 18,50 16,58" fill="none" stroke="url(#cathedralGold)" stroke-width="1.8" stroke-dasharray="3 2"/>
+        <circle cx="16" cy="60" r="3.5" fill="url(#cathedralGold)" stroke="#2E1B08" stroke-width="1.2"/>
+      </g>
+    </g>
+
+    <!-- Floating Resurrection Soul Motes -->
+    <circle cx="72" cy="86" r="3" fill="#FFD966" opacity="0.9"/>
+    <circle cx="216" cy="48" r="2.6" fill="#D478FF" opacity="0.88"/>
+    <circle cx="288" cy="112" r="2.5" fill="#FFF0A8" opacity="0.85"/>
+    <circle cx="42" cy="224" r="2.4" fill="#C25EFF" opacity="0.8"/>
+  </g>
+</svg>

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <!-- Abyssal Void & Shadow Violet Gradients -->
+    <linearGradient id="voidDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D1B42"/>
+      <stop offset="50%" stop-color="#170E24"/>
+      <stop offset="100%" stop-color="#0B0712"/>
+    </linearGradient>
+    <linearGradient id="voidMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A2A66"/>
+      <stop offset="55%" stop-color="#29163B"/>
+      <stop offset="100%" stop-color="#130A1F"/>
+    </linearGradient>
+    <linearGradient id="wingMembrane" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#532673" stop-opacity="0.92"/>
+      <stop offset="60%" stop-color="#261238" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#10071A" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="voidWisp" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6B298A" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#4B1D66" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#1C0D2E" stop-opacity="0.85"/>
+    </linearGradient>
+    <!-- Piercing Crimson Eyes -->
+    <radialGradient id="crimsonEyeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD4DC" stop-opacity="1"/>
+      <stop offset="35%" stop-color="#FF243D" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#B00A24" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Shadow-Forged Curved Daggers -->
+    <linearGradient id="daggerBlade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DDD4F5"/>
+      <stop offset="40%" stop-color="#9A89C4"/>
+      <stop offset="80%" stop-color="#4E3B70"/>
+      <stop offset="100%" stop-color="#221636"/>
+    </linearGradient>
+    <linearGradient id="daggerEdgeCrimson" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF2E52" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FF9EB0" stop-opacity="0.95"/>
+    </linearGradient>
+    <radialGradient id="stalkerShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#150821" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#150821" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="enemy_shadow_stalker">
+    <!-- Low Hovering Void Shadow Pool -->
+    <ellipse cx="132" cy="232" rx="68" ry="10" fill="url(#stalkerShadow)"/>
+    <ellipse cx="132" cy="232" rx="34" ry="4" fill="#6E2894" opacity="0.28"/>
+
+    <!-- Trailing Shadow Dart Smoke Tendrils -->
+    <path d="M18,162 C44,148 76,154 112,146 L106,164 C72,174 44,180 14,174 Z" fill="url(#voidWisp)"/>
+    <path d="M32,196 C58,184 86,188 118,180 L114,196 C84,204 54,210 26,204 Z" fill="url(#voidWisp)"/>
+
+    <!-- Back Jagged Bat-Like Void Wing -->
+    <g id="stalker_wing_back">
+      <path d="M120,104 C98,66 64,40 24,26 C38,54 44,72 34,92 C52,86 64,96 62,116 C78,108 92,116 96,134 L126,126 Z" fill="url(#wingMembrane)" stroke="#090510" stroke-width="2.2" stroke-linejoin="round"/>
+      <!-- Wing bone ribs -->
+      <path d="M118,106 C88,74 58,48 28,29" fill="none" stroke="#6E4499" stroke-width="2" opacity="0.8"/>
+      <path d="M112,112 C86,98 62,92 38,91" fill="none" stroke="#533078" stroke-width="1.6" opacity="0.7"/>
+      <path d="M114,118 C94,114 78,114 64,115" fill="none" stroke="#533078" stroke-width="1.5" opacity="0.65"/>
+    </g>
+
+    <!-- Front Sweeping Tattered Shadow Wing / Mantle -->
+    <g id="stalker_wing_front">
+      <path d="M116,112 C88,88 52,82 14,88 C34,106 38,122 26,144 C48,136 62,144 58,168 C78,156 94,160 104,174 L132,146 Z" fill="url(#voidDark)" stroke="#090510" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M114,114 C82,96 48,90 19,90" fill="none" stroke="#804FB3" stroke-width="2" opacity="0.75"/>
+      <path d="M108,124 C78,124 52,130 30,141" fill="none" stroke="#5B3582" stroke-width="1.6" opacity="0.7"/>
+    </g>
+
+    <!-- Rear Curved Shadow Dagger (Off-hand) -->
+    <g id="stalker_dagger_back">
+      <path d="M148,154 C174,158 198,152 218,138 C200,162 174,174 146,166 Z" fill="url(#daggerBlade)" stroke="#090510" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M150,162 C176,168 198,158 216,140" fill="none" stroke="url(#daggerEdgeCrimson)" stroke-width="1.6"/>
+      <rect x="136" y="152" width="14" height="7" rx="2" transform="rotate(14 143 155)" fill="#241536" stroke="#090510" stroke-width="1.6"/>
+    </g>
+
+    <!-- Agile Crouched Void-Cloak Body -->
+    <g id="stalker_body">
+      <!-- Agile clawed lower legs / wispy tattered hem -->
+      <path d="M106,168 L118,214 L104,224 L126,220 L134,186 L146,222 L162,216 L152,166 Z" fill="url(#voidDark)" stroke="#090510" stroke-width="2.2" stroke-linejoin="round"/>
+      <!-- Sleek forward-crouched torso cloak -->
+      <path d="M104,104 C122,94 148,96 164,112 L176,164 L154,186 L144,172 L132,196 L118,176 L98,194 L92,146 Z" fill="url(#voidDark)" stroke="#090510" stroke-width="2.4" stroke-linejoin="round"/>
+      <!-- Diagonal layered shoulder wrappings -->
+      <path d="M106,108 C126,104 146,108 164,118 L156,146 C136,142 118,138 100,130 Z" fill="url(#voidMid)" stroke="#090510" stroke-width="2"/>
+      <!-- Faint crimson rune stitch along collar -->
+      <path d="M114,112 C132,110 148,114 160,122" fill="none" stroke="#B8294A" stroke-width="1.8" opacity="0.85"/>
+      <!-- Tattered trailing sash -->
+      <path d="M104,148 C82,162 66,184 52,208 L68,198 L76,214 L94,192 L114,166 Z" fill="url(#voidMid)" stroke="#090510" stroke-width="2" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Sharp Pointed Shadow Hood + Piercing Crimson Eyes -->
+    <g id="stalker_head">
+      <!-- Swept-back pointed hood cowl -->
+      <path d="M112,96 C116,66 142,48 168,52 C186,56 196,74 194,96 C182,108 136,112 112,96 Z" fill="url(#voidMid)" stroke="#090510" stroke-width="2.4" stroke-linejoin="round"/>
+      <!-- Jagged pointed rear hood tail -->
+      <path d="M138,56 C116,44 92,42 74,50 C94,58 106,68 112,84 Z" fill="url(#voidDark)" stroke="#090510" stroke-width="2.2" stroke-linejoin="round"/>
+      <!-- Hood rim highlight -->
+      <path d="M142,54 C164,52 184,62 192,82" fill="none" stroke="#8C59BF" stroke-width="1.8" opacity="0.7"/>
+      <!-- Deep pitch-black inner face void -->
+      <path d="M148,68 C168,66 188,74 190,92 C178,104 154,104 146,94 C142,84 142,74 148,68 Z" fill="#06030A"/>
+      <!-- Piercing Glowing Crimson Eyes -->
+      <ellipse cx="174" cy="83" rx="18" ry="10" fill="url(#crimsonEyeGlow)"/>
+      <!-- Primary slanted predatory eye -->
+      <polygon points="164,80 176,84 166,87 161,83" fill="#FF2B44"/>
+      <polygon points="166,81.5 173,83.8 167,85.4" fill="#FFE0E6"/>
+      <!-- Far-side eye -->
+      <polygon points="179,82 187,81 184,86 178,85" fill="#FF2B44"/>
+      <polygon points="180.5,82.6 185,82.2 183,84.5" fill="#FFD4DC"/>
+      <!-- Crimson eye trail wisps -->
+      <path d="M162,82 C152,80 144,78 136,74" fill="none" stroke="#FF243D" stroke-width="1.6" opacity="0.75"/>
+    </g>
+
+    <!-- Front Arm + Primary Curved Serrated Shadow Dagger -->
+    <g id="stalker_dagger_front">
+      <!-- Gauntleted shadowy forearm -->
+      <path d="M134,128 L164,142 L156,158 L126,144 Z" fill="url(#voidMid)" stroke="#090510" stroke-width="2.2"/>
+      <!-- Grip & Wicked Curved Blade -->
+      <rect x="156" y="142" width="16" height="8" rx="2" transform="rotate(18 164 146)" fill="#2B1940" stroke="#090510" stroke-width="1.8"/>
+      <!-- Guard hook -->
+      <path d="M170,142 L177,134 L175,154 L168,158 Z" fill="#4A2D6B" stroke="#090510" stroke-width="1.6"/>
+      <!-- Curved Shadow Blade sweeping forward-up -->
+      <path d="M172,146 C200,146 226,134 244,114 C230,146 204,166 170,158 Z" fill="url(#daggerBlade)" stroke="#090510" stroke-width="2.2" stroke-linejoin="round"/>
+      <!-- Glowing crimson razor edge -->
+      <path d="M174,155 C204,160 226,144 242,116" fill="none" stroke="url(#daggerEdgeCrimson)" stroke-width="2.2"/>
+      <!-- Inner blade fuller -->
+      <path d="M178,150 C200,150 218,140 232,126" fill="none" stroke="#241536" stroke-width="1.4"/>
+    </g>
+
+    <!-- Ambient Void Sparks -->
+    <circle cx="88" cy="76" r="2.2" fill="#A65CE6" opacity="0.8"/>
+    <circle cx="212" cy="96" r="2" fill="#FF3B5C" opacity="0.85"/>
+    <circle cx="56" cy="186" r="1.8" fill="#8C42C7" opacity="0.75"/>
+  </g>
+</svg>

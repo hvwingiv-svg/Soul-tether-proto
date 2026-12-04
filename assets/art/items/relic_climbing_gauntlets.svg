@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="emberGlow" cx="50%" cy="52%" r="48%">
+      <stop offset="0%" stop-color="#ff8528" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#b83b14" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#140c0a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steelPlate" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#a2aec2"/>
+      <stop offset="35%" stop-color="#5e687c"/>
+      <stop offset="75%" stop-color="#303645"/>
+      <stop offset="100%" stop-color="#1b1f29"/>
+    </linearGradient>
+    <linearGradient id="steelLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d8e1f0"/>
+      <stop offset="45%" stop-color="#7c879e"/>
+      <stop offset="100%" stop-color="#384052"/>
+    </linearGradient>
+    <linearGradient id="spikeGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#f2f6ff"/>
+      <stop offset="45%" stop-color="#8b96ad"/>
+      <stop offset="100%" stop-color="#2c3240"/>
+    </linearGradient>
+    <radialGradient id="rivetEmber" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fff4b8"/>
+      <stop offset="50%" stop-color="#ff8a24"/>
+      <stop offset="100%" stop-color="#9e2a0c"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Warm forge aura -->
+  <circle cx="32" cy="33" r="29" fill="url(#emberGlow)"/>
+
+  <!-- Heavy iron climbing spikes / crampon prongs -->
+  <polygon points="15,24 10,8 22,19" fill="url(#spikeGrad)" stroke="#0b0d14" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="24,20 23,5 31,18" fill="url(#spikeGrad)" stroke="#0b0d14" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="34,18 39,5 42,20" fill="url(#spikeGrad)" stroke="#0b0d14" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="44,21 53,10 50,26" fill="url(#spikeGrad)" stroke="#0b0d14" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- Thumb spike on left side -->
+  <polygon points="13,34 5,27 16,28" fill="url(#spikeGrad)" stroke="#0b0d14" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- Articulated iron fingers / knuckle plates -->
+  <path d="M14 25 L23 20 L33 19 L43 21 L51 26 L49 36 L15 36 Z"
+        fill="url(#steelLight)" stroke="#0b0d14" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Knuckle bevel divisions -->
+  <line x1="23" y1="20" x2="23" y2="35" stroke="#181c26" stroke-width="1.6"/>
+  <line x1="33" y1="19" x2="33" y2="35" stroke="#181c26" stroke-width="1.6"/>
+  <line x1="42" y1="21" x2="42" y2="35" stroke="#181c26" stroke-width="1.6"/>
+  <!-- Top steel specular rim -->
+  <path d="M16 26 L23 22 L33 21 L42 23 L49 27" fill="none" stroke="#dbe4f5" stroke-opacity="0.75" stroke-width="1.2"/>
+
+  <!-- Heavy flared wrist cuff / vambrace -->
+  <path d="M15 35 L49 35 L53 55 C44 59, 20 59, 11 55 Z"
+        fill="url(#steelPlate)" stroke="#0b0d14" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- Center gothic ridge & armored plate layers -->
+  <path d="M32 35 L32 57" stroke="#141822" stroke-width="2"/>
+  <path d="M30.5 36 L30.5 56" stroke="#9aa7bd" stroke-opacity="0.65" stroke-width="1.2"/>
+  <path d="M14 44 L50 44" stroke="#12161f" stroke-width="2"/>
+  <path d="M15 45.5 L49 45.5" stroke="#8592aa" stroke-opacity="0.6" stroke-width="1.1"/>
+
+  <!-- Bronze-iron trim band along cuff bottom -->
+  <path d="M12 52 C22 55.5, 42 55.5, 52 52 L53 55.5 C43 59, 21 59, 11 55.5 Z"
+        fill="#7c5230" stroke="#0d0e14" stroke-width="1.4"/>
+
+  <!-- Warm glowing ember rivets across knuckle guard & cuff -->
+  <circle cx="19" cy="30" r="2.6" fill="url(#rivetEmber)" stroke="#140c08" stroke-width="1"/>
+  <circle cx="28" cy="29" r="2.7" fill="url(#rivetEmber)" stroke="#140c08" stroke-width="1"/>
+  <circle cx="37.5" cy="29" r="2.7" fill="url(#rivetEmber)" stroke="#140c08" stroke-width="1"/>
+  <circle cx="46" cy="31" r="2.5" fill="url(#rivetEmber)" stroke="#140c08" stroke-width="1"/>
+
+  <circle cx="21" cy="49" r="2.3" fill="url(#rivetEmber)" stroke="#140c08" stroke-width="1"/>
+  <circle cx="43" cy="49" r="2.3" fill="url(#rivetEmber)" stroke="#140c08" stroke-width="1"/>
+
+  <!-- Glowing ember sparks -->
+  <circle cx="10" cy="18" r="1.4" fill="#ffad42"/>
+  <circle cx="55" cy="20" r="1.5" fill="#ff7d26"/>
+  <circle cx="54" cy="44" r="1.2" fill="#ffd478"/>
+</svg>

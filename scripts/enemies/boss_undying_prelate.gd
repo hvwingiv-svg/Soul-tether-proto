@@ -183,6 +183,9 @@ func _start_resurrection_channel() -> void:
 		Vector2(0.0, -body_height - 38.0),
 		1.25
 	)
+	var vfx := _get_vfx_manager()
+	if vfx != null:
+		vfx.call("spawn_resurrect_pillar", global_position, 0.95)
 	resurrection_channel_started.emit(resurrect_channel_duration)
 
 
@@ -192,6 +195,9 @@ func _complete_resurrection_channel() -> void:
 	ai_state = AIState.CHASE
 	if is_instance_valid(_acolyte):
 		_acolyte.revive_from_boss(acolyte_revive_hp_ratio)
+		var vfx := _get_vfx_manager()
+		if vfx != null:
+			vfx.call("spawn_resurrect_pillar", _acolyte.global_position, 1.1)
 		spawn_floating_text(
 			"ACOLYTE REVIVED!",
 			Color(0.96, 0.72, 1.0),
@@ -213,6 +219,9 @@ func _on_staggered(_duration: float) -> void:
 	if is_channeling_resurrection:
 		is_channeling_resurrection = false
 		_resurrect_cooldown_timer = resurrect_cooldown * 0.65
+		var vfx := _get_vfx_manager()
+		if vfx != null:
+			vfx.call("spawn_parry_flash", global_position + Vector2(0.0, -48.0), 1.2)
 		spawn_floating_text(
 			"RESURRECTION INTERRUPTED!",
 			Color(0.45, 0.96, 1.0),
@@ -246,6 +255,9 @@ func _perform_attack_strike() -> void:
 
 	if current_attack_type == BossAttackType.OVERHEAD_SLAM:
 		_slam_shockwave_flash = 0.34
+		var vfx := _get_vfx_manager()
+		if vfx != null:
+			vfx.call("spawn_heavy_explosion", global_position + Vector2(float(facing) * 28.0, -8.0), 1.35)
 		for player in _find_players():
 			if not _is_player_targetable(player):
 				continue
@@ -298,12 +310,21 @@ func _on_died() -> void:
 		Vector2(0.0, -body_height - 46.0),
 		1.35
 	)
+	var vfx := _get_vfx_manager()
+	if vfx != null:
+		vfx.call("spawn_relic_celebration", global_position + Vector2(0.0, -44.0), 1.35)
 	boss_defeated.emit(boss_id)
 
 	if is_instance_valid(_acolyte):
 		_acolyte.keep_corpse_on_death = false
 		if not _acolyte.is_dead:
 			_acolyte.take_damage(9999.0)
+
+
+func _get_vfx_manager() -> Node:
+	if not is_inside_tree():
+		return null
+	return get_node_or_null("/root/VfxManager")
 
 
 func _draw() -> void:

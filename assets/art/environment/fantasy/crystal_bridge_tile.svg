@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="48" viewBox="0 0 128 48">
+  <defs>
+    <linearGradient id="bridgeTopGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9cfcf8" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#7ef7f2" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#e3ffff" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="slabMain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b8fffc" stop-opacity="0.95"/>
+      <stop offset="28%" stop-color="#56dce8" stop-opacity="0.88"/>
+      <stop offset="72%" stop-color="#2c7fc2" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#3f3a8f" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="facetCyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e6ffff" stop-opacity="0.82"/>
+      <stop offset="55%" stop-color="#62e6ee" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#2575b8" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="facetAmethyst" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8deff" stop-opacity="0.65"/>
+      <stop offset="60%" stop-color="#8b73e8" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#2b266e" stop-opacity="0.3"/>
+    </linearGradient>
+    <linearGradient id="icicleGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#48c4e8" stop-opacity="0.82"/>
+      <stop offset="60%" stop-color="#6b5ed4" stop-opacity="0.56"/>
+      <stop offset="100%" stop-color="#b8fffc" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="topRimLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9cfcf8"/>
+      <stop offset="28%" stop-color="#ffffff"/>
+      <stop offset="52%" stop-color="#d8ccff"/>
+      <stop offset="78%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#9cfcf8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft bioluminescent surface aura above walkway -->
+  <rect x="0" y="2" width="128" height="8" fill="url(#bridgeTopGlow)"/>
+
+  <!-- Delicate crystalline stalactite filigree along underside -->
+  <g id="underside-filigree">
+    <polygon points="8,24 16,38 24,24" fill="url(#icicleGrad)"/>
+    <polygon points="34,25 41,34 48,25" fill="url(#icicleGrad)" opacity="0.82"/>
+    <polygon points="54,25 64,43 74,25" fill="url(#icicleGrad)"/>
+    <polygon points="80,25 87,34 94,25" fill="url(#icicleGrad)" opacity="0.82"/>
+    <polygon points="104,24 112,38 120,24" fill="url(#icicleGrad)"/>
+
+    <!-- Specular ridge lines on crystal underside points -->
+    <line x1="16" y1="25" x2="16" y2="37" stroke="#e6ffff" stroke-width="0.9" opacity="0.8"/>
+    <line x1="64" y1="25" x2="64" y2="42" stroke="#ffffff" stroke-width="1.1" opacity="0.88"/>
+    <line x1="112" y1="25" x2="112" y2="37" stroke="#e6ffff" stroke-width="0.9" opacity="0.8"/>
+  </g>
+
+  <!-- Main crystalline walkway deck -->
+  <g id="crystal-deck">
+    <!-- Base translucent crystal slab -->
+    <polygon points="0,10 128,10 128,24 116,27 88,26 64,28 40,26 12,27 0,24" fill="url(#slabMain)"/>
+
+    <!-- Interlocking geometric refraction facets (horizontally seamless edges) -->
+    <polygon points="0,10 28,10 18,25 0,24" fill="url(#facetCyan)"/>
+    <polygon points="28,10 56,10 44,26 18,25" fill="url(#facetAmethyst)"/>
+    <polygon points="56,10 86,10 74,27 44,26" fill="url(#facetCyan)"/>
+    <polygon points="86,10 112,10 100,26 74,27" fill="url(#facetAmethyst)"/>
+    <polygon points="112,10 128,10 128,24 100,26" fill="url(#facetCyan)"/>
+
+    <!-- Internal refracted light chevrons -->
+    <polygon points="10,13 24,13 18,22" fill="#ffffff" opacity="0.34"/>
+    <polygon points="58,13 78,13 66,24" fill="#d8ffff" opacity="0.42"/>
+    <polygon points="106,13 122,13 112,22" fill="#efe6ff" opacity="0.34"/>
+
+    <!-- Crisp facet seam edges -->
+    <polyline points="28,10 18,25" fill="none" stroke="#c8fffc" stroke-width="1" opacity="0.72"/>
+    <polyline points="56,10 44,26" fill="none" stroke="#e4dcff" stroke-width="1" opacity="0.7"/>
+    <polyline points="86,10 74,27" fill="none" stroke="#c8fffc" stroke-width="1" opacity="0.72"/>
+    <polyline points="112,10 100,26" fill="none" stroke="#e4dcff" stroke-width="1" opacity="0.7"/>
+
+    <!-- Luminous walkable top crystal bevel -->
+    <rect x="0" y="9" width="128" height="3.2" fill="url(#topRimLine)"/>
+    <line x1="0" y1="9.5" x2="128" y2="9.5" stroke="#ffffff" stroke-width="1.2" opacity="0.95"/>
+
+    <!-- Lower crystal rim highlight -->
+    <polyline points="0,24 12,27 40,26 64,28 88,26 116,27 128,24" fill="none" stroke="#9cfcf8" stroke-width="1.15" opacity="0.72"/>
+  </g>
+
+  <!-- Floating crystal sparkle flecks -->
+  <g id="bridge-sparkles">
+    <circle cx="32" cy="40" r="1.4" fill="#b8fffc" opacity="0.8"/>
+    <circle cx="64" cy="45" r="1.7" fill="#ffffff" opacity="0.88"/>
+    <circle cx="96" cy="40" r="1.4" fill="#e6dcff" opacity="0.8"/>
+    <circle cx="48" cy="6" r="1.3" fill="#ffffff" opacity="0.85"/>
+    <circle cx="88" cy="5" r="1.2" fill="#b8fffc" opacity="0.82"/>
+  </g>
+</svg>

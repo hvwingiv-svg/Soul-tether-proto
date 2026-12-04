@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="resHalo" cx="50%" cy="34%" r="50%">
+      <stop offset="0%" stop-color="#fff0a6" stop-opacity="0.62"/>
+      <stop offset="45%" stop-color="#a855f7" stop-opacity="0.34"/>
+      <stop offset="80%" stop-color="#581c87" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#120921" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tomeCover" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5e2a7d"/>
+      <stop offset="50%" stop-color="#35164d"/>
+      <stop offset="100%" stop-color="#1a0b29"/>
+    </linearGradient>
+    <linearGradient id="pageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff8e0"/>
+      <stop offset="55%" stop-color="#e8d6b0"/>
+      <stop offset="100%" stop-color="#b89d74"/>
+    </linearGradient>
+    <linearGradient id="sacredGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff6bd"/>
+      <stop offset="45%" stop-color="#f5c24c"/>
+      <stop offset="100%" stop-color="#9e6318"/>
+    </linearGradient>
+    <linearGradient id="soulRise" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="45%" stop-color="#ffd56b"/>
+      <stop offset="85%" stop-color="#fffbe0"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Golden-violet radiant halo aura -->
+  <circle cx="32" cy="28" r="30" fill="url(#resHalo)"/>
+
+  <!-- Concentric golden-violet sacred halo rings behind rising rune -->
+  <circle cx="32" cy="21" r="14" fill="none" stroke="#c084fc" stroke-opacity="0.72" stroke-width="1.6" stroke-dasharray="4 2.5"/>
+  <circle cx="32" cy="21" r="10.5" fill="none" stroke="url(#sacredGold)" stroke-width="2"/>
+  <!-- Radiating halo sun-rays -->
+  <g stroke="#ffe38a" stroke-opacity="0.78" stroke-width="1.4" stroke-linecap="round">
+    <line x1="32" y1="3" x2="32" y2="7"/>
+    <line x1="17" y1="11" x2="20" y2="13"/>
+    <line x1="47" y1="11" x2="44" y2="13"/>
+    <line x1="13" y1="22" x2="17" y2="22"/>
+    <line x1="51" y1="22" x2="47" y2="22"/>
+  </g>
+
+  <!-- Rising Luminous Soul Rune (ascending wing-ankh sigil above the open tome) -->
+  <path d="M32 34 L32 14" stroke="url(#soulRise)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M32 10 C36 10, 38 14, 32 19 C26 14, 28 10, 32 10 Z" fill="#ffffff" stroke="#f5b83d" stroke-width="1.4"/>
+  <!-- Ascending soul wings -->
+  <path d="M21 25 C25 22, 29 22, 32 25 C35 22, 39 22, 43 25 C39 28, 35 29, 32 27 C29 29, 25 28, 21 25 Z"
+        fill="url(#sacredGold)" stroke="#2b1240" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M26 32 L32 26 L38 32" fill="none" stroke="#fff4c4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Open Sacred Grimoire Cover (deep prelate violet leather with gold clasps) -->
+  <path d="M7 39 L32 45 L57 39 L55 54 L32 60 L9 54 Z"
+        fill="url(#tomeCover)" stroke="#0d0617" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Gold corner bindings on cover -->
+  <path d="M7 39 L12 40 L13 55 L9 54 Z M57 39 L52 40 L51 55 L55 54 Z" fill="url(#sacredGold)" stroke="#160a24" stroke-width="1.1"/>
+
+  <!-- Illuminated open parchment pages -->
+  <path d="M11 35 C18 33, 26 35, 32 40 C38 35, 46 33, 53 35 L52 50 C45 48, 38 50, 32 54 C26 50, 19 48, 12 50 Z"
+        fill="url(#pageGrad)" stroke="#1a0d29" stroke-width="1.7" stroke-linejoin="round"/>
+  <!-- Center book spine crease -->
+  <line x1="32" y1="40" x2="32" y2="54" stroke="#6e4b2a" stroke-width="1.8"/>
+  <!-- Sacred script lines glowing faintly on pages -->
+  <path d="M16 40 L27 42 M16 44 L27 46 M37 42 L48 40 M37 46 L48 44" stroke="#8b5cf6" stroke-opacity="0.72" stroke-width="1.3" stroke-linecap="round"/>
+
+  <!-- Gold center spine clasp & crimson-violet bookmark ribbon -->
+  <polygon points="32,53 35,57 32,61 29,57" fill="url(#sacredGold)" stroke="#140821" stroke-width="1.2"/>
+
+  <!-- Rising resurrection motes -->
+  <circle cx="19" cy="18" r="1.6" fill="#e9d5ff"/>
+  <circle cx="45" cy="18" r="1.6" fill="#ffe58f"/>
+  <circle cx="24" cy="9" r="1.4" fill="#ffffff"/>
+  <circle cx="40" cy="9" r="1.4" fill="#c084fc"/>
+</svg>

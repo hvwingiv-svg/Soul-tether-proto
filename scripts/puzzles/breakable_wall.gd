@@ -107,6 +107,9 @@ func notify_light_hit(attacker: Node2D = null) -> void:
 		if is_zero_approx(push_dir):
 			push_dir = 1.0
 	_spawn_dust_puff(push_dir)
+	var vfx := _get_vfx_manager()
+	if vfx != null:
+		vfx.call("spawn_hit_sparks", global_position, Vector2(-push_dir, -0.2), 0.85)
 	queue_redraw()
 
 
@@ -136,8 +139,17 @@ func _shatter(attacker: Node2D) -> void:
 			impact_dir = 1.0
 
 	_spawn_debris_burst(impact_dir)
+	var vfx := _get_vfx_manager()
+	if vfx != null:
+		vfx.call("spawn_heavy_explosion", global_position, 1.25)
 	wall_shattered.emit()
 	queue_redraw()
+
+
+func _get_vfx_manager() -> Node:
+	if not is_inside_tree():
+		return null
+	return get_node_or_null("/root/VfxManager")
 
 
 func _is_muscle_attacker(attacker: Node2D) -> bool:
