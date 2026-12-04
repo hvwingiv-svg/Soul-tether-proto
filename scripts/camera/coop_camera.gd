@@ -50,7 +50,8 @@ func _process(delta: float) -> void:
 	var midpoint := (target_a.global_position + target_b.global_position) * 0.5
 	var avg_vel := (target_a.velocity + target_b.velocity) * 0.5
 	var lookahead := Vector2(clampf(avg_vel.x * 0.14, -64.0, 64.0), clampf(avg_vel.y * 0.06, -32.0, 32.0))
-	var desired_pos := midpoint + Vector2(0.0, vertical_offset) + lookahead
+	var right_stick_peek := InputManager.touch_aim_vector * 96.0
+	var desired_pos := midpoint + Vector2(0.0, vertical_offset) + lookahead + right_stick_peek
 
 	var pos_alpha := 1.0 - exp(-follow_speed * delta)
 	global_position = global_position.lerp(desired_pos, pos_alpha)

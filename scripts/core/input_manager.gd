@@ -1,16 +1,45 @@
 extends Node
-## Programmatically registers local 2-player co-op (keyboard + dual gamepad)
-## and solo-testing dev actions at startup so InputMap stays version-safe across Godot 4.x.
+## Programmatically registers local 2-player co-op (keyboard + dual gamepad),
+## Android 10-point multi-touch virtual inputs, and solo-testing dev actions at startup.
 
 const DEADZONE := 0.25
+
+## Live analog thumbstick vectors updated by the Android multi-touch overlay.
+var touch_move_vector: Vector2 = Vector2.ZERO
+var touch_aim_vector: Vector2 = Vector2.ZERO
+
+## True while Edit UI Mode is active so gameplay ignores stray touches.
+var is_edit_ui_mode: bool = false
+
+## Live debug readout of currently pressed virtual face/aux buttons.
+var active_touch_buttons: Dictionary = {}
 
 
 func _enter_tree() -> void:
 	_register_all_actions()
 
 
+func set_touch_button_state(action_name: StringName, pressed: bool) -> void:
+	if action_name.is_empty():
+		return
+	if pressed:
+		active_touch_buttons[action_name] = true
+		Input.action_press(action_name)
+	else:
+		active_touch_buttons.erase(action_name)
+		Input.action_release(action_name)
+
+
+func clear_all_touch_inputs() -> void:
+	touch_move_vector = Vector2.ZERO
+	touch_aim_vector = Vector2.ZERO
+	for action_name in active_touch_buttons.keys():
+		Input.action_release(action_name)
+	active_touch_buttons.clear()
+
+
 func _register_all_actions() -> void:
-	# --- Player 1 (WASD + Space + Left Shift/K, or Gamepad 0) ---
+	# --- Player 1 (WASD + Space + Left Shift/K, Gamepad 0, or Android Touch Controls) ---
 	_register_action("p1_move_left", [
 		_key(KEY_A),
 		_joy_axis(0, JOY_AXIS_LEFT_X, -1.0),
@@ -41,6 +70,23 @@ func _register_all_actions() -> void:
 		_key(KEY_K),
 		_joy_btn(0, JOY_BUTTON_B),
 		_joy_btn(0, JOY_BUTTON_RIGHT_SHOULDER),
+	])
+	# Face & extra action buttons (X, Y, Aux 1 / L1, Aux 2 / R1) — ready for combat/healing/items
+	_register_action("p1_action_x", [
+		_key(KEY_J),
+		_joy_btn(0, JOY_BUTTON_X),
+	])
+	_register_action("p1_action_y", [
+		_key(KEY_I),
+		_joy_btn(0, JOY_BUTTON_Y),
+	])
+	_register_action("p1_aux_1", [
+		_key(KEY_E),
+		_joy_btn(0, JOY_BUTTON_LEFT_SHOULDER),
+	])
+	_register_action("p1_aux_2", [
+		_key(KEY_L),
+		_joy_btn(0, JOY_BUTTON_RIGHT_STICK),
 	])
 
 	# --- Player 2 (Arrows + Right Shift/Enter + Right Ctrl/Slash, or Gamepad 1) ---
@@ -85,7 +131,6 @@ func _register_all_actions() -> void:
 	])
 	_register_action("dev_swap_character", [
 		_key(KEY_Q),
-		_joy_btn(0, JOY_BUTTON_LEFT_SHOULDER),
 	])
 	_register_action("dev_reset_positions", [
 		_key(KEY_R),

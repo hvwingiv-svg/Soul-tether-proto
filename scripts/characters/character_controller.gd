@@ -390,6 +390,16 @@ func _set_invulnerable(active: bool) -> void:
 
 
 func _read_input_frame() -> Dictionary:
+	if InputManager.is_edit_ui_mode:
+		return {
+			"move_x": 0.0,
+			"move_y": 0.0,
+			"jump_pressed": false,
+			"jump_held": false,
+			"jump_released": false,
+			"dodge_pressed": false,
+		}
+
 	if control_mode == ControlMode.AI_COMPANION:
 		return {
 			"move_x": _ai_move_x,
@@ -401,9 +411,19 @@ func _read_input_frame() -> Dictionary:
 		}
 
 	var prefix := "p1_" if control_mode == ControlMode.PLAYER_1 else "p2_"
+	var move_x := Input.get_axis(prefix + "move_left", prefix + "move_right")
+	var move_y := Input.get_axis(prefix + "move_up", prefix + "move_down")
+
+	if control_mode == ControlMode.PLAYER_1:
+		var touch_vec := InputManager.touch_move_vector
+		if absf(touch_vec.x) > absf(move_x):
+			move_x = touch_vec.x
+		if absf(touch_vec.y) > absf(move_y):
+			move_y = touch_vec.y
+
 	return {
-		"move_x": Input.get_axis(prefix + "move_left", prefix + "move_right"),
-		"move_y": Input.get_axis(prefix + "move_up", prefix + "move_down"),
+		"move_x": clampf(move_x, -1.0, 1.0),
+		"move_y": clampf(move_y, -1.0, 1.0),
 		"jump_pressed": Input.is_action_just_pressed(prefix + "jump"),
 		"jump_held": Input.is_action_pressed(prefix + "jump"),
 		"jump_released": Input.is_action_just_released(prefix + "jump"),

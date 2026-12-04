@@ -23,10 +23,28 @@ A 2D side-scrolling co-op action RPG prototype centered around strict **symbioti
 | Dodge Roll / Airy Dash (i-frames) | `Left Shift` / `K` or `B / RB` | `Right Ctrl` / `/` / `.` or `B / RB` |
 
 **Solo Testing & Tuning Shortcuts**
-- `Tab` — Toggle **Companion AI** ON / OFF (switch instantly between solo testing and 2P local co-op)
-- `Q` — **Swap active character** (feel Heavy Muscle vs. Airy Healer back-to-back)
-- `R` — Reset both characters to spawn
-- `F1` — Toggle live **Movement & i-Frame Tuning Overlay**
+- `Tab` (or touch `AI`) — Toggle **Companion AI** ON / OFF (switch instantly between solo testing and 2P local co-op)
+- `Q` (or touch `SWAP`) — **Swap active character** (feel Heavy Muscle vs. Airy Healer back-to-back)
+- `R` (or touch `RST`) — Reset both characters to spawn
+- `F1` (or touch `HUD`) — Toggle live **Movement, i-Frame & Touch Tuning Overlay**
+
+---
+
+## Android 10-Point Multi-Touch & Edit UI Mode
+
+- **Full 10-Point Multi-Touch:** Every touch control independently tracks its own `finger_index` (`0–9`), allowing simultaneous dual-thumbstick movement/aiming plus multiple face/extra button presses with zero dropped touches.
+- **Virtual Gamepad Layout:**
+  - **Left Thumbstick (`L`)** — Analog movement + hold down with `A` to drop through one-way platforms
+  - **Right Thumbstick (`R`)** — Analog aim / gentle camera look-around (ready for combat/healer targeting)
+  - **Face Buttons:** `A` (Jump), `B` (Dodge Roll / Airy Dash with i-frames), `X` (`p1_action_x`), `Y` (`p1_action_y`)
+  - **Two Extra Buttons:** `L1` (`p1_aux_1`) and `R1` (`p1_aux_2`)
+  - **Quick Touch Utility Buttons:** `AI`, `SWAP`, `RST`, `HUD`
+- **Edit UI Mode (Top-Left `EDIT UI` Button):**
+  - Tap **`EDIT UI`** at the very top-left corner to unlock **every single GUI element** (both thumbsticks, A/B/X/Y, L1/R1, quick utility buttons, status banner, and tuning overlay).
+  - **Move / Relocate:** 1-finger drag any element anywhere on screen.
+  - **Resize:** Drag the **cyan bottom-right handle**, **2-finger pinch** on Android, or use the top toolbar **Size** slider (`0.5x – 2.2x`).
+  - **Spin / Rotate:** Drag the **amber top handle**, **2-finger twist** on Android, or use the top toolbar **Spin** slider / `-15°` / `0°` / `+15°` controls.
+  - **Lock & Save:** Tap **`LOCK UI`** to lock everything back in place and automatically save your custom layout to `user://ui_layout.json`.
 
 ---
 

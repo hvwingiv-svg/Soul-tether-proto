@@ -25,20 +25,34 @@ func _ready() -> void:
 	muscle.heavy_landed.connect(coop_camera.add_trauma)
 	healer.heavy_landed.connect(coop_camera.add_trauma)
 
+	movement_hud.ai_toggle_requested.connect(_toggle_ai_companion)
+	movement_hud.swap_character_requested.connect(_swap_active_character)
+	movement_hud.reset_requested.connect(_reset_characters)
+
 	_apply_control_assignments()
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if InputManager.is_edit_ui_mode:
+		return
 	if event.is_action_pressed("dev_toggle_ai"):
-		ai_companion_enabled = not ai_companion_enabled
-		_apply_control_assignments()
+		_toggle_ai_companion()
 	elif event.is_action_pressed("dev_swap_character"):
-		p1_controls_muscle = not p1_controls_muscle
-		_apply_control_assignments()
+		_swap_active_character()
 	elif event.is_action_pressed("dev_reset_positions"):
 		_reset_characters()
 	elif event.is_action_pressed("dev_toggle_debug"):
 		movement_hud.toggle_debug_overlay()
+
+
+func _toggle_ai_companion() -> void:
+	ai_companion_enabled = not ai_companion_enabled
+	_apply_control_assignments()
+
+
+func _swap_active_character() -> void:
+	p1_controls_muscle = not p1_controls_muscle
+	_apply_control_assignments()
 
 
 func _physics_process(_delta: float) -> void:
