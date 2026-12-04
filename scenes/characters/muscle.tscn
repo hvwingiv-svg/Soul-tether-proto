@@ -1,9 +1,12 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/characters/character_controller.gd" id="1_controller"]
 [ext_resource type="Resource" path="res://resources/movement/muscle_movement.tres" id="2_profile"]
 [ext_resource type="Script" path="res://resources/movement/traversal_abilities.gd" id="3_abilities_script"]
 [ext_resource type="Script" path="res://scripts/characters/placeholder_visual_driver.gd" id="4_visuals"]
+[ext_resource type="Script" path="res://resources/rpg/character_stats.gd" id="5_stats_script"]
+[ext_resource type="Script" path="res://scripts/combat/combat_component.gd" id="6_combat"]
+[ext_resource type="Script" path="res://scripts/combat/muscle_combat.gd" id="7_muscle_combat"]
 
 [sub_resource type="Resource" id="Resource_abilities"]
 script = ExtResource("3_abilities_script")
@@ -11,6 +14,16 @@ has_double_jump = false
 has_wall_slide_jump = false
 has_wall_climb = false
 has_web_swing = false
+
+[sub_resource type="Resource" id="Resource_stats"]
+script = ExtResource("5_stats_script")
+role_id = &"muscle"
+max_hp = 150.0
+max_stamina = 110.0
+stamina_regen = 36.0
+stamina_regen_delay = 0.6
+max_mana = 0.0
+mana_regen = 0.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
 radius = 16.0
@@ -52,3 +65,12 @@ monitoring = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
 position = Vector2(0, -29)
 shape = SubResource("CapsuleShape2D_hurtbox")
+
+[node name="CombatComponent" type="Node" parent="."]
+script = ExtResource("6_combat")
+stats = SubResource("Resource_stats")
+can_self_heal = false
+can_deal_damage = true
+
+[node name="MuscleCombat" type="Node2D" parent="."]
+script = ExtResource("7_muscle_combat")

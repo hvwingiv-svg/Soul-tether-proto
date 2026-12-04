@@ -1,9 +1,12 @@
 class_name CharacterController
 extends CharacterBody2D
 ## Core 2D side-scrolling platformer controller for Soul Tether.
-## Driven entirely by a MovementProfile resource so Muscle (heavy Dark Souls knight)
-## and Healer (light, airy support) share one clean, rock-solid physics pipeline
-## while feeling dramatically different in weight, jump arc, and dodge/dash i-frames.
+## Supports:
+## - Base traversal: Run, Variable Jump (coyote + buffer), One-Way Drop-Through, Dodge Roll/Dash w/ i-frames
+## - Item-gated Metroidvania unlocks via TraversalAbilities:
+##   * Healer: Double Jump, Wall Slide & Wall Jump, Web Swinging
+##   * Muscle: Climbing Gauntlets (sheer wall climbing)
+## - Combat/Resurrection hooks: movement_locked (downed/channeling), raw input query for cancel-on-move
 
 signal invulnerability_changed(active: bool)
 signal state_changed(new_state: StringName)
@@ -22,6 +25,9 @@ enum MoveState {
 	RUN,
 	JUMP,
 	FALL,
+	WALL_SLIDE,
+	WALL_CLIMB,
+	WEB_SWING,
 	DODGE_STARTUP,
 	DODGE_ACTIVE,
 	DODGE_RECOVERY,
@@ -41,6 +47,7 @@ const DODGE_BUFFER_TIME := 0.10
 var facing: int = 1
 var state: MoveState = MoveState.IDLE
 var is_invulnerable: bool = false
+var movement_locked: bool = false
 
 var _visual_driver: CharacterVisualDriver = null
 var _hurtbox_shape: CollisionShape2D = null
@@ -52,6 +59,14 @@ var _dodge_buffer_timer: float = 0.0
 var _dodge_cooldown_timer: float = 0.0
 var _drop_through_timer: float = 0.0
 var _footstep_timer: float = 0.0
+var _wall_jump_lock_timer: float = 0.0
+
+# Item-gated traversal runtime state
+var _double_jump_available: bool = true
+var _web_anchor: Node2D = null
+var _highlighted_web_anchor: Node2D = null
+var _web_length: float = 140.0
+var _web_cooldown: float = 0.0
 
 # Dodge timeline state
 var _dodge_elapsed: float = 0.0
@@ -70,6 +85,7 @@ var _ai_dodge_pressed: bool = false
 
 
 func _ready() -> void:
+	add_to_group("players")
 	if profile == null:
 		profile = MovementProfile.new()
 	if abilities == null:
@@ -104,6 +120,13 @@ func get_tether_anchor_global_position() -> Vector2:
 	return global_position + Vector2(0.0, -28.0)
 
 
+func is_receiving_movement_input() -> bool:
+	if InputManager.is_edit_ui_mode or control_mode == ControlMode.STANDBY:
+		return false
+	var raw := _read_raw_player_input()
+	return absf(float(raw["move_x"])) > 0.16 or absf(float(raw["move_y"])) > 0.35 or bool(raw["jump_pressed"]) or bool(raw["dodge_pressed"])
+
+
 func get_state_name() -> StringName:
 	match state:
 		MoveState.IDLE:
@@ -114,6 +137,12 @@ func get_state_name() -> StringName:
 			return &"jump"
 		MoveState.FALL:
 			return &"fall"
+		MoveState.WALL_SLIDE:
+			return &"wall_slide"
+		MoveState.WALL_CLIMB:
+			return &"wall_climb"
+		MoveState.WEB_SWING:
+			return &"web_swing"
 		MoveState.DODGE_STARTUP:
 			return &"dodge_startup"
 		MoveState.DODGE_ACTIVE:
@@ -133,6 +162,8 @@ func reset_to_position(target_pos: Vector2) -> void:
 	_drop_through_timer = 0.0
 	_dodge_elapsed = 0.0
 	_air_dodge_used = false
+	_double_jump_available = true
+	_release_web_swing()
 	_set_invulnerable(false)
 	set_collision_mask_value(LAYER_ONE_WAY, true)
 	_set_state(MoveState.IDLE)
@@ -144,34 +175,33 @@ func _physics_process(delta: float) -> void:
 
 	_tick_timers(delta)
 
-	# Buffer jump & dodge presses for snappy feel
 	if input.jump_pressed:
 		_jump_buffer_timer = profile.jump_buffer_time
 	if input.dodge_pressed:
 		_dodge_buffer_timer = DODGE_BUFFER_TIME
 
-	# Update coyote & air-dodge refresh when grounded
 	if is_on_floor():
 		_coyote_timer = profile.coyote_time
 		_air_dodge_used = false
+		_double_jump_available = true
 
-	# Handle active dodge state vs normal movement
-	if _is_in_dodge():
+	if _web_anchor != null:
+		_process_web_swing(delta, input)
+	elif _is_in_dodge():
 		_process_dodge(delta, input)
 	else:
-		# Check buffered dodge first
 		if _dodge_buffer_timer > 0.0 and _can_start_dodge():
 			_start_dodge(input.move_x)
 			_process_dodge(delta, input)
 		else:
 			_process_normal_movement(delta, input)
 
-	# Move character
 	move_and_slide()
 	_update_floor_contact(prev_vy)
+	_update_web_anchor_highlight()
 	_update_visual_driver()
+	queue_redraw()
 
-	# Clear one-shot AI flags after consumption
 	_ai_jump_pressed = false
 	_ai_jump_released = false
 	_ai_dodge_pressed = false
@@ -182,6 +212,8 @@ func _tick_timers(delta: float) -> void:
 	_jump_buffer_timer = maxf(0.0, _jump_buffer_timer - delta)
 	_dodge_buffer_timer = maxf(0.0, _dodge_buffer_timer - delta)
 	_dodge_cooldown_timer = maxf(0.0, _dodge_cooldown_timer - delta)
+	_wall_jump_lock_timer = maxf(0.0, _wall_jump_lock_timer - delta)
+	_web_cooldown = maxf(0.0, _web_cooldown - delta)
 
 	if _drop_through_timer > 0.0:
 		_drop_through_timer -= delta
@@ -193,11 +225,45 @@ func _process_normal_movement(delta: float, input: Dictionary) -> void:
 	var move_x: float = input.move_x
 	var move_y: float = input.move_y
 
-	# Facing update
-	if absf(move_x) > 0.08:
+	if absf(move_x) > 0.08 and _wall_jump_lock_timer <= 0.0:
 		facing = 1 if move_x > 0.0 else -1
 
-	# One-way platform drop-through (Hold Down + Jump while standing on Layer 2 platform)
+	# Item-gated: Muscle Climbing Gauntlets (sheer stone wall climbing)
+	if abilities.has_wall_climb and is_on_wall() and not is_on_floor() and (absf(move_y) > 0.25 or signf(move_x) == -signf(get_wall_normal().x)):
+		if _jump_buffer_timer > 0.0:
+			_jump_buffer_timer = 0.0
+			var wn := get_wall_normal()
+			velocity.x = wn.x * profile.max_run_speed * 0.95
+			velocity.y = profile.jump_velocity * 0.92
+			facing = 1 if wn.x > 0.0 else -1
+			_wall_jump_lock_timer = 0.14
+			if _visual_driver != null:
+				_visual_driver.on_jump()
+			_set_state(MoveState.JUMP)
+			return
+		var climb_speed := 155.0
+		velocity.y = move_y * climb_speed
+		velocity.x = -get_wall_normal().x * 24.0
+		_set_state(MoveState.WALL_CLIMB)
+		return
+
+	# Item-gated: Healer Web Swinging attachment (mid-air jump near overhead WebAnchor)
+	if abilities.has_web_swing and not is_on_floor() and _web_cooldown <= 0.0 and input.jump_pressed:
+		var anchor := _find_nearest_web_anchor()
+		if anchor != null:
+			_start_web_swing(anchor)
+			_jump_buffer_timer = 0.0
+			return
+
+	# Item-gated: Healer Wall Slide & Wall Jump
+	var wall_sliding := false
+	if abilities.has_wall_slide_jump and not is_on_floor() and is_on_wall() and velocity.y > 0.0:
+		var wn := get_wall_normal()
+		if signf(move_x) == -signf(wn.x) or absf(move_x) > 0.1:
+			wall_sliding = true
+			_double_jump_available = true
+
+	# Jump / Drop-Through / Wall Jump / Double Jump resolution
 	if _jump_buffer_timer > 0.0 and move_y > 0.5 and is_on_floor() and _on_one_way_platform:
 		_jump_buffer_timer = 0.0
 		_coyote_timer = 0.0
@@ -206,32 +272,49 @@ func _process_normal_movement(delta: float, input: Dictionary) -> void:
 		position.y += 2.0
 		velocity.y = maxf(velocity.y, 90.0)
 	elif _jump_buffer_timer > 0.0 and _coyote_timer > 0.0:
-		# Execute ground / coyote jump
 		_jump_buffer_timer = 0.0
 		_coyote_timer = 0.0
 		velocity.y = profile.jump_velocity
 		if _visual_driver != null:
 			_visual_driver.on_jump()
+	elif _jump_buffer_timer > 0.0 and wall_sliding:
+		_jump_buffer_timer = 0.0
+		var wn := get_wall_normal()
+		velocity.x = wn.x * profile.max_run_speed * 1.15
+		velocity.y = profile.jump_velocity * 0.96
+		facing = 1 if wn.x > 0.0 else -1
+		_wall_jump_lock_timer = 0.14
+		wall_sliding = false
+		if _visual_driver != null:
+			_visual_driver.on_jump()
+	elif _jump_buffer_timer > 0.0 and abilities.has_double_jump and _double_jump_available and not is_on_floor():
+		_jump_buffer_timer = 0.0
+		_double_jump_available = false
+		velocity.y = profile.jump_velocity * 0.92
+		if _visual_driver != null:
+			_visual_driver.on_jump()
 
-	# Variable jump height on early button release
 	if input.jump_released and velocity.y < 0.0:
 		velocity.y *= profile.jump_cut_multiplier
 
 	# Horizontal acceleration & friction
-	var target_vx := move_x * profile.max_run_speed
-	if absf(move_x) > 0.08:
-		var accel := profile.ground_acceleration if is_on_floor() else profile.air_acceleration
-		if is_on_floor() and signf(velocity.x) != 0.0 and signf(move_x) != signf(velocity.x):
-			accel *= profile.turn_around_multiplier
-		velocity.x = move_toward(velocity.x, target_vx, accel * delta)
-	else:
-		var decel := profile.ground_deceleration if is_on_floor() else profile.air_deceleration
-		velocity.x = move_toward(velocity.x, 0.0, decel * delta)
+	if _wall_jump_lock_timer <= 0.0:
+		var target_vx := move_x * profile.max_run_speed
+		if absf(move_x) > 0.08:
+			var accel := profile.ground_acceleration if is_on_floor() else profile.air_acceleration
+			if is_on_floor() and signf(velocity.x) != 0.0 and signf(move_x) != signf(velocity.x):
+				accel *= profile.turn_around_multiplier
+			velocity.x = move_toward(velocity.x, target_vx, accel * delta)
+		else:
+			var decel := profile.ground_deceleration if is_on_floor() else profile.air_deceleration
+			velocity.x = move_toward(velocity.x, 0.0, decel * delta)
 
-	# Gravity with rise / apex / fall shaping
+	# Gravity (capped cleanly during Wall Slide)
 	_apply_gravity(delta, 1.0)
+	if wall_sliding:
+		velocity.y = minf(velocity.y, 135.0)
 
-	# Footstep cadence for deliberate heavy/light gait feel
+	# Footstep cadence
 	if is_on_floor() and absf(velocity.x) > 35.0:
 		_footstep_timer += delta
 		if _footstep_timer >= profile.footstep_cadence:
@@ -242,23 +325,93 @@ func _process_normal_movement(delta: float, input: Dictionary) -> void:
 	else:
 		_footstep_timer = profile.footstep_cadence * 0.55
 
-	# Update locomotion state
-	if not is_on_floor():
+	# Locomotion state
+	if wall_sliding:
+		_set_state(MoveState.WALL_SLIDE)
+	elif not is_on_floor():
 		_set_state(MoveState.JUMP if velocity.y < 0.0 else MoveState.FALL)
 	elif absf(velocity.x) > 15.0:
 		_set_state(MoveState.RUN)
 	else:
 		_set_state(MoveState.IDLE)
 
-	# Future item-gated Metroidvania hooks (disabled in Milestone 1 by default):
-	# - if abilities.has_double_jump: ...
-	# - if abilities.has_wall_slide_jump: ...
-	# - if abilities.has_wall_climb: ...
-	# - if abilities.has_web_swing: ...
+
+func _find_nearest_web_anchor() -> Node2D:
+	var best: Node2D = null
+	var best_dist := INF
+	for node in get_tree().get_nodes_in_group("web_anchors"):
+		var anchor := node as Node2D
+		if anchor == null:
+			continue
+		var max_r: float = float(anchor.get("swing_radius")) if anchor.get("swing_radius") != null else 240.0
+		var d := global_position.distance_to(anchor.global_position)
+		if d <= max_r and anchor.global_position.y < global_position.y - 12.0 and d < best_dist:
+			best = anchor
+			best_dist = d
+	return best
+
+
+func _start_web_swing(anchor: Node2D) -> void:
+	_web_anchor = anchor
+	_web_length = clampf(global_position.distance_to(anchor.global_position), 72.0, 210.0)
+	_double_jump_available = true
+	_air_dodge_used = false
+	if _web_anchor != null and _web_anchor.has_method("set_attached"):
+		_web_anchor.call("set_attached", true)
+	_set_state(MoveState.WEB_SWING)
+
+
+func _release_web_swing() -> void:
+	if _web_anchor != null and is_instance_valid(_web_anchor) and _web_anchor.has_method("set_attached"):
+		_web_anchor.call("set_attached", false)
+	_web_anchor = null
+	_web_cooldown = 0.22
+
+
+func _update_web_anchor_highlight() -> void:
+	var candidate: Node2D = null
+	if abilities != null and abilities.has_web_swing and _web_anchor == null and not is_on_floor():
+		candidate = _find_nearest_web_anchor()
+	if candidate == _highlighted_web_anchor:
+		return
+	if _highlighted_web_anchor != null and is_instance_valid(_highlighted_web_anchor) and _highlighted_web_anchor.has_method("set_highlighted"):
+		_highlighted_web_anchor.call("set_highlighted", false)
+	_highlighted_web_anchor = candidate
+	if _highlighted_web_anchor != null and _highlighted_web_anchor.has_method("set_highlighted"):
+		_highlighted_web_anchor.call("set_highlighted", true)
+
+
+func _process_web_swing(delta: float, input: Dictionary) -> void:
+	if _web_anchor == null or not is_instance_valid(_web_anchor):
+		_release_web_swing()
+		return
+
+	# Release with momentum boost on jump release, dodge, or touching ground
+	if not input.jump_held or input.dodge_pressed or is_on_floor():
+		velocity.y = minf(velocity.y - 120.0, profile.jump_velocity * 0.72)
+		_release_web_swing()
+		_set_state(MoveState.JUMP)
+		return
+
+	# Pendulum physics + player pump impulse
+	velocity.y += profile.gravity_fall * 0.85 * delta
+	velocity.x += float(input.move_x) * 760.0 * delta
+	if absf(float(input.move_x)) > 0.1:
+		facing = 1 if float(input.move_x) > 0.0 else -1
+
+	var offset := global_position - _web_anchor.global_position
+	var dist := offset.length()
+	if dist > _web_length and dist > 1.0:
+		var radial := offset / dist
+		var outward_speed := velocity.dot(radial)
+		if outward_speed > 0.0:
+			velocity -= radial * outward_speed
+		global_position = _web_anchor.global_position + radial * _web_length
+	_set_state(MoveState.WEB_SWING)
 
 
 func _can_start_dodge() -> bool:
-	if _dodge_cooldown_timer > 0.0:
+	if movement_locked or _dodge_cooldown_timer > 0.0:
 		return false
 	if is_on_floor():
 		return true
@@ -303,7 +456,6 @@ func _process_dodge(delta: float, _input: Dictionary) -> void:
 		_apply_gravity(delta, profile.dodge_gravity_scale)
 	elif _dodge_elapsed < profile.dodge_duration:
 		_set_state(MoveState.DODGE_ACTIVE)
-		# Slight ease-out at the tail of a heavy roll for grounded Dark Souls feel
 		var progress := clampf(_dodge_elapsed / maxf(0.001, profile.dodge_duration), 0.0, 1.0)
 		var speed_curve := 1.0
 		if profile.dodge_style == MovementProfile.DodgeStyle.HEAVY_ROLL:
@@ -346,7 +498,6 @@ func _update_floor_contact(prev_vy: float) -> void:
 					if (layer_mask & (1 << (LAYER_ONE_WAY - 1))) != 0 and (layer_mask & (1 << (LAYER_WORLD - 1))) == 0:
 						_on_one_way_platform = true
 
-	# Detect landing transition
 	if grounded and not _was_on_floor and prev_vy > 80.0:
 		var is_heavy := prev_vy >= profile.heavy_landing_threshold
 		if _visual_driver != null:
@@ -366,6 +517,14 @@ func _update_visual_driver() -> void:
 	if _is_in_dodge():
 		dodge_progress = clampf(_dodge_elapsed / maxf(0.001, profile.dodge_duration), 0.0, 1.0)
 	_visual_driver.set_motion_state(get_state_name(), speed_ratio, dodge_progress, velocity)
+
+
+func _draw() -> void:
+	# Render active spider-silk tether during Healer Web Swinging
+	if _web_anchor != null and is_instance_valid(_web_anchor):
+		var anchor_local := to_local(_web_anchor.global_position)
+		draw_line(Vector2(0.0, -24.0), anchor_local, Color(0.86, 0.96, 1.0, 0.92), 2.5, true)
+		draw_circle(anchor_local, 5.0, Color(0.54, 0.92, 1.0, 0.95))
 
 
 func _is_in_dodge() -> bool:
@@ -390,17 +549,7 @@ func _set_invulnerable(active: bool) -> void:
 	invulnerability_changed.emit(active)
 
 
-func _read_input_frame() -> Dictionary:
-	if InputManager.is_edit_ui_mode or control_mode == ControlMode.STANDBY:
-		return {
-			"move_x": 0.0,
-			"move_y": 0.0,
-			"jump_pressed": false,
-			"jump_held": false,
-			"jump_released": false,
-			"dodge_pressed": false,
-		}
-
+func _read_raw_player_input() -> Dictionary:
 	if control_mode == ControlMode.AI_COMPANION:
 		return {
 			"move_x": _ai_move_x,
@@ -430,3 +579,16 @@ func _read_input_frame() -> Dictionary:
 		"jump_released": Input.is_action_just_released(prefix + "jump"),
 		"dodge_pressed": Input.is_action_just_pressed(prefix + "dodge"),
 	}
+
+
+func _read_input_frame() -> Dictionary:
+	if InputManager.is_edit_ui_mode or control_mode == ControlMode.STANDBY or movement_locked:
+		return {
+			"move_x": 0.0,
+			"move_y": 0.0,
+			"jump_pressed": false,
+			"jump_held": false,
+			"jump_released": false,
+			"dodge_pressed": false,
+		}
+	return _read_raw_player_input()

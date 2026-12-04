@@ -81,12 +81,17 @@ func _register_all_actions() -> void:
 		_joy_btn(0, JOY_BUTTON_Y),
 	])
 	_register_action("p1_aux_1", [
-		_key(KEY_E),
+		_key(KEY_U),
 		_joy_btn(0, JOY_BUTTON_LEFT_SHOULDER),
 	])
 	_register_action("p1_aux_2", [
 		_key(KEY_L),
 		_joy_btn(0, JOY_BUTTON_RIGHT_STICK),
+	])
+	_register_action("p1_interact", [
+		_key(KEY_E),
+		_key(KEY_F),
+		_joy_btn(0, JOY_BUTTON_START),
 	])
 
 	# --- Player 2 (Arrows + Right Shift/Enter + Right Ctrl/Slash, or Gamepad 1) ---
@@ -122,6 +127,26 @@ func _register_all_actions() -> void:
 		_key(KEY_PERIOD),
 		_joy_btn(1, JOY_BUTTON_B),
 		_joy_btn(1, JOY_BUTTON_RIGHT_SHOULDER),
+	])
+	_register_action("p2_action_x", [
+		_key(KEY_KP_1),
+		_key(KEY_COMMA),
+		_joy_btn(1, JOY_BUTTON_X),
+	])
+	_register_action("p2_action_y", [
+		_key(KEY_KP_2),
+		_key(KEY_M),
+		_joy_btn(1, JOY_BUTTON_Y),
+	])
+	_register_action("p2_aux_1", [
+		_key(KEY_KP_4),
+		_key(KEY_N),
+		_joy_btn(1, JOY_BUTTON_LEFT_SHOULDER),
+	])
+	_register_action("p2_aux_2", [
+		_key(KEY_KP_5),
+		_key(KEY_B),
+		_joy_btn(1, JOY_BUTTON_RIGHT_STICK),
 	])
 
 	# --- Solo Testing & Prototype Debug Shortcuts ---
