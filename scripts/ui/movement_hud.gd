@@ -70,17 +70,17 @@ func bind_context(muscle: CharacterController, healer: CharacterController, teth
 	_tether = tether
 
 
-func update_mode_banner(ai_enabled: bool, p1_controls_muscle: bool) -> void:
+func update_mode_banner(solo_switch_mode: bool, p1_controls_muscle: bool) -> void:
 	if _mode_label == null:
 		return
-	if ai_enabled:
+	if solo_switch_mode:
 		var active_name := "MUSCLE (Heavy Knight)" if p1_controls_muscle else "HEALER (Airy Support)"
-		var ai_name := "Healer" if p1_controls_muscle else "Muscle"
-		_mode_label.text = "SOLO + AI  |  P1: %s  |  AI: %s" % [active_name, ai_name]
+		var standby_name := "Healer" if p1_controls_muscle else "Muscle"
+		_mode_label.text = "SOLO SWITCH  |  ACTIVE: %s  |  STANDBY: %s" % [active_name, standby_name]
 	else:
 		var p1_name := "Muscle" if p1_controls_muscle else "Healer"
 		var p2_name := "Healer" if p1_controls_muscle else "Muscle"
-		_mode_label.text = "2P CO-OP  |  P1: %s  |  P2: %s" % [p1_name, p2_name]
+		_mode_label.text = "2P LOCAL CO-OP  |  P1: %s  |  P2: %s" % [p1_name, p2_name]
 	call_deferred("_sync_panel_wrapper_bounds", _mode_panel, _mode_wrapper)
 
 
@@ -443,8 +443,8 @@ func _build_all_gui(vp: Vector2) -> void:
 	_add_touch_button("btn_aux_2", "Extra Button 2 (R1)", "R1", "AUX 2", &"p1_aux_2",
 		Vector2(vp.x - 136.0, vp.y - 278.0), 30.0, true, Color(0.96, 0.76, 0.42, 1.0))
 
-	# 5. Editable Top-Right Quick Utility Touch Buttons (AI, SWAP, RST, DBG)
-	_add_utility_button("quick_ai", "Quick AI Toggle", "AI", Vector2(vp.x - 262.0, 32.0),
+	# 5. Editable Top-Right Quick Utility Touch Buttons (2P, SWAP, RST, HUD)
+	_add_utility_button("quick_ai", "Quick 2P/Solo Toggle", "2P", Vector2(vp.x - 262.0, 32.0),
 		Color(0.52, 0.88, 0.98, 1.0), func(): ai_toggle_requested.emit())
 	_add_utility_button("quick_swap", "Quick Swap Char", "SWAP", Vector2(vp.x - 184.0, 32.0),
 		Color(0.98, 0.72, 0.38, 1.0), func(): swap_character_requested.emit())
@@ -459,7 +459,7 @@ func _build_all_gui(vp: Vector2) -> void:
 	_mode_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_mode_label.add_theme_font_size_override("font_size", 14)
 	_mode_label.add_theme_color_override("font_color", Color(0.86, 0.95, 1.0, 1.0))
-	_mode_label.text = "SOLO + AI  |  P1: MUSCLE (Heavy Knight)  |  AI: Healer"
+	_mode_label.text = "SOLO SWITCH  |  ACTIVE: MUSCLE (Heavy Knight)  |  STANDBY: Healer"
 	_mode_panel.add_child(_mode_label)
 	_mode_wrapper = _wrap_editable("mode_banner", "Status Banner", Vector2(360.0, 30.0), Vector2(220.0, 18.0), _mode_panel)
 	call_deferred("_sync_panel_wrapper_bounds", _mode_panel, _mode_wrapper)

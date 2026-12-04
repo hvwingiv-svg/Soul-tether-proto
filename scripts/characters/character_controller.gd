@@ -13,6 +13,7 @@ signal dodged(style: MovementProfile.DodgeStyle)
 enum ControlMode {
 	PLAYER_1,
 	PLAYER_2,
+	STANDBY,
 	AI_COMPANION,
 }
 
@@ -390,7 +391,7 @@ func _set_invulnerable(active: bool) -> void:
 
 
 func _read_input_frame() -> Dictionary:
-	if InputManager.is_edit_ui_mode:
+	if InputManager.is_edit_ui_mode or control_mode == ControlMode.STANDBY:
 		return {
 			"move_x": 0.0,
 			"move_y": 0.0,

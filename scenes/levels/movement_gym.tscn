@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/prototype_session.gd" id="1_session"]
 [ext_resource type="Script" path="res://scripts/levels/gym_backdrop.gd" id="2_backdrop"]
@@ -7,8 +7,9 @@
 [ext_resource type="PackedScene" path="res://scenes/characters/healer.tscn" id="5_healer"]
 [ext_resource type="PackedScene" path="res://scenes/tether/soul_tether.tscn" id="6_tether"]
 [ext_resource type="Script" path="res://scripts/camera/coop_camera.gd" id="7_camera"]
-[ext_resource type="Script" path="res://scripts/characters/companion_ai.gd" id="8_ai"]
-[ext_resource type="Script" path="res://scripts/ui/movement_hud.gd" id="9_hud"]
+[ext_resource type="Script" path="res://scripts/ui/movement_hud.gd" id="8_hud"]
+[ext_resource type="Script" path="res://scripts/puzzles/puzzle_plate.gd" id="9_plate"]
+[ext_resource type="Script" path="res://scripts/puzzles/puzzle_gate.gd" id="10_gate"]
 
 [sub_resource type="RectangleShape2D" id="Rect_wall"]
 size = Vector2(48, 1080)
@@ -39,6 +40,24 @@ size = Vector2(1000, 80)
 
 [sub_resource type="RectangleShape2D" id="Rect_safety_floor"]
 size = Vector2(900, 48)
+
+[sub_resource type="RectangleShape2D" id="Rect_low_tunnel_ceiling"]
+size = Vector2(340, 24)
+
+[sub_resource type="RectangleShape2D" id="Rect_amber_gate"]
+size = Vector2(22, 54)
+
+[sub_resource type="RectangleShape2D" id="Rect_cyan_gate"]
+size = Vector2(24, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_plate_heavy"]
+size = Vector2(76, 22)
+
+[sub_resource type="RectangleShape2D" id="Rect_plate_switch"]
+size = Vector2(64, 22)
+
+[sub_resource type="RectangleShape2D" id="Rect_vault_header"]
+size = Vector2(28, 260)
 
 [node name="MovementGym" type="Node2D"]
 script = ExtResource("1_session")
@@ -175,14 +194,32 @@ script = ExtResource("3_platform")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/HighAirDashIsland"]
 shape = SubResource("Rect_high_airdash")
 
-[node name="TetherFadeCorridor" type="StaticBody2D" parent="Geometry"]
+[node name="PuzzleCorridorFloor" type="StaticBody2D" parent="Geometry"]
 position = Vector2(2325, 360)
 collision_layer = 1
 collision_mask = 0
 script = ExtResource("3_platform")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/TetherFadeCorridor"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/PuzzleCorridorFloor"]
 shape = SubResource("Rect_corridor")
+
+[node name="LowTunnelCeiling" type="StaticBody2D" parent="Geometry"]
+position = Vector2(2350, 258)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3_platform")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/LowTunnelCeiling"]
+shape = SubResource("Rect_low_tunnel_ceiling")
+
+[node name="UpperVaultWall" type="StaticBody2D" parent="Geometry"]
+position = Vector2(2590, 30)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3_platform")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/UpperVaultWall"]
+shape = SubResource("Rect_vault_header")
 
 [node name="PitSafetyFloor" type="StaticBody2D" parent="Geometry"]
 position = Vector2(1490, 524)
@@ -217,6 +254,55 @@ shape = SubResource("Rect_oneway")
 one_way_collision = true
 one_way_collision_margin = 6.0
 
+[node name="Puzzles" type="Node2D" parent="."]
+
+[node name="AmberVaultGate" type="StaticBody2D" parent="Puzzles"]
+position = Vector2(2168, 293)
+script = ExtResource("10_gate")
+gate_size = Vector2(22, 54)
+open_offset = Vector2(0, -58)
+accent_color = Color(0.98, 0.66, 0.24, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puzzles/AmberVaultGate"]
+shape = SubResource("Rect_amber_gate")
+
+[node name="CyanMainGate" type="StaticBody2D" parent="Puzzles"]
+position = Vector2(2590, 240)
+script = ExtResource("10_gate")
+gate_size = Vector2(24, 160)
+open_offset = Vector2(0, -155)
+accent_color = Color(0.42, 0.9, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puzzles/CyanMainGate"]
+shape = SubResource("Rect_cyan_gate")
+
+[node name="HeavyWeightPlate" type="Area2D" parent="Puzzles"]
+position = Vector2(1980, 320)
+script = ExtResource("9_plate")
+required_role = &"muscle"
+stays_latched = false
+plate_width = 76.0
+accent_color = Color(0.98, 0.66, 0.24, 1)
+hint_when_too_light = "TOO LIGHT — NEEDS MUSCLE"
+target_gate_path = NodePath("../AmberVaultGate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puzzles/HeavyWeightPlate"]
+position = Vector2(0, -11)
+shape = SubResource("Rect_plate_heavy")
+
+[node name="TunnelSpiritSwitch" type="Area2D" parent="Puzzles"]
+position = Vector2(2450, 320)
+script = ExtResource("9_plate")
+required_role = &""
+stays_latched = true
+plate_width = 64.0
+accent_color = Color(0.42, 0.9, 1, 1)
+target_gate_path = NodePath("../CyanMainGate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puzzles/TunnelSpiritSwitch"]
+position = Vector2(0, -11)
+shape = SubResource("Rect_plate_switch")
+
 [node name="ZoneLabels" type="Node2D" parent="."]
 z_index = -5
 
@@ -232,11 +318,11 @@ text = "ONE-WAY TOWER (DOWN + JUMP TO DROP)"
 [node name="LabelRunway" type="Label" parent="ZoneLabels"]
 offset_left = 40.0
 offset_top = 278.0
-offset_right = 380.0
+offset_right = 460.0
 offset_bottom = 304.0
 theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 0.68)
 theme_override_font_sizes/font_size = 13
-text = "RUNWAY: HEAVY ROLL (MUSCLE) vs AIRY DASH (HEALER)"
+text = "PRESS Q / SWAP TO SWITCH CHARACTERS (INACTIVE PARTNER STAYS PUT)"
 
 [node name="LabelStairs" type="Label" parent="ZoneLabels"]
 offset_left = 510.0
@@ -259,20 +345,40 @@ text = "HEALER AIR-DASH EXPRESS (280px GAP)"
 [node name="LabelGaps" type="Label" parent="ZoneLabels"]
 offset_left = 1215.0
 offset_top = 278.0
-offset_right = 1790.0
+offset_right = 1820.0
 offset_bottom = 304.0
 theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 0.68)
 theme_override_font_sizes/font_size = 13
-text = "GAP JUMPS: 110px (BOTH)  -->  155px (MUSCLE RUNNING JUMP)"
+text = "GAP JUMPS (110px / 155px)  --->  ASYMMETRIC PUZZLE ZONE"
 
-[node name="LabelCorridor" type="Label" parent="ZoneLabels"]
-offset_left = 1920.0
-offset_top = 278.0
-offset_right = 2760.0
-offset_bottom = 304.0
-theme_override_colors/font_color = Color(0.76, 0.72, 0.98, 0.72)
+[node name="LabelHeavyPlate" type="Label" parent="ZoneLabels"]
+offset_left = 1868.0
+offset_top = 246.0
+offset_right = 2130.0
+offset_bottom = 290.0
+theme_override_colors/font_color = Color(0.98, 0.72, 0.34, 0.85)
+theme_override_font_sizes/font_size = 12
+text = "BIG-GUY HEAVY PLATE
+(PARK MUSCLE HERE -> SWAP TO HEALER)"
+
+[node name="LabelSmallTunnel" type="Label" parent="ZoneLabels"]
+offset_left = 2212.0
+offset_top = 212.0
+offset_right = 2520.0
+offset_bottom = 242.0
+theme_override_colors/font_color = Color(0.48, 0.9, 1, 0.85)
+theme_override_font_sizes/font_size = 12
+text = "50px SMALL-GUY TUNNEL (HEALER ONLY -> UNLOCKS GATE)"
+
+[node name="LabelVault" type="Label" parent="ZoneLabels"]
+offset_left = 2625.0
+offset_top = 260.0
+offset_right = 2810.0
+offset_bottom = 295.0
+theme_override_colors/font_color = Color(0.74, 0.96, 0.8, 0.85)
 theme_override_font_sizes/font_size = 13
-text = "TETHER FADE CORRIDOR: PRESS TAB TO PAUSE AI & WALK FAR APART"
+text = "VAULT CLEARED!
+(MUSCLE CAN HOP OVER ROOF)"
 
 [node name="Spawns" type="Node2D" parent="."]
 
@@ -291,11 +397,8 @@ position = Vector2(120, 320)
 position = Vector2(20, 320)
 
 [node name="CoopCamera2D" type="Camera2D" parent="."]
-position = Vector2(70, 272)
+position = Vector2(120, 272)
 script = ExtResource("7_camera")
 
-[node name="CompanionAI" type="Node" parent="."]
-script = ExtResource("8_ai")
-
 [node name="MovementHUD" type="CanvasLayer" parent="."]
-script = ExtResource("9_hud")
+script = ExtResource("8_hud")

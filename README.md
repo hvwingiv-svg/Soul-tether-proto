@@ -22,11 +22,13 @@ A 2D side-scrolling co-op action RPG prototype centered around strict **symbioti
 | Drop Through One-Way | `S + Space` | `Down + Right Shift` |
 | Dodge Roll / Airy Dash (i-frames) | `Left Shift` / `K` or `B / RB` | `Right Ctrl` / `/` / `.` or `B / RB` |
 
-**Solo Testing & Tuning Shortcuts**
-- `Tab` (or touch `AI`) — Toggle **Companion AI** ON / OFF (switch instantly between solo testing and 2P local co-op)
-- `Q` (or touch `SWAP`) — **Swap active character** (feel Heavy Muscle vs. Airy Healer back-to-back)
+**Solo Switch & Tuning Shortcuts**
+- `Q` (or touch `SWAP`) — **Switch between Muscle & Healer** anytime (inactive character stays put where you left them; camera glides smoothly to the active character!)
+- `Tab` (or touch `2P`) — Toggle optional **2P Local Co-op** mode (both characters controlled simultaneously on one zooming screen)
 - `R` (or touch `RST`) — Reset both characters to spawn
 - `F1` (or touch `HUD`) — Toggle live **Movement, i-Frame & Touch Tuning Overlay**
+
+> Full Game Design Document: [`docs/GDD.md`](docs/GDD.md)
 
 ---
 
