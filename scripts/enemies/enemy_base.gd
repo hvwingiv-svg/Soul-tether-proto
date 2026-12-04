@@ -479,7 +479,10 @@ func _is_player_targetable(player: Node2D) -> bool:
 		return false
 	var combat: Node = player.get_node_or_null("CombatComponent")
 	if combat != null:
-		if bool(combat.get("is_dead")) or bool(combat.get("is_downed")):
+		if combat.get("is_dead") == true or combat.get("is_downed") == true:
+			return false
+		var hp_val = combat.get("current_hp")
+		if hp_val != null and float(hp_val) <= 0.0:
 			return false
 	return true
 
@@ -487,7 +490,7 @@ func _is_player_targetable(player: Node2D) -> bool:
 func _deal_damage_to_player(player: Node2D, damage: float, knockback: Vector2) -> void:
 	if not is_instance_valid(player):
 		return
-	if bool(player.get("is_invulnerable")):
+	if player.get("is_invulnerable") == true:
 		return
 
 	var combat: Node = player.get_node_or_null("CombatComponent")

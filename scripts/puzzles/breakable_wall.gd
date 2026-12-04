@@ -222,11 +222,11 @@ func _on_sensor_area_entered(area: Area2D) -> void:
 		return
 
 	var is_heavy := false
-	if "is_heavy_smash" in area and bool(area.get("is_heavy_smash")):
+	if area.get("is_heavy_smash") == true:
 		is_heavy = true
-	elif "is_heavy" in area and bool(area.get("is_heavy")):
+	elif area.get("is_heavy") == true:
 		is_heavy = true
-	elif "attack_type" in area and area.get("attack_type") == &"heavy":
+	elif area.get("attack_type") == &"heavy":
 		is_heavy = true
 
 	if is_heavy:
