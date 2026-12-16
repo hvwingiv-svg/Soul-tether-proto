@@ -7,25 +7,25 @@ extends Resource
 @export var role_id: StringName = &"muscle"
 
 @export_group("Core Vitals & Resources")
-@export var max_hp: float = 120.0
-@export var max_stamina: float = 100.0
-@export var stamina_regen: float = 34.0
-@export var stamina_regen_delay: float = 0.65
-@export var max_mana: float = 100.0
-@export var mana_regen: float = 14.0
+@export_range(20.0, 500.0, 5.0) var max_hp: float = 120.0
+@export_range(0.0, 400.0, 5.0) var max_stamina: float = 100.0
+@export_range(0.0, 120.0, 1.0) var stamina_regen: float = 34.0
+@export_range(0.1, 3.0, 0.05) var stamina_regen_delay: float = 0.65
+@export_range(0.0, 400.0, 5.0) var max_mana: float = 100.0
+@export_range(0.0, 80.0, 1.0) var mana_regen: float = 14.0
 
 @export_group("RPG Attributes")
-@export var vitality: int = 5
-@export var endurance: int = 5
-@export var strength: int = 5
-@export var mind: int = 5
-@export var spirit: int = 5
-@export var agility: int = 5
+@export_range(1, 50, 1) var vitality: int = 5
+@export_range(1, 50, 1) var endurance: int = 5
+@export_range(1, 50, 1) var strength: int = 5
+@export_range(1, 50, 1) var mind: int = 5
+@export_range(1, 50, 1) var spirit: int = 5
+@export_range(1, 50, 1) var agility: int = 5
 
 @export_group("Equipped Gear Bonuses")
-@export var weapon_damage_bonus: float = 0.0
-@export var armor_defense_bonus: float = 0.0
-@export var staff_heal_bonus: float = 0.0
+@export_range(0.0, 200.0, 1.0) var weapon_damage_bonus: float = 0.0
+@export_range(0.0, 100.0, 1.0) var armor_defense_bonus: float = 0.0
+@export_range(0.0, 200.0, 1.0) var staff_heal_bonus: float = 0.0
 
 
 func get_effective_max_hp() -> float:

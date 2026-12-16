@@ -13,6 +13,63 @@ extends Node2D
 @export var respawn_y_threshold: float = 1200.0
 @export var starting_soul_essence: int = 150
 
+@export_group("Muscle — Movement & Gravity")
+@export_range(80.0, 650.0, 5.0) var muscle_move_speed: float = 265.0
+@export_range(0.25, 0.85, 0.05) var muscle_walk_ratio: float = 0.48
+@export_range(300.0, 4000.0, 50.0) var muscle_ground_accel: float = 1250.0
+@export_range(-900.0, -250.0, 5.0) var muscle_jump_velocity: float = -515.0
+@export_range(300.0, 3500.0, 20.0) var muscle_gravity_rise: float = 1380.0
+@export_range(300.0, 4000.0, 20.0) var muscle_gravity_fall: float = 2150.0
+@export_range(300.0, 1500.0, 20.0) var muscle_max_fall_speed: float = 840.0
+@export_range(150.0, 800.0, 10.0) var muscle_dodge_speed: float = 365.0
+
+@export_group("Muscle — Starting Vitals & Resources")
+@export_range(20.0, 500.0, 5.0) var muscle_starting_hp: float = 150.0
+@export_range(10.0, 400.0, 5.0) var muscle_starting_stamina: float = 110.0
+@export_range(5.0, 120.0, 1.0) var muscle_stamina_regen: float = 36.0
+@export_range(0.1, 3.0, 0.05) var muscle_stamina_regen_delay: float = 0.60
+@export_range(0.0, 400.0, 5.0) var muscle_starting_mana: float = 0.0
+@export_range(0.0, 80.0, 1.0) var muscle_mana_regen: float = 0.0
+
+@export_group("Muscle — Climbing & Mantle (BotW-Style)")
+@export var muscle_can_climb: bool = true
+@export_range(40.0, 320.0, 5.0) var muscle_climb_speed: float = 138.0
+@export_range(-650.0, -140.0, 10.0) var muscle_climb_jump_velocity: float = -360.0
+@export_range(0.0, 60.0, 1.0) var muscle_climb_stamina_per_sec: float = 16.0
+@export_range(0.0, 60.0, 1.0) var muscle_climb_jump_stamina_cost: float = 28.0
+@export_range(0.0, 20.0, 0.5) var muscle_climb_idle_drain: float = 0.0
+@export_range(0.15, 0.70, 0.02) var muscle_mantle_duration: float = 0.36
+@export_range(0.3, 3.0, 0.1) var muscle_exhausted_regen_delay: float = 1.35
+
+@export_group("Healer — Movement & Gravity")
+@export_range(80.0, 700.0, 5.0) var healer_move_speed: float = 370.0
+@export_range(0.25, 0.85, 0.05) var healer_walk_ratio: float = 0.50
+@export_range(300.0, 5000.0, 50.0) var healer_ground_accel: float = 2900.0
+@export_range(-950.0, -250.0, 5.0) var healer_jump_velocity: float = -565.0
+@export_range(250.0, 3500.0, 20.0) var healer_gravity_rise: float = 960.0
+@export_range(250.0, 4000.0, 20.0) var healer_gravity_fall: float = 1340.0
+@export_range(250.0, 1500.0, 20.0) var healer_max_fall_speed: float = 540.0
+@export_range(200.0, 1000.0, 10.0) var healer_dodge_speed: float = 650.0
+
+@export_group("Healer — Starting Vitals & Resources")
+@export_range(20.0, 500.0, 5.0) var healer_starting_hp: float = 90.0
+@export_range(0.0, 400.0, 5.0) var healer_starting_stamina: float = 100.0
+@export_range(0.0, 120.0, 1.0) var healer_stamina_regen: float = 34.0
+@export_range(0.1, 3.0, 0.05) var healer_stamina_regen_delay: float = 0.65
+@export_range(0.0, 400.0, 5.0) var healer_starting_mana: float = 120.0
+@export_range(0.0, 80.0, 1.0) var healer_mana_regen: float = 16.0
+
+@export_group("Fall Damage")
+@export var fall_damage_enabled: bool = true
+## Vertical fall distance (px) at or above which landing deals fall damage.
+@export_range(60.0, 900.0, 10.0) var fall_damage_min_height: float = 260.0
+## Base HP damage dealt when falling at or above fall_damage_min_height.
+@export_range(0.0, 200.0, 1.0) var fall_damage_amount: float = 25.0
+## Extra HP damage per 100px fallen past fall_damage_min_height (0 = flat damage).
+@export_range(0.0, 100.0, 1.0) var fall_damage_per_100px: float = 10.0
+## Multiplier applied to Healer's fall damage (1.0 = same as Muscle, 0.0 = immune).
+@export_range(0.0, 2.0, 0.05) var healer_fall_damage_multiplier: float = 0.80
+
 @export_group("Boss 3 Resurrection Tuning")
 @export var resurrection_unlocked: bool = false
 @export_range(1.0, 12.0, 0.5) var resurrect_bleedout_seconds: float = 5.0
@@ -48,6 +105,8 @@ func _ready() -> void:
 	soul_tether.bind_characters(muscle, healer)
 	coop_camera.bind_targets(muscle, healer)
 	movement_hud.bind_context(muscle, healer, soul_tether)
+	if movement_hud.has_method("bind_session"):
+		movement_hud.call("bind_session", self)
 	movement_hud.set_soul_essence(shared_soul_essence)
 
 	muscle.heavy_landed.connect(coop_camera.add_trauma)
@@ -58,6 +117,9 @@ func _ready() -> void:
 	healer_combat = healer.get_node_or_null("CombatComponent") as CombatComponent
 	muscle_kit = muscle.get_node_or_null("MuscleCombat") as MuscleCombat
 	healer_kit = healer.get_node_or_null("HealerCombat") as HealerCombat
+
+	# Apply all master engine tuning sliders and initialize starting vitals
+	apply_tuning_sliders(true)
 
 	if healer_kit != null:
 		healer_kit.bind_partner(muscle)
@@ -106,6 +168,90 @@ func _ready() -> void:
 	_apply_control_assignments()
 
 
+func apply_tuning_sliders(refill_vitals: bool = false) -> void:
+	## Synchronizes all Inspector / in-game engine sliders to Muscle & Healer profiles and stats.
+	if muscle != null and muscle.profile != null:
+		var mp := muscle.profile
+		mp.max_run_speed = muscle_move_speed
+		mp.walk_speed_ratio = muscle_walk_ratio
+		mp.ground_acceleration = muscle_ground_accel
+		mp.jump_velocity = muscle_jump_velocity
+		mp.gravity_rise = muscle_gravity_rise
+		mp.gravity_fall = muscle_gravity_fall
+		mp.max_fall_speed = muscle_max_fall_speed
+		mp.dodge_speed = muscle_dodge_speed
+		mp.climb_speed = muscle_climb_speed
+		mp.climb_jump_velocity = muscle_climb_jump_velocity
+		mp.climb_stamina_per_sec = muscle_climb_stamina_per_sec
+		mp.climb_jump_stamina_cost = muscle_climb_jump_stamina_cost
+		mp.climb_idle_stamina_per_sec = muscle_climb_idle_drain
+		mp.mantle_duration = muscle_mantle_duration
+		mp.exhausted_regen_delay = muscle_exhausted_regen_delay
+		mp.fall_damage_enabled = fall_damage_enabled
+		mp.fall_damage_min_height = fall_damage_min_height
+		mp.fall_damage_amount = fall_damage_amount
+		mp.fall_damage_per_100px = fall_damage_per_100px
+		if muscle.abilities != null:
+			muscle.abilities.has_wall_climb = muscle_can_climb
+
+	if healer != null and healer.profile != null:
+		var hp := healer.profile
+		hp.max_run_speed = healer_move_speed
+		hp.walk_speed_ratio = healer_walk_ratio
+		hp.ground_acceleration = healer_ground_accel
+		hp.jump_velocity = healer_jump_velocity
+		hp.gravity_rise = healer_gravity_rise
+		hp.gravity_fall = healer_gravity_fall
+		hp.max_fall_speed = healer_max_fall_speed
+		hp.dodge_speed = healer_dodge_speed
+		hp.fall_damage_enabled = fall_damage_enabled
+		hp.fall_damage_min_height = fall_damage_min_height
+		hp.fall_damage_amount = fall_damage_amount * healer_fall_damage_multiplier
+		hp.fall_damage_per_100px = fall_damage_per_100px * healer_fall_damage_multiplier
+
+	if muscle_combat != null and muscle_combat.stats != null:
+		var ms := muscle_combat.stats
+		var changed := (
+			not is_equal_approx(ms.max_hp, muscle_starting_hp)
+			or not is_equal_approx(ms.max_stamina, muscle_starting_stamina)
+			or not is_equal_approx(ms.stamina_regen, muscle_stamina_regen)
+			or not is_equal_approx(ms.stamina_regen_delay, muscle_stamina_regen_delay)
+			or not is_equal_approx(ms.max_mana, muscle_starting_mana)
+			or not is_equal_approx(ms.mana_regen, muscle_mana_regen)
+		)
+		ms.max_hp = muscle_starting_hp
+		ms.max_stamina = muscle_starting_stamina
+		ms.stamina_regen = muscle_stamina_regen
+		ms.stamina_regen_delay = muscle_stamina_regen_delay
+		ms.max_mana = muscle_starting_mana
+		ms.mana_regen = muscle_mana_regen
+		if refill_vitals:
+			muscle_combat.reset_full()
+		elif changed:
+			muscle_combat.refresh_after_stat_change()
+
+	if healer_combat != null and healer_combat.stats != null:
+		var hs := healer_combat.stats
+		var changed := (
+			not is_equal_approx(hs.max_hp, healer_starting_hp)
+			or not is_equal_approx(hs.max_stamina, healer_starting_stamina)
+			or not is_equal_approx(hs.stamina_regen, healer_stamina_regen)
+			or not is_equal_approx(hs.stamina_regen_delay, healer_stamina_regen_delay)
+			or not is_equal_approx(hs.max_mana, healer_starting_mana)
+			or not is_equal_approx(hs.mana_regen, healer_mana_regen)
+		)
+		hs.max_hp = healer_starting_hp
+		hs.max_stamina = healer_starting_stamina
+		hs.stamina_regen = healer_stamina_regen
+		hs.stamina_regen_delay = healer_stamina_regen_delay
+		hs.max_mana = healer_starting_mana
+		hs.mana_regen = healer_mana_regen
+		if refill_vitals:
+			healer_combat.reset_full()
+		elif changed:
+			healer_combat.refresh_after_stat_change()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if InputManager.is_edit_ui_mode:
 		return
@@ -125,7 +271,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# Keep Inspector resurrection tuning sliders live during playtesting
+	# Keep ALL Inspector & in-game engine tuning sliders live during playtesting
+	apply_tuning_sliders(false)
+
 	if healer_kit != null:
 		healer_kit.resurrect_bleedout_seconds = resurrect_bleedout_seconds
 		healer_kit.resurrect_channel_seconds = resurrect_channel_seconds

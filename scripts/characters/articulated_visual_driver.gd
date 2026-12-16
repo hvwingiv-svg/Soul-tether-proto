@@ -63,6 +63,8 @@ var _smooth_hip_x: float = 0.0
 var _smooth_lean: float = 0.0
 var _smooth_head_tilt: float = 0.0
 var _smooth_run_blend: float = 0.0
+var _smooth_gait_intensity: float = 0.0 # 0.0 = natural walk, 1.0 = full athletic run
+var _prev_stride_phase: float = 0.0
 var _smooth_air_t: float = 0.0
 var _smooth_healer_y: float = -32.0
 var _smooth_healer_lean: float = 0.0
@@ -182,32 +184,49 @@ func _process(delta: float) -> void:
 	_land_recoil = maxf(0.0, _land_recoil - dt * 4.2)
 	_pauldron_recoil = lerpf(_pauldron_recoil, 0.0, minf(1.0, dt * 8.0))
 
-	# Smooth blend weights for butter-smooth Idle <-> Run <-> Air transitions
-	var want_run := clampf(absf(_velocity.x) / 140.0, 0.0, 1.0) if _state == &"run" else 0.0
-	_smooth_run_blend = lerpf(_smooth_run_blend, want_run, minf(1.0, dt * 15.0))
+	# Smooth blend weights for butter-smooth Idle <-> Walk <-> Run <-> Air transitions
+	var on_ground_moving := (_state == &"run" or _state == &"walk")
+	var want_move := clampf(absf(_velocity.x) / 75.0, 0.0, 1.0) if on_ground_moving else 0.0
+	_smooth_run_blend = lerpf(_smooth_run_blend, want_move, minf(1.0, dt * 14.0))
+
+	# Continuous walk (0.0) -> run (1.0) intensity driven by actual speed_ratio
+	var want_gait := clampf((_speed_ratio - 0.38) / 0.44, 0.0, 1.0) if on_ground_moving else 0.0
+	_smooth_gait_intensity = lerpf(_smooth_gait_intensity, want_gait, minf(1.0, dt * 10.0))
+
 	var target_air_t := clampf(_velocity.y / 420.0, -1.0, 1.0)
 	_smooth_air_t = lerpf(_smooth_air_t, target_air_t, minf(1.0, dt * 14.0))
 
-	# VELOCITY-LOCKED GAIT PHASE:
-	# Total horizontal distance covered per full cycle = 2 * (22 + 21) = 86px for Muscle!
-	# Locking phase advance to actual ground velocity guarantees ZERO foot skating!
-	if _state == &"run" or (_smooth_run_blend > 0.08 and absf(_velocity.x) > 18.0):
-		var stride_wavelength := 86.0 if archetype == VisualArchetype.HEAVY_KNIGHT else 62.0
-		var phase_step := (maxf(55.0, absf(_velocity.x)) * dt / stride_wavelength) * TAU
+	# NATURAL VELOCITY-LOCKED WALK & RUN GAIT PHASE:
+	# Longer realistic stride wavelengths prevent rapid "cartoon tiny steps":
+	# - Walk: ~118px full cycle (~1.8-2.2 steps/sec)
+	# - Run:  ~156px full cycle (~3.0-3.5 athletic steps/sec)
+	if on_ground_moving or (_smooth_run_blend > 0.08 and absf(_velocity.x) > 12.0):
+		var stride_wavelength := lerpf(118.0, 156.0, _smooth_gait_intensity) if archetype == VisualArchetype.HEAVY_KNIGHT else lerpf(92.0, 118.0, _smooth_gait_intensity)
+		var phase_step := (absf(_velocity.x) * dt / stride_wavelength) * TAU
+		_prev_stride_phase = _stride_phase
 		_stride_phase = wrapf(_stride_phase + phase_step, 0.0, TAU)
+
+		# Fire footstep dust & subtle weight-transfer pulse on exact heel-strike (0 and PI)
+		if on_ground_moving and _smooth_run_blend > 0.30 and phase_step > 0.001:
+			var crossed_front := (_prev_stride_phase > PI and _stride_phase < PI)
+			var crossed_back := (_prev_stride_phase < PI and _stride_phase >= PI)
+			if crossed_front or crossed_back:
+				var is_heavy := archetype == VisualArchetype.HEAVY_KNIGHT and _smooth_gait_intensity > 0.35
+				on_footstep(is_heavy)
 	elif _smooth_run_blend < 0.04:
 		# Gracefully settle stride phase toward neutral stance
 		_stride_phase = lerpf(_stride_phase, 0.0, minf(1.0, dt * 6.0))
+		_prev_stride_phase = _stride_phase
 
+	# BotW-inspired climbing phase locked to actual vertical climb velocity
 	if _state == &"wall_climb":
-		var climb_dir := signf(_velocity.y)
-		if absf(_velocity.y) > 8.0:
-			_climb_phase += dt * 7.6 * (-climb_dir)
-		else:
-			_climb_phase += dt * 0.6
+		var climb_vel_step := (-_velocity.y * dt / 58.0) * TAU
+		_climb_phase = wrapf(_climb_phase + climb_vel_step, 0.0, TAU)
+	elif _state == &"climb_jump":
+		_climb_phase = wrapf(_climb_phase + dt * 10.0, 0.0, TAU)
 
 	# Phase-lagged greatsword weight sway
-	var target_sway := clampf(-_velocity.x * 0.0016, -0.40, 0.40) + sin(_time * 2.2 - 0.8) * 0.05
+	var target_sway := clampf(-_velocity.x * 0.0014, -0.36, 0.36) + sin(_time * 2.2 - 0.8) * 0.04
 	_sword_sway = lerpf(_sword_sway, target_sway, minf(1.0, dt * 7.5))
 
 	# Smooth eased 360-degree tucked roll angle
@@ -259,13 +278,19 @@ func set_motion_state(
 	# Detect meaningful locomotion state transitions for micro-animations
 	if state_name != _state:
 		if _state == &"idle" and state_name == &"run":
-			_run_start_timer = 0.20
-			_squash = Vector2(1.08, 0.93)
-			_spawn_dust_burst(3, 0.65, Vector2(-float(_facing) * 8.0, 0.0))
-		elif _state == &"run" and state_name == &"idle" and absf(_prev_vx) > 95.0:
-			_stop_brake_timer = 0.24
-			_pauldron_recoil = 0.55
-			_spawn_dust_burst(4, 0.72, Vector2(float(_facing) * 10.0, 0.0))
+			_run_start_timer = 0.18
+			_squash = Vector2(1.06, 0.94)
+			_spawn_dust_burst(3, 0.60, Vector2(-float(_facing) * 8.0, 0.0))
+		elif (_state == &"run" or _state == &"walk") and state_name == &"idle" and absf(_prev_vx) > 120.0:
+			_stop_brake_timer = 0.22
+			_pauldron_recoil = 0.45
+			_spawn_dust_burst(4, 0.65, Vector2(float(_facing) * 10.0, 0.0))
+		elif state_name == &"climb_jump":
+			_squash = Vector2(0.80, 1.24)
+			_spawn_dust_burst(5, 0.85, Vector2(float(_facing) * 10.0, -18.0))
+		elif state_name == &"mantle":
+			_squash = Vector2(1.10, 0.90)
+			_spawn_dust_burst(4, 0.70, Vector2(float(_facing) * 12.0, -48.0))
 
 	_prev_state = _state
 	_state = state_name
@@ -451,6 +476,16 @@ func _is_channeling_resurrect() -> bool:
 	return _healer_combat != null and _healer_combat.is_channeling_resurrect
 
 
+func _is_exhausted() -> bool:
+	return _combat != null and _combat.is_exhausted
+
+
+func _get_stamina_ratio() -> float:
+	if _combat == null:
+		return 1.0
+	return _combat.get_stamina_ratio()
+
+
 # ---------------------------------------------------------------------------
 # Animated TetherAnchor (Soul Tether Chest Synchronization)
 # ---------------------------------------------------------------------------
@@ -462,7 +497,7 @@ func _update_tether_anchor(dt: float) -> void:
 	if archetype == VisualArchetype.HEAVY_KNIGHT:
 		var breath := sin(_time * 2.2) * 1.4
 		var gait_bob := _compute_gait_hip_bob() * _smooth_run_blend
-		var recoil_drop := _land_recoil * 9.5 + _footstep_pulse * 3.0
+		var recoil_drop := _land_recoil * 9.5 + _footstep_pulse * 1.8
 		var x_shift := _smooth_hip_x + f * 2.5
 		var y_shift := breath + gait_bob + recoil_drop
 
@@ -481,14 +516,17 @@ func _update_tether_anchor(dt: float) -> void:
 			elif _is_guarding():
 				y_shift += 6.5
 				x_shift -= f * 2.0
-			elif _state == &"wall_climb":
-				y_shift = sin(_climb_phase * 2.0) * 3.0
-				x_shift = f * 4.0
+			elif _state == &"wall_climb" or _state == &"climb_idle" or _state == &"climb_jump":
+				y_shift = -cos(_climb_phase * 2.0) * 2.8 if _state == &"wall_climb" else breath * 0.8
+				x_shift = f * 4.5
+			elif _state == &"mantle":
+				y_shift = lerpf(8.0, 0.0, _dodge_progress)
+				x_shift = f * lerpf(6.0, 2.0, _dodge_progress)
 			target_local = _base_tether_local + Vector2(x_shift, y_shift)
 	else:
 		var hover_bob := sin(_time * 4.2) * 3.8
-		if _state == &"run":
-			hover_bob = sin(_stride_phase * 2.0) * 2.6 - 2.0
+		if _state == &"run" or _state == &"walk":
+			hover_bob = sin(_stride_phase * 2.0) * 2.2 - 1.5
 		var tilt_x := clampf(_velocity.x * 0.015, -6.0, 6.0)
 		var y_shift := hover_bob
 
@@ -835,10 +873,13 @@ func _draw_sword_smear_ribbon() -> void:
 # ---------------------------------------------------------------------------
 
 func _compute_gait_hip_bob() -> float:
-	# Double-frequency realistic hip bounce: drops right after heel-strike (weight absorb),
-	# rises at mid-stance passing!
+	# Smoothly transitions between:
+	# - Walk (g = 0): gentle inverted-pendulum rise at mid-stance (-sin)
+	# - Run  (g = 1): athletic springy double-bounce (dip on weight absorb, lift on push-off)
 	var u := fmod(_stride_phase / TAU, 1.0)
-	return -cos(u * TAU * 2.0 - 0.55) * 4.4 + 1.6
+	var walk_bob := -sin(u * TAU * 2.0) * 1.9
+	var run_bob := -cos(u * TAU * 2.0 - 0.50) * 3.6 + 1.0
+	return lerpf(walk_bob, run_bob, _smooth_gait_intensity)
 
 
 func _draw_heavy_knight() -> void:
@@ -857,31 +898,40 @@ func _draw_heavy_knight() -> void:
 	var downed := _is_downed()
 	var guarding := _is_guarding()
 	var parrying := _is_parrying()
+	var exhausted := _is_exhausted()
 	var rolling := _state == &"dodge_active" and _dodge_style == MovementProfile.DodgeStyle.HEAVY_ROLL
 	var heavy_landing := _heavy_land_timer > 0.0 and _state == &"idle" and not downed
+	var climbing_any := (_state == &"wall_climb" or _state == &"climb_idle" or _state == &"climb_jump" or _state == &"mantle")
 
 	# 1. Safe Verlet trailing tattered cloak (zero triangulation errors)
 	_draw_knight_cloak_safe(cloak_col, cloak_hi)
 
 	# 2. Compute continuous, richly animated hip & torso pose targets
-	var breath := sin(_time * 2.3) * 1.5
-	var idle_shift := sin(_idle_time * 0.85) * 2.4 if _idle_time > 0.4 else 0.0
+	var breath := sin(_time * (6.2 if exhausted else 2.3)) * (2.2 if exhausted else 1.4)
+	var idle_shift := sin(_idle_time * 0.85) * 2.2 if (_idle_time > 0.4 and not exhausted) else 0.0
 	var gait_bob := _compute_gait_hip_bob() * _smooth_run_blend
-	var recoil_y := _land_recoil * 10.5 + _footstep_pulse * 2.8
+	var recoil_y := _land_recoil * 10.0 + _footstep_pulse * 1.4
 
-	var target_hip_y := -42.0 + breath * 0.45 + gait_bob + recoil_y
+	# Lower hip slightly during athletic run so knees stay bent & never hyper-extend
+	var base_hip_y := lerpf(-42.0, lerpf(-41.0, -38.2, _smooth_gait_intensity), _smooth_run_blend)
+	var target_hip_y := base_hip_y + breath * 0.45 + gait_bob + recoil_y
 	var target_hip_x := idle_shift
-	var target_lean := 0.03 * f + sin(_idle_time * 0.85) * 0.03
-	var target_head_tilt := sin(_time * 2.3 - 0.65) * 0.05 # Phase-lagged living head nod
+	var target_lean := (0.22 * f if exhausted else 0.03 * f) + sin(_idle_time * 0.85) * 0.025
+	var target_head_tilt := (0.18 * f if exhausted else sin(_time * 2.3 - 0.65) * 0.04)
 
-	if _state == &"run":
-		target_lean = (0.24 + sin(_stride_phase * 2.0 - 0.4) * 0.07) * f
-		target_hip_x = f * 3.0
-		target_head_tilt = -0.10 * f # Chin tucked forward keeping eyes on horizon
-		if _run_start_timer > 0.0:
-			var burst := _run_start_timer / 0.20
-			target_lean += 0.22 * f * burst
-			target_hip_y += 5.5 * burst
+	if exhausted and _state == &"idle" and not downed:
+		target_hip_y = -37.5 + breath * 0.7
+
+	if _state == &"walk" or _state == &"run":
+		var walk_lean := (0.06 + sin(_stride_phase * 2.0) * 0.025) * f
+		var run_lean := (0.22 + sin(_stride_phase * 2.0 - 0.35) * 0.055) * f
+		target_lean = lerpf(walk_lean, run_lean, _smooth_gait_intensity)
+		target_hip_x = f * lerpf(1.2, 3.2, _smooth_gait_intensity)
+		target_head_tilt = lerpf(-0.02, -0.10, _smooth_gait_intensity) * f
+		if _run_start_timer > 0.0 and _state == &"run":
+			var burst := _run_start_timer / 0.18
+			target_lean += 0.18 * f * burst
+			target_hip_y += 4.2 * burst
 	elif _state == &"jump" or _state == &"fall":
 		# Continuous velocity-mapped aerial arc (Takeoff -> Weightless Apex -> Plunge!)
 		target_hip_y = lerpf(-45.5, -37.5, (_smooth_air_t + 1.0) * 0.5)
@@ -895,10 +945,62 @@ func _draw_heavy_knight() -> void:
 		target_hip_y = -28.0
 		target_lean = 0.44 * f
 		target_hip_x = f * 6.0
+	elif _state == &"climb_idle":
+		# BotW resting wall-cling pose (with subtle low-stamina strain tremor < 28%)
+		var strain := 1.0 if _get_stamina_ratio() < 0.28 else 0.0
+		var tremor := sin(_time * 28.0) * 1.1 * strain
+		target_hip_x = f * 3.5 + tremor
+		target_hip_y = -40.5 + breath * 0.85
+		target_lean = (0.12 + 0.06 * strain) * f
+		target_head_tilt = -0.14 * f # Looking up the cliff face
 	elif _state == &"wall_climb":
-		target_hip_x = f * 3.0
-		target_hip_y = -42.0 + sin(_climb_phase * 2.0) * 3.8
-		target_lean = 0.16 * f
+		# BotW rhythmic pull-and-reach heave along the wall
+		var strain := 1.0 if _get_stamina_ratio() < 0.28 else 0.0
+		var tremor := sin(_time * 26.0) * 1.0 * strain
+		var heave := -cos(_climb_phase * 2.0) * 3.2
+		var reach_shift := sin(_climb_phase) * 1.8
+		target_hip_x = f * 4.0 + reach_shift * f + tremor
+		target_hip_y = -40.5 + heave
+		target_lean = (0.15 + sin(_climb_phase * 2.0) * 0.05) * f
+		target_head_tilt = -0.18 * f
+	elif _state == &"climb_jump":
+		# Explosive BotW upward wall-lunge stretch!
+		var cj := _dodge_progress
+		if cj < 0.22:
+			var coil := cj / 0.22
+			target_hip_y = lerpf(-40.0, -33.0, coil)
+			target_hip_x = f * 2.0
+			target_lean = 0.26 * f
+		else:
+			var stretch := _ease_out_cubic((cj - 0.22) / 0.78)
+			target_hip_y = lerpf(-33.0, -47.0, sin(stretch * PI))
+			target_hip_x = f * 4.5
+			target_lean = lerpf(0.04, 0.14, stretch) * f
+			target_head_tilt = -0.26 * f
+	elif _state == &"mantle":
+		# 3-Phase BotW Ledge Vault Up-and-Over:
+		# Phase 1 (0.0-0.30): Hook lip & brace knees
+		# Phase 2 (0.30-0.72): Tricep press-up heave & knee swing over edge
+		# Phase 3 (0.72-1.00): Rise cleanly to standing on top!
+		var mt := _dodge_progress
+		if mt < 0.30:
+			var p1 := _ease_out_quad(mt / 0.30)
+			target_hip_y = lerpf(-40.0, -32.0, p1)
+			target_hip_x = f * lerpf(4.0, 6.0, p1)
+			target_lean = lerpf(0.18, 0.34, p1) * f
+			target_head_tilt = -0.10 * f
+		elif mt < 0.72:
+			var p2 := _ease_in_out_cubic((mt - 0.30) / 0.42)
+			target_hip_y = lerpf(-32.0, -35.0, p2)
+			target_hip_x = f * lerpf(6.0, 3.0, p2)
+			target_lean = lerpf(0.34, 0.50, sin(p2 * PI)) * f
+			target_head_tilt = 0.14 * f
+		else:
+			var p3 := _ease_out_cubic((mt - 0.72) / 0.28)
+			target_hip_y = lerpf(-35.0, -42.0, p3)
+			target_hip_x = f * lerpf(3.0, 0.0, p3)
+			target_lean = lerpf(0.36, 0.03, p3) * f
+			target_head_tilt = lerpf(0.12, 0.0, p3) * f
 	elif guarding:
 		target_hip_y = -34.0
 		target_lean = 0.22 * f
@@ -1090,10 +1192,38 @@ func _draw_heavy_knight() -> void:
 	elif rolling:
 		front_hand = chest_pos + torso_right * 3.5 - torso_up * 6.0
 		sword_angle = torso_lean + 0.70 * f
+	elif _state == &"climb_idle":
+		# Balanced 4-point BotW wall cling (front hand grips slightly higher hold)
+		front_hand = shoulder_center + torso_right * 11.5 + torso_up * 15.5
+		sword_angle = -2.35 * f
 	elif _state == &"wall_climb":
-		var climb_r := sin(_climb_phase)
-		front_hand = shoulder_center + torso_right * 10.5 + torso_up * (8.0 + climb_r * 16.0)
-		sword_angle = -2.25 * f
+		# Contralateral BotW reach-and-pull (curved arc reaching out to grab, then pulling down)
+		var reach_y := sin(_climb_phase)
+		var reach_out := maxf(0.0, cos(_climb_phase)) * 3.5
+		front_hand = shoulder_center + torso_right * (11.0 + reach_out) + torso_up * (9.0 + reach_y * 15.0)
+		sword_angle = -2.35 * f
+	elif _state == &"climb_jump":
+		# Explosive upward reach for higher holds!
+		var cj := _dodge_progress
+		var lift := lerpf(6.0, 25.0, sin(clampf(cj, 0.0, 1.0) * PI))
+		front_hand = shoulder_center + torso_right * 10.0 + torso_up * lift
+		sword_angle = -2.35 * f
+	elif _state == &"mantle":
+		# 3-Phase BotW Mantle arms:
+		# Phase 1 (0.0-0.30): Hook ledge lip high ahead
+		# Phase 2 (0.30-0.72): Tricep press-up pushing straight down against ledge top!
+		# Phase 3 (0.72-1.00): Release ledge and return to ready carry
+		var mt := _dodge_progress
+		if mt < 0.30:
+			var p1 := _ease_out_quad(mt / 0.30)
+			front_hand = shoulder_center + torso_right * lerpf(11.0, 15.0, p1) + torso_up * lerpf(14.0, 11.0, p1)
+		elif mt < 0.72:
+			var p2 := _ease_in_out_cubic((mt - 0.30) / 0.42)
+			front_hand = shoulder_center + torso_right * lerpf(15.0, 7.0, p2) + torso_up * lerpf(11.0, -18.0, p2)
+		else:
+			var p3 := _ease_out_cubic((mt - 0.72) / 0.28)
+			front_hand = (shoulder_center + torso_right * 7.0 - torso_up * 18.0).lerp(front_shoulder + torso_right * 3.5 - torso_up * 17.5, p3)
+		sword_angle = -2.35 * f
 	elif guarding:
 		front_hand = front_shoulder - torso_right * 3.5 - torso_up * 12.0
 		sword_angle = -1.22 * f
@@ -1166,9 +1296,13 @@ func _draw_heavy_knight() -> void:
 		sword_angle = lerpf(-0.90, -1.68, air_u) * f
 	elif _smooth_run_blend > 0.05:
 		var swing_f := sin(_stride_phase - 0.35) # Opposite leg swing + slight natural lag
-		var run_hand := front_shoulder + torso_right * (swing_f * 13.0) - torso_up * (14.5 - maxf(0.0, swing_f) * 5.5)
+		var arm_amp := lerpf(6.5, 13.5, _smooth_gait_intensity)
+		var arm_lift := lerpf(2.2, 5.5, _smooth_gait_intensity)
+		var run_hand := front_shoulder + torso_right * (swing_f * arm_amp) - torso_up * (15.5 - maxf(0.0, swing_f) * arm_lift)
 		front_hand = front_hand.lerp(run_hand, _smooth_run_blend)
-		sword_angle = lerpf(sword_angle, (-0.68 + swing_f * 0.28) * f + _sword_sway, _smooth_run_blend)
+		var base_sw := lerpf(-0.48, -0.68, _smooth_gait_intensity)
+		var sw_amp := lerpf(0.12, 0.28, _smooth_gait_intensity)
+		sword_angle = lerpf(sword_angle, (base_sw + swing_f * sw_amp) * f + _sword_sway, _smooth_run_blend)
 
 	# 6. Back Arm + Tall Curved Gothic Tower Shield (or 2nd hand on Greatsword during Heavy Smash!)
 	var back_hand := back_shoulder + torso_right * 5.0 - torso_up * 16.5
@@ -1179,9 +1313,27 @@ func _draw_heavy_knight() -> void:
 	elif guarding:
 		var parry_push := 5.5 * sin((_parry_recoil_timer / 0.28) * PI) if _parry_recoil_timer > 0.0 else 0.0
 		back_hand = chest_pos + torso_right * (15.5 + parry_push) + torso_up * 4.5
+	elif _state == &"climb_idle":
+		back_hand = shoulder_center + torso_right * 10.0 + torso_up * 6.5
 	elif _state == &"wall_climb":
-		var climb_l := sin(_climb_phase + PI)
-		back_hand = shoulder_center + torso_right * 9.5 + torso_up * (8.0 + climb_l * 16.0)
+		var reach_yl := sin(_climb_phase + PI)
+		var reach_outl := maxf(0.0, cos(_climb_phase + PI)) * 3.5
+		back_hand = shoulder_center + torso_right * (10.0 + reach_outl) + torso_up * (9.0 + reach_yl * 15.0)
+	elif _state == &"climb_jump":
+		var cj := _dodge_progress
+		var lift := lerpf(5.0, 23.0, sin(clampf(cj, 0.0, 1.0) * PI))
+		back_hand = shoulder_center + torso_right * 9.0 + torso_up * lift
+	elif _state == &"mantle":
+		var mt := _dodge_progress
+		if mt < 0.30:
+			var p1 := _ease_out_quad(mt / 0.30)
+			back_hand = shoulder_center + torso_right * lerpf(10.0, 14.0, p1) + torso_up * lerpf(12.0, 10.5, p1)
+		elif mt < 0.72:
+			var p2 := _ease_in_out_cubic((mt - 0.30) / 0.42)
+			back_hand = shoulder_center + torso_right * lerpf(14.0, 6.0, p2) + torso_up * lerpf(10.5, -17.5, p2)
+		else:
+			var p3 := _ease_out_cubic((mt - 0.72) / 0.28)
+			back_hand = (shoulder_center + torso_right * 6.0 - torso_up * 17.5).lerp(back_shoulder + torso_right * 5.0 - torso_up * 16.5, p3)
 	elif _state == &"jump" or _state == &"fall":
 		var air_u := (_smooth_air_t + 1.0) * 0.5
 		back_hand = back_shoulder - torso_right * lerpf(7.0, 10.0, air_u) + torso_up * lerpf(6.0, 14.0, air_u)
@@ -1192,11 +1344,17 @@ func _draw_heavy_knight() -> void:
 		back_hand = chest_pos + torso_right * 5.0 - torso_up * 5.0
 	elif _smooth_run_blend > 0.05:
 		var swing_b := sin(_stride_phase + PI - 0.35)
-		var run_bhand := back_shoulder + torso_right * (swing_b * 13.0) - torso_up * (14.5 - maxf(0.0, swing_b) * 5.5)
+		var arm_amp := lerpf(6.5, 13.5, _smooth_gait_intensity)
+		var arm_lift := lerpf(2.2, 5.5, _smooth_gait_intensity)
+		var run_bhand := back_shoulder + torso_right * (swing_b * arm_amp) - torso_up * (15.5 - maxf(0.0, swing_b) * arm_lift)
 		back_hand = back_hand.lerp(run_bhand, _smooth_run_blend)
 
 	_draw_knight_arm(back_shoulder, back_hand, f, iron_dark, iron_mid)
-	if not two_handed_heavy:
+	if climbing_any:
+		# BotW-style stowed greatsword & shield cleanly slung on back while both hands climb/mantle!
+		var stowed_hilt := shoulder_center - torso_right * 7.0 + torso_up * 10.0
+		_draw_greatsword(stowed_hilt, 1.92 * f, f, false, false, iron_mid, iron_dark, iron_rim, visor_col)
+	elif not two_handed_heavy:
 		_draw_knight_shield(back_hand, torso_lean, f, guarding, parrying, iron_dark, iron_light, iron_rim, visor_col)
 	_draw_pauldron(back_shoulder, torso_lean, f, 5.5, iron_dark, iron_mid, body_alpha)
 
@@ -1212,7 +1370,8 @@ func _draw_heavy_knight() -> void:
 
 	# 9. Front Arm + Long Greatsword (records motion-blur smear during swings!) + Front Pauldron
 	_draw_knight_arm(front_shoulder, front_hand, f, iron_light, iron_dark)
-	_draw_greatsword(front_hand, sword_angle, f, sword_grounded, record_smear, iron_light, iron_dark, iron_rim, visor_col)
+	if not climbing_any:
+		_draw_greatsword(front_hand, sword_angle, f, sword_grounded, record_smear, iron_light, iron_dark, iron_rim, visor_col)
 	_draw_pauldron(front_shoulder, torso_lean, f, 6.4, iron_light, iron_rim, body_alpha)
 
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
@@ -1233,9 +1392,52 @@ func _compute_knight_foot_data(is_front: bool, hip_pos: Vector2, f: float, downe
 			"pos": Vector2(hip_pos.x + f * 15.0, 0.0) if is_front else Vector2(hip_pos.x - f * 14.0, -1.5),
 			"pitch": 0.0 if is_front else 0.48 * f,
 		}
+	if _state == &"climb_idle":
+		# Balanced 4-point wall brace (front boot slightly higher than back boot)
+		var y_off := 26.0 if is_front else 34.0
+		return {"pos": hip_pos + Vector2(f * 8.5, y_off), "pitch": -0.35 * f}
 	if _state == &"wall_climb":
-		var ph := _climb_phase + (0.0 if is_front else PI)
-		return {"pos": hip_pos + Vector2(f * 7.0, 29.0 - sin(ph) * 12.0), "pitch": -0.20 * f}
+		# Contralateral BotW footwork: front leg moves OPPOSITE front arm (in phase with back arm!)
+		var ph := _climb_phase + (PI if is_front else 0.0)
+		var foot_pull := sin(ph)
+		var foot_out := maxf(0.0, cos(ph)) * 3.0
+		return {"pos": hip_pos + Vector2(f * (8.0 + foot_out), 29.0 - foot_pull * 11.5), "pitch": -0.32 * f}
+	if _state == &"climb_jump":
+		# Explosive push-off then tucked knees during upward wall lunge
+		var cj := _dodge_progress
+		if cj < 0.22:
+			return {"pos": hip_pos + Vector2(f * 7.0, 32.0), "pitch": -0.35 * f}
+		var tuck := sin(clampf((cj - 0.22) / 0.78, 0.0, 1.0) * PI)
+		var y_base := 28.0 if is_front else 35.0
+		return {"pos": hip_pos + Vector2(f * lerpf(8.0, 2.0, tuck), y_base - tuck * 8.0), "pitch": lerpf(-0.25, 0.22, tuck) * f}
+	if _state == &"mantle":
+		# 3-Phase BotW Ledge Vault legs:
+		# Phase 1 (0.0-0.30): Both knees tucked tight against wall face
+		# Phase 2 (0.30-0.72): Front boot swings up & plants on ledge top while back leg trails/pushes
+		# Phase 3 (0.72-1.00): Back boot swings up onto ledge, both feet settle flat on top!
+		var mt := _dodge_progress
+		if mt < 0.30:
+			var p1 := _ease_out_quad(mt / 0.30)
+			var y_t := lerpf(32.0, 22.0 if is_front else 28.0, p1)
+			return {"pos": hip_pos + Vector2(f * 8.0, y_t), "pitch": -0.30 * f}
+		elif mt < 0.72:
+			var p2 := _ease_in_out_cubic((mt - 0.30) / 0.42)
+			if is_front:
+				# Front foot swings up and plants forward on the ledge
+				var fx := hip_pos.x + f * lerpf(8.0, 14.0, p2)
+				var fy := lerpf(hip_pos.y + 22.0, 0.0, p2)
+				return {"pos": Vector2(fx, fy), "pitch": lerpf(-0.25, 0.0, p2) * f}
+			else:
+				# Back leg pushes off wall then trails behind
+				var bx := hip_pos.x + f * lerpf(8.0, -10.0, p2)
+				var by := lerpf(hip_pos.y + 28.0, 4.0, p2)
+				return {"pos": Vector2(bx, by), "pitch": lerpf(-0.20, 0.32, p2) * f}
+		else:
+			var p3 := _ease_out_cubic((mt - 0.72) / 0.28)
+			var target_x := hip_pos.x + f * side * 7.2
+			if is_front:
+				return {"pos": Vector2(lerpf(hip_pos.x + f * 14.0, target_x, p3), 0.0), "pitch": 0.0}
+			return {"pos": Vector2(lerpf(hip_pos.x - f * 10.0, target_x, p3), lerpf(4.0, 0.0, p3)), "pitch": lerpf(0.28, 0.0, p3) * f}
 	if _state == &"jump" or _state == &"fall":
 		# Continuous aerial leg pose across Takeoff -> Apex -> Plunge!
 		var air_u := (_smooth_air_t + 1.0) * 0.5
@@ -1250,35 +1452,41 @@ func _compute_knight_foot_data(is_front: bool, hip_pos: Vector2, f: float, downe
 	var idle_pos := Vector2(hip_pos.x + f * side * stance_w, 0.0)
 	var idle_pitch := 0.0
 	if _stop_brake_timer > 0.0 and is_front:
-		idle_pos.x += f * 8.0 * (_stop_brake_timer / 0.24)
-		idle_pitch = -0.24 * f * (_stop_brake_timer / 0.24)
+		idle_pos.x += f * 8.0 * (_stop_brake_timer / 0.22)
+		idle_pitch = -0.24 * f * (_stop_brake_timer / 0.22)
 
 	if _smooth_run_blend <= 0.01:
 		return {"pos": idle_pos, "pitch": idle_pitch}
 
-	# TRUE ASYMMETRIC NON-SKATING WALK/RUN GAIT:
-	# - Stance Phase u in [0.0, 0.56]: foot sweeps linearly backward planted flat on ground!
-	# - Swing Phase  u in (0.56, 1.0): knee folds & swings sharply forward into crisp heel-strike!
+	# NATURAL BLENDED WALK <-> RUN GAIT (ZERO FOOT-SKATING, NO HYPER-EXTENSION):
+	# - Walk (g = 0): longer double-support stance (0.62), 33px sweep, gentle 8.5px lift
+	# - Run  (g = 1): crisp athletic stance (0.48), 50px covering sweep, 16.5px knee drive
+	var g := _smooth_gait_intensity
+	var stance_frac := lerpf(0.62, 0.48, g)
+	var front_reach := lerpf(16.5, 24.5, g)
+	var back_push := lerpf(-16.5, -25.5, g)
+	var swing_lift := lerpf(8.5, 16.5, g)
+
 	var u := fmod((_stride_phase + (0.0 if is_front else PI)) / TAU, 1.0)
 	var foot_x: float
 	var foot_y: float = 0.0
 	var pitch: float = 0.0
 
-	if u <= 0.56:
-		var s := u / 0.56
-		foot_x = hip_pos.x + f * lerpf(22.0, -21.0, s)
+	if u <= stance_frac:
+		var s := u / stance_frac
+		foot_x = hip_pos.x + f * lerpf(front_reach, back_push, s)
 		foot_y = 0.0
-		if s < 0.14:
-			# Crisp heel-strike settling flat
-			pitch = lerpf(-0.24, 0.0, s / 0.14) * f
-		elif s > 0.78:
-			# Heel lifting into toe-off push
-			pitch = lerpf(0.0, 0.36, (s - 0.78) / 0.22) * f
+		if s < 0.16:
+			# Crisp heel-strike rolling flat onto sole
+			pitch = lerpf(lerpf(-0.20, -0.28, g), 0.0, s / 0.16) * f
+		elif s > 0.76:
+			# Heel lifting into strong toe-off push
+			pitch = lerpf(0.0, lerpf(0.26, 0.40, g), (s - 0.76) / 0.24) * f
 	else:
-		var w := (u - 0.56) / 0.44
-		foot_x = hip_pos.x + f * lerpf(-21.0, 22.0, _ease_in_out_cubic(w))
-		foot_y = -pow(sin(w * PI), 0.85) * 18.5
-		pitch = lerpf(0.32, -0.24, w) * f
+		var w := (u - stance_frac) / (1.0 - stance_frac)
+		foot_x = hip_pos.x + f * lerpf(back_push, front_reach, _ease_in_out_cubic(w))
+		foot_y = -pow(sin(w * PI), 0.85) * swing_lift
+		pitch = lerpf(lerpf(0.24, 0.36, g), lerpf(-0.20, -0.28, g), w) * f
 
 	return {
 		"pos": idle_pos.lerp(Vector2(foot_x, foot_y), _smooth_run_blend),
@@ -1295,7 +1503,8 @@ func _draw_knight_leg(
 	dark_col: Color,
 	rim_col: Color
 ) -> void:
-	var knee := _solve_two_bone_ik(hip_joint, foot_pos, 21.5, 22.0, f)
+	# Generous 23.5 + 23.5 = 47.0px IK reach ensures natural knee bend at full stride!
+	var knee := _solve_two_bone_ik(hip_joint, foot_pos, 23.5, 23.5, f)
 	_draw_tapered_limb(hip_joint, knee, 3.6, 2.5, dark_col, armor_col)
 
 	var k_dir := (knee - hip_joint).normalized()
@@ -1589,9 +1798,9 @@ func _draw_airy_healer() -> void:
 	# 2. Continuous velocity-mapped buoyant hover & directional lean
 	var target_y := -32.0 + sin(_time * 4.4) * 3.8
 	var target_lean := clampf(_velocity.x / 1080.0, -0.36, 0.36)
-	if _state == &"run":
-		target_y = -34.5 + sin(_stride_phase * 2.0) * 2.8
-		target_lean = 0.34 * f
+	if _state == &"walk" or _state == &"run":
+		target_y = lerpf(-33.0, -34.8, _smooth_gait_intensity) + sin(_stride_phase * 2.0) * lerpf(1.8, 2.8, _smooth_gait_intensity)
+		target_lean = lerpf(0.14, 0.34, _smooth_gait_intensity) * f
 	elif _state == &"jump" or _state == &"fall":
 		var air_u := (_smooth_air_t + 1.0) * 0.5
 		target_y = lerpf(-37.0, -30.5, air_u)

@@ -95,6 +95,12 @@ var _coop_room_label: Label
 var _coop_ip_input: LineEdit
 var _coop_lobby_visible: bool = false
 
+# Live Engine Tuning Sliders Modal (Muscle, Healer, Climbing/Stamina, Fall Damage)
+var _session: Node = null
+var _tuning_backdrop: ColorRect
+var _tuning_visible: bool = false
+var _tuning_sync_callbacks: Array[Callable] = []
+
 var _left_stick: VirtualThumbstick
 var _right_stick: VirtualThumbstick
 var _last_viewport_size: Vector2 = Vector2.ZERO
@@ -125,6 +131,24 @@ func bind_context(muscle: CharacterController, healer: CharacterController, teth
 	_update_action_button_labels(_p1_is_muscle)
 
 
+func bind_session(session_node: Node) -> void:
+	_session = session_node
+	_sync_tuning_sliders_from_session()
+
+
+func toggle_tuning_panel() -> void:
+	set_tuning_panel_visible(not _tuning_visible)
+
+
+func set_tuning_panel_visible(show_modal: bool) -> void:
+	_tuning_visible = show_modal
+	if _tuning_backdrop != null:
+		_tuning_backdrop.visible = show_modal
+	if show_modal:
+		_release_all_gameplay_touches()
+		_sync_tuning_sliders_from_session()
+
+
 func set_external_modal_open(is_open: bool) -> void:
 	_external_modal_open = is_open
 	if is_open:
@@ -132,7 +156,7 @@ func set_external_modal_open(is_open: bool) -> void:
 
 
 func is_any_modal_open() -> bool:
-	return _coop_lobby_visible or _external_modal_open
+	return _coop_lobby_visible or _tuning_visible or _external_modal_open
 
 
 func set_soul_essence(amount: int) -> void:
@@ -613,19 +637,21 @@ func _build_all_gui(vp: Vector2) -> void:
 	_btn_r1 = _add_touch_button("btn_aux_2", "Extra Button 2 (R1)", "R1", "TAUNT", &"p1_aux_2",
 		Vector2(vp.x - 136.0, vp.y - 278.0), 30.0, true, Color(1.0, 0.36, 0.34, 1.0))
 
-	# 5. Editable Top-Right Quick Utility Touch Buttons (SHRINE, CO-OP, 2P, SWAP, RST, HUD)
-	_add_utility_button("quick_shrine", "Quick Shrine Menu", "SHRINE", Vector2(vp.x - 418.0, 32.0),
-		Color(1.0, 0.68, 0.26, 1.0), func(): shrine_requested.emit())
-	_add_utility_button("quick_coop", "Quick Online Co-op", "CO-OP", Vector2(vp.x - 340.0, 32.0),
-		Color(0.68, 0.56, 1.0, 1.0), func(): coop_lobby_requested.emit())
-	_add_utility_button("quick_ai", "Quick 2P/Solo Toggle", "2P", Vector2(vp.x - 262.0, 32.0),
-		Color(0.52, 0.88, 0.98, 1.0), func(): ai_toggle_requested.emit())
-	_add_utility_button("quick_swap", "Quick Swap Char", "SWAP", Vector2(vp.x - 184.0, 32.0),
-		Color(0.98, 0.72, 0.38, 1.0), func(): swap_character_requested.emit())
-	_add_utility_button("quick_reset", "Quick Reset", "RST", Vector2(vp.x - 106.0, 32.0),
-		Color(0.88, 0.56, 0.64, 1.0), func(): reset_requested.emit())
-	_add_utility_button("quick_debug", "Quick Tuning HUD", "HUD", Vector2(vp.x - 38.0, 32.0),
-		Color(0.68, 0.92, 0.76, 1.0), func(): toggle_debug_overlay())
+	# 5. Editable Top-Right Quick Utility Touch Buttons (TUNE, SHRINE, CO-OP, 2P, Switch Char, RST, HUD)
+	_add_utility_button("quick_tuning", "Engine Tuning Sliders", "TUNE", Vector2(vp.x - 538.0, 32.0),
+		Color(0.36, 0.96, 0.72, 1.0), func(): toggle_tuning_panel(), Vector2(34.0, 17.0))
+	_add_utility_button("quick_shrine", "Quick Shrine Menu", "SHRINE", Vector2(vp.x - 462.0, 32.0),
+		Color(1.0, 0.68, 0.26, 1.0), func(): shrine_requested.emit(), Vector2(34.0, 17.0))
+	_add_utility_button("quick_coop", "Quick Online Co-op", "CO-OP", Vector2(vp.x - 386.0, 32.0),
+		Color(0.68, 0.56, 1.0, 1.0), func(): coop_lobby_requested.emit(), Vector2(34.0, 17.0))
+	_add_utility_button("quick_ai", "Quick 2P/Solo Toggle", "2P", Vector2(vp.x - 314.0, 32.0),
+		Color(0.52, 0.88, 0.98, 1.0), func(): ai_toggle_requested.emit(), Vector2(30.0, 17.0))
+	_add_utility_button("quick_swap", "Switch Char Button", "Switch Char", Vector2(vp.x - 216.0, 32.0),
+		Color(0.98, 0.72, 0.34, 1.0), func(): swap_character_requested.emit(), Vector2(56.0, 18.0))
+	_add_utility_button("quick_reset", "Quick Reset", "RST", Vector2(vp.x - 114.0, 32.0),
+		Color(0.88, 0.56, 0.64, 1.0), func(): reset_requested.emit(), Vector2(32.0, 17.0))
+	_add_utility_button("quick_debug", "Quick Debug HUD", "HUD", Vector2(vp.x - 42.0, 32.0),
+		Color(0.68, 0.92, 0.76, 1.0), func(): toggle_debug_overlay(), Vector2(32.0, 17.0))
 
 	# 6. Editable Mode Status Banner (safely right of top-left EDIT UI button)
 	_mode_panel = _make_hud_panel()
@@ -699,11 +725,246 @@ func _build_all_gui(vp: Vector2) -> void:
 	_toast_panel.add_child(_toast_label)
 	add_child(_toast_panel)
 
-	# 14. Online Co-op Host/Join Lobby Modal
+	# 14. Online Co-op Host/Join Lobby Modal + Live Engine Tuning Sliders Modal
 	_build_coop_lobby_modal()
+	_build_tuning_modal()
 
 	# 15. Pinned Top-Left EDIT UI / LOCK UI Button + Top-Center Edit Inspector Toolbar
 	_build_pinned_edit_chrome(vp)
+
+
+func _build_tuning_modal() -> void:
+	_tuning_backdrop = ColorRect.new()
+	_tuning_backdrop.name = "EngineTuningBackdrop"
+	_tuning_backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_tuning_backdrop.color = Color(0.03, 0.04, 0.08, 0.78)
+	_tuning_backdrop.mouse_filter = Control.MOUSE_FILTER_STOP
+	_tuning_backdrop.z_index = 58
+	_tuning_backdrop.visible = false
+	add_child(_tuning_backdrop)
+
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_tuning_backdrop.add_child(center)
+
+	var card := _make_hud_panel()
+	card.custom_minimum_size = Vector2(720.0, 500.0)
+	card.mouse_filter = Control.MOUSE_FILTER_STOP
+	var st := card.get_theme_stylebox("panel") as StyleBoxFlat
+	if st != null:
+		st.bg_color = Color(0.07, 0.09, 0.14, 0.97)
+		st.border_color = Color(0.38, 0.94, 0.76, 0.92)
+		st.set_border_width_all(2)
+		st.set_corner_radius_all(10)
+		st.content_margin_left = 18
+		st.content_margin_right = 18
+		st.content_margin_top = 14
+		st.content_margin_bottom = 14
+	center.add_child(card)
+
+	var root_vbox := VBoxContainer.new()
+	root_vbox.add_theme_constant_override("separation", 10)
+	card.add_child(root_vbox)
+
+	var header := Label.new()
+	header.text = "ENGINE TUNING SLIDERS (SYNCED LIVE WITH INSPECTOR)"
+	header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	header.add_theme_font_size_override("font_size", 15)
+	header.add_theme_color_override("font_color", Color(0.48, 0.98, 0.80, 1.0))
+	root_vbox.add_child(header)
+
+	var tabs := TabContainer.new()
+	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	tabs.custom_minimum_size = Vector2(680.0, 380.0)
+	root_vbox.add_child(tabs)
+
+	# Tab 1: Muscle
+	var muscle_box := _make_tuning_tab(tabs, "Muscle")
+	_add_tuning_slider_row(muscle_box, "Move Speed", "muscle_move_speed", 80.0, 650.0, 5.0, "px/s")
+	_add_tuning_slider_row(muscle_box, "Walk Speed Ratio", "muscle_walk_ratio", 0.25, 0.85, 0.05, "x")
+	_add_tuning_slider_row(muscle_box, "Ground Acceleration", "muscle_ground_accel", 300.0, 4000.0, 50.0, "")
+	_add_tuning_slider_row(muscle_box, "Jump Velocity", "muscle_jump_velocity", -900.0, -250.0, 5.0, "")
+	_add_tuning_slider_row(muscle_box, "Gravity (Rise)", "muscle_gravity_rise", 300.0, 3500.0, 20.0, "")
+	_add_tuning_slider_row(muscle_box, "Gravity (Fall)", "muscle_gravity_fall", 300.0, 4000.0, 20.0, "")
+	_add_tuning_slider_row(muscle_box, "Max Fall Speed", "muscle_max_fall_speed", 300.0, 1500.0, 20.0, "")
+	_add_tuning_slider_row(muscle_box, "Dodge Roll Speed", "muscle_dodge_speed", 150.0, 800.0, 10.0, "")
+	_add_tuning_slider_row(muscle_box, "Starting Health (HP)", "muscle_starting_hp", 20.0, 500.0, 5.0, "HP")
+	_add_tuning_slider_row(muscle_box, "Starting Stamina", "muscle_starting_stamina", 10.0, 400.0, 5.0, "ST")
+	_add_tuning_slider_row(muscle_box, "Stamina Regen / s", "muscle_stamina_regen", 5.0, 120.0, 1.0, "/s")
+	_add_tuning_slider_row(muscle_box, "Stamina Regen Delay", "muscle_stamina_regen_delay", 0.1, 3.0, 0.05, "s")
+	_add_tuning_slider_row(muscle_box, "Starting Mana", "muscle_starting_mana", 0.0, 400.0, 5.0, "MP")
+	_add_tuning_slider_row(muscle_box, "Mana Regen / s", "muscle_mana_regen", 0.0, 80.0, 1.0, "/s")
+
+	# Tab 2: Healer
+	var healer_box := _make_tuning_tab(tabs, "Healer")
+	_add_tuning_slider_row(healer_box, "Move Speed", "healer_move_speed", 80.0, 700.0, 5.0, "px/s")
+	_add_tuning_slider_row(healer_box, "Walk Speed Ratio", "healer_walk_ratio", 0.25, 0.85, 0.05, "x")
+	_add_tuning_slider_row(healer_box, "Ground Acceleration", "healer_ground_accel", 300.0, 5000.0, 50.0, "")
+	_add_tuning_slider_row(healer_box, "Jump Velocity", "healer_jump_velocity", -950.0, -250.0, 5.0, "")
+	_add_tuning_slider_row(healer_box, "Gravity (Rise)", "healer_gravity_rise", 250.0, 3500.0, 20.0, "")
+	_add_tuning_slider_row(healer_box, "Gravity (Fall)", "healer_gravity_fall", 250.0, 4000.0, 20.0, "")
+	_add_tuning_slider_row(healer_box, "Max Fall Speed", "healer_max_fall_speed", 250.0, 1500.0, 20.0, "")
+	_add_tuning_slider_row(healer_box, "Airy Dash Speed", "healer_dodge_speed", 200.0, 1000.0, 10.0, "")
+	_add_tuning_slider_row(healer_box, "Starting Health (HP)", "healer_starting_hp", 20.0, 500.0, 5.0, "HP")
+	_add_tuning_slider_row(healer_box, "Starting Stamina", "healer_starting_stamina", 0.0, 400.0, 5.0, "ST")
+	_add_tuning_slider_row(healer_box, "Stamina Regen / s", "healer_stamina_regen", 0.0, 120.0, 1.0, "/s")
+	_add_tuning_slider_row(healer_box, "Stamina Regen Delay", "healer_stamina_regen_delay", 0.1, 3.0, 0.05, "s")
+	_add_tuning_slider_row(healer_box, "Starting Mana", "healer_starting_mana", 0.0, 400.0, 5.0, "MP")
+	_add_tuning_slider_row(healer_box, "Mana Regen / s", "healer_mana_regen", 0.0, 80.0, 1.0, "/s")
+
+	# Tab 3: Climbing & Stamina
+	var climb_box := _make_tuning_tab(tabs, "Climbing & Stamina")
+	_add_tuning_toggle_row(climb_box, "Muscle Can Climb / Mantle", "muscle_can_climb")
+	_add_tuning_slider_row(climb_box, "Climb Speed", "muscle_climb_speed", 40.0, 320.0, 5.0, "px/s")
+	_add_tuning_slider_row(climb_box, "Climb-Jump Velocity", "muscle_climb_jump_velocity", -650.0, -140.0, 10.0, "")
+	_add_tuning_slider_row(climb_box, "Climb Stamina Drain / s", "muscle_climb_stamina_per_sec", 0.0, 60.0, 1.0, "/s")
+	_add_tuning_slider_row(climb_box, "Climb-Jump Stamina Cost", "muscle_climb_jump_stamina_cost", 0.0, 60.0, 1.0, "ST")
+	_add_tuning_slider_row(climb_box, "Wall-Idle Stamina Drain / s", "muscle_climb_idle_drain", 0.0, 20.0, 0.5, "/s")
+	_add_tuning_slider_row(climb_box, "Mantle Duration", "muscle_mantle_duration", 0.15, 0.70, 0.02, "s")
+	_add_tuning_slider_row(climb_box, "Exhausted Regen Delay", "muscle_exhausted_regen_delay", 0.3, 3.0, 0.1, "s")
+
+	# Tab 4: Fall Damage
+	var fall_box := _make_tuning_tab(tabs, "Fall Damage")
+	_add_tuning_toggle_row(fall_box, "Enable Fall Damage", "fall_damage_enabled")
+	_add_tuning_slider_row(fall_box, "Min Damage Fall Height", "fall_damage_min_height", 60.0, 900.0, 10.0, "px")
+	_add_tuning_slider_row(fall_box, "Damage At/Above Height", "fall_damage_amount", 0.0, 200.0, 1.0, "HP")
+	_add_tuning_slider_row(fall_box, "Extra Damage / 100px", "fall_damage_per_100px", 0.0, 100.0, 1.0, "HP")
+	_add_tuning_slider_row(fall_box, "Healer Fall Dmg Mult", "healer_fall_damage_multiplier", 0.0, 2.0, 0.05, "x")
+
+	var footer := HBoxContainer.new()
+	footer.add_theme_constant_override("separation", 12)
+	root_vbox.add_child(footer)
+
+	var refill_btn := _make_toolbar_btn("APPLY & REFILL VITALS", func():
+		if _session != null and _session.has_method("apply_tuning_sliders"):
+			_session.call("apply_tuning_sliders", true)
+	)
+	refill_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	refill_btn.custom_minimum_size = Vector2(0.0, 38.0)
+	_style_edit_button(refill_btn, true)
+	footer.add_child(refill_btn)
+
+	var close_btn := _make_toolbar_btn("CLOSE", func(): set_tuning_panel_visible(false))
+	close_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	close_btn.custom_minimum_size = Vector2(0.0, 38.0)
+	_style_edit_button(close_btn, false)
+	footer.add_child(close_btn)
+
+
+func _make_tuning_tab(tabs: TabContainer, tab_title: String) -> VBoxContainer:
+	var scroll := ScrollContainer.new()
+	scroll.name = tab_title
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	tabs.add_child(scroll)
+
+	var margin := MarginContainer.new()
+	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	margin.add_theme_constant_override("margin_left", 10)
+	margin.add_theme_constant_override("margin_right", 14)
+	margin.add_theme_constant_override("margin_top", 10)
+	margin.add_theme_constant_override("margin_bottom", 10)
+	scroll.add_child(margin)
+
+	var vbox := VBoxContainer.new()
+	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vbox.add_theme_constant_override("separation", 8)
+	margin.add_child(vbox)
+	return vbox
+
+
+func _add_tuning_slider_row(
+	parent: VBoxContainer,
+	label_text: String,
+	prop_name: String,
+	min_v: float,
+	max_v: float,
+	step_v: float,
+	suffix: String
+) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	parent.add_child(row)
+
+	var lbl := Label.new()
+	lbl.text = label_text
+	lbl.custom_minimum_size = Vector2(210.0, 0.0)
+	lbl.add_theme_font_size_override("font_size", 13)
+	lbl.add_theme_color_override("font_color", Color(0.88, 0.94, 1.0, 0.96))
+	row.add_child(lbl)
+
+	var slider := HSlider.new()
+	slider.min_value = min_v
+	slider.max_value = max_v
+	slider.step = step_v
+	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	slider.custom_minimum_size = Vector2(240.0, 22.0)
+	slider.focus_mode = Control.FOCUS_NONE
+	row.add_child(slider)
+
+	var val_lbl := Label.new()
+	val_lbl.custom_minimum_size = Vector2(88.0, 0.0)
+	val_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	val_lbl.add_theme_font_size_override("font_size", 13)
+	val_lbl.add_theme_color_override("font_color", Color(0.46, 0.96, 0.80, 1.0))
+	row.add_child(val_lbl)
+
+	var format_val := func(v: float) -> String:
+		var num_str := "%.2f" % v if step_v < 0.1 else ("%.1f" % v if step_v < 1.0 else "%d" % int(roundf(v)))
+		return "%s %s" % [num_str, suffix] if not suffix.is_empty() else num_str
+
+	slider.value_changed.connect(func(v: float):
+		val_lbl.text = format_val.call(v)
+		if _session != null:
+			_session.set(prop_name, v)
+			if _session.has_method("apply_tuning_sliders"):
+				_session.call("apply_tuning_sliders", false)
+	)
+
+	_tuning_sync_callbacks.append(func():
+		if _session == null:
+			return
+		var cur_v := float(_session.get(prop_name))
+		slider.set_value_no_signal(cur_v)
+		val_lbl.text = format_val.call(cur_v)
+	)
+
+
+func _add_tuning_toggle_row(parent: VBoxContainer, label_text: String, prop_name: String) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	parent.add_child(row)
+
+	var lbl := Label.new()
+	lbl.text = label_text
+	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lbl.add_theme_font_size_override("font_size", 13)
+	lbl.add_theme_color_override("font_color", Color(0.88, 0.94, 1.0, 0.96))
+	row.add_child(lbl)
+
+	var chk := CheckButton.new()
+	chk.focus_mode = Control.FOCUS_NONE
+	row.add_child(chk)
+
+	chk.toggled.connect(func(on: bool):
+		if _session != null:
+			_session.set(prop_name, on)
+			if _session.has_method("apply_tuning_sliders"):
+				_session.call("apply_tuning_sliders", false)
+	)
+
+	_tuning_sync_callbacks.append(func():
+		if _session == null:
+			return
+		chk.set_pressed_no_signal(bool(_session.get(prop_name)))
+	)
+
+
+func _sync_tuning_sliders_from_session() -> void:
+	if _session == null:
+		return
+	for cb in _tuning_sync_callbacks:
+		cb.call()
 
 
 func _build_coop_lobby_modal() -> void:
@@ -865,13 +1126,14 @@ func _add_utility_button(
 	label_txt: String,
 	default_pos: Vector2,
 	color: Color,
-	callback: Callable
+	callback: Callable,
+	half_size: Vector2 = Vector2(34.0, 17.0)
 ) -> void:
 	var btn := VirtualButton.new()
 	btn.button_label = label_txt
 	btn.sub_label = ""
 	btn.is_pill = true
-	btn.pill_half_size = Vector2(34.0, 17.0)
+	btn.pill_half_size = half_size
 	btn.accent_color = color
 	btn.trigger_input_action = false
 	btn.button_down.connect(func(_act: StringName): callback.call())
@@ -1102,12 +1364,14 @@ class _VitalsBarDrawer extends Node2D:
 		var shield := 0.0
 		var empowered := false
 		var downed := false
+		var exhausted := false
 		if comp != null and comp.stats != null:
 			hp = comp.current_hp
 			max_hp = comp.stats.get_effective_max_hp()
 			shield = comp.shield_hp
 			empowered = comp.empower_timer > 0.0
 			downed = comp.is_downed
+			exhausted = comp.is_exhausted
 			if is_muscle:
 				res = comp.current_stamina
 				max_res = comp.stats.get_effective_max_stamina()
@@ -1119,6 +1383,8 @@ class _VitalsBarDrawer extends Node2D:
 		var header_txt := "MUSCLE" if is_muscle else "HEALER"
 		if downed:
 			header_txt += " [DOWNED!]"
+		elif is_muscle and exhausted:
+			header_txt += " [EXHAUSTED!]"
 		elif empowered:
 			header_txt += " [EMPOWERED]"
 		elif not is_muscle and hud_owner._healer_kit != null and hud_owner._healer_kit.resurrection_unlocked:
@@ -1147,6 +1413,11 @@ class _VitalsBarDrawer extends Node2D:
 		draw_rect(res_rect, Color(0.10, 0.11, 0.16, 0.95))
 		var res_ratio := clampf(res / maxf(1.0, max_res), 0.0, 1.0)
 		var res_col := Color(0.95, 0.76, 0.24, 1.0) if is_muscle else Color(0.32, 0.72, 1.0, 1.0)
+		if is_muscle:
+			if exhausted:
+				res_col = Color(1.0, 0.24, 0.22, 1.0)
+			elif res_ratio < 0.30:
+				res_col = Color(1.0, 0.50, 0.20, 1.0)
 		draw_rect(Rect2(res_rect.position, Vector2(res_rect.size.x * res_ratio, res_rect.size.y)), res_col)
 
 

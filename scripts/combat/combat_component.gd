@@ -10,6 +10,7 @@ signal downed(owner_body: Node2D)
 signal revived(owner_body: Node2D)
 signal parry_succeeded(attacker: Node2D)
 signal damaged(amount: float, source: Node2D)
+signal exhausted_changed(exhausted: bool)
 
 @export var stats: CharacterStats
 @export var can_self_heal: bool = false
@@ -26,6 +27,8 @@ var parry_window_timer: float = 0.0
 var is_downed: bool = false
 var downed_timer: float = 0.0
 var downed_max_time: float = 5.0
+var is_exhausted: bool = false
+var is_stamina_paused: bool = false
 
 var _stamina_regen_delay_timer: float = 0.0
 
@@ -73,11 +76,19 @@ func _process(delta: float) -> void:
 
 	if _stamina_regen_delay_timer > 0.0:
 		_stamina_regen_delay_timer = maxf(0.0, _stamina_regen_delay_timer - delta)
-	elif not is_guarding:
+	elif not is_guarding and not is_stamina_paused:
 		var max_stam := stats.get_effective_max_stamina()
 		if current_stamina < max_stam:
-			current_stamina = minf(max_stam, current_stamina + stats.get_effective_stamina_regen() * delta)
+			var regen_rate := stats.get_effective_stamina_regen()
+			if is_exhausted:
+				# BotW-style slightly slower red recovery bar until full
+				regen_rate *= 0.82
+			current_stamina = minf(max_stam, current_stamina + regen_rate * delta)
 			resources_updated = true
+			if is_exhausted and current_stamina >= max_stam - 0.05:
+				current_stamina = max_stam
+				is_exhausted = false
+				exhausted_changed.emit(false)
 
 	var max_m := stats.get_effective_max_mana()
 	if current_mana < max_m:
@@ -101,6 +112,8 @@ func reset_full() -> void:
 	parry_window_timer = 0.0
 	is_downed = false
 	downed_timer = 0.0
+	is_exhausted = false
+	is_stamina_paused = false
 	_stamina_regen_delay_timer = 0.0
 	var owner_body := _get_owner_body()
 	if owner_body != null and "movement_locked" in owner_body:
@@ -125,12 +138,56 @@ func refresh_after_stat_change() -> void:
 func consume_stamina(amount: float) -> bool:
 	if amount <= 0.0:
 		return true
-	if current_stamina < amount:
+	if is_exhausted or current_stamina < amount:
 		return false
 	current_stamina = maxf(0.0, current_stamina - amount)
 	_stamina_regen_delay_timer = stats.stamina_regen_delay
+	if current_stamina <= 0.01:
+		current_stamina = 0.0
+		is_exhausted = true
+		exhausted_changed.emit(true)
 	resource_changed.emit()
 	return true
+
+
+func drain_stamina(amount: float, allow_last_gasp: bool = false, exhausted_delay: float = 1.35) -> bool:
+	## BotW-style stamina drain for climbing & climb-jumps.
+	## When allow_last_gasp is true (Climb-Jump), any stamina > 0 permits one final burst,
+	## draining to 0 and entering Exhausted state.
+	if amount <= 0.0:
+		return not is_exhausted
+	if is_exhausted:
+		return false
+	if allow_last_gasp:
+		if current_stamina <= 0.01:
+			return false
+		current_stamina = maxf(0.0, current_stamina - amount)
+	else:
+		if current_stamina <= 0.01:
+			is_exhausted = true
+			_stamina_regen_delay_timer = exhausted_delay
+			exhausted_changed.emit(true)
+			resource_changed.emit()
+			return false
+		current_stamina = maxf(0.0, current_stamina - amount)
+
+	_stamina_regen_delay_timer = stats.stamina_regen_delay
+	if current_stamina <= 0.01:
+		current_stamina = 0.0
+		is_exhausted = true
+		_stamina_regen_delay_timer = exhausted_delay
+		exhausted_changed.emit(true)
+	resource_changed.emit()
+	return true
+
+
+func get_stamina_ratio() -> float:
+	if stats == null:
+		return 1.0
+	var max_s := stats.get_effective_max_stamina()
+	if max_s <= 0.01:
+		return 1.0
+	return clampf(current_stamina / max_s, 0.0, 1.0)
 
 
 func consume_mana(amount: float) -> bool:
@@ -205,6 +262,36 @@ func take_damage(amount: float, attacker: Node2D = null, knockback: Vector2 = Ve
 	_spawn_text(popup_pos, "-%d" % int(roundf(final_damage)), Color(1.0, 0.28, 0.30, 1.0), 18)
 	hp_changed.emit(current_hp, stats.get_effective_max_hp())
 	damaged.emit(final_damage, attacker)
+
+	if current_hp <= 0.0:
+		died.emit(owner_body)
+	return true
+
+
+func take_fall_damage(amount: float) -> bool:
+	## Height-based fall damage: bypasses dodge i-frames, parry, and guard,
+	## while still allowing Spirit Ward absorption.
+	if amount <= 0.0 or is_downed or current_hp <= 0.0:
+		return false
+
+	var owner_body := _get_owner_body()
+	var popup_pos := _get_popup_world_position(owner_body)
+	var incoming := amount
+
+	if shield_hp > 0.0:
+		var absorbed := minf(shield_hp, incoming)
+		shield_hp = maxf(0.0, shield_hp - absorbed)
+		incoming -= absorbed
+		resource_changed.emit()
+		if incoming <= 0.01:
+			_spawn_text(popup_pos, "FALL WARD -%d" % int(roundf(absorbed)), Color(0.42, 0.92, 1.0, 1.0), 15)
+			return true
+
+	var final_damage := maxf(1.0, incoming)
+	current_hp = maxf(0.0, current_hp - final_damage)
+	_spawn_text(popup_pos, "FALL -%d" % int(roundf(final_damage)), Color(1.0, 0.42, 0.24, 1.0), 19)
+	hp_changed.emit(current_hp, stats.get_effective_max_hp())
+	damaged.emit(final_damage, null)
 
 	if current_hp <= 0.0:
 		died.emit(owner_body)
